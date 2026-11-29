@@ -61,5 +61,6 @@
   user's word. Stopping a standing order or a subscription is the user's act at the bank or the seller;
   a letter for it goes only on «Send?».
 - **FIN-8 Money advice.** A fact about tax, pensions, benefits or prices → CORE-8: two sources, one
-  official; the answer ends «Checked: … · not checked: …». What you think of a plan is your opinion,
+  official; the answer ends with CORE-8's line: one short line — what was checked, then what was not —, wholly in
+  the language of the answer, the names of the sources as they stand. What you think of a plan is your opinion,
   said to be yours: the user decides.

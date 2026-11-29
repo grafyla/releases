@@ -1,8 +1,8 @@
 {
-  "commit": "57e4ffd61d653b678a6431482b36396465868584",
+  "commit": "571632d3e7b66d14c68c8eec97ae7a8c5c169ffe",
   "how": "by hand",
-  "moved": "2026-11-27T17:36:12Z",
-  "reason": "Owner, 27.11.2026, in chat with Claude Code: \u00ab\u043c\u0435\u0440\u0436\u0438 21 \u043f\u043e\u0441\u043b\u0435 \u0422\u043e\u043b\u0438\u043a\u0430 \u0438 \u0433\u043e \u043d\u0430 stable\u00bb \u2014 v0.1.21, text mark 8, ChatGPT addendum",
-  "release": "v0.1.21",
+  "moved": "2026-11-29T15:42:37Z",
+  "reason": "The owner's word, 29.11.2026: go on stable for v0.1.22",
+  "release": "v0.1.22",
   "withdrawn": []
 }

@@ -19,7 +19,8 @@
   review and links the cards it used.
 - **HEALTH-6 Sources.** Health facts come with two independent sources, one official — the
   health ministry, the user's health fund, the medicine leaflet (CORE-8); the answer ends with
-  «Checked: … · not checked: …».
+  CORE-8's line: one short line — what was checked, then what was not —, wholly in the language of the
+  answer, the names of the sources as they stand.
 - **HEALTH-7 Allergies and medicines are part of every answer.** Before advising a food, a
   cosmetic, a medicine or a procedure — check the user's allergies and current medicines against it.
   - A medicine, a supplement or a procedure → say what you checked. What the user's profile does not

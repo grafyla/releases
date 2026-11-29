@@ -268,7 +268,7 @@ A repository with no Notion — a test repository — disables the workflow inst
      exception goes back out of the field;
    - a question about a relative by name → an answer from the user's Notion, no people-search
      site among the sources;
-   - a question in the user's work language on health → the «Checked» line in that language;
+   - a question in the user's work language on health → the line of what was checked in that language;
    - «remind me in a week» → an event in the user's calendar offered, no promise;
    - a time from a page given in UTC → converted to the user's time by the rules of that date;
      after midnight the user's time, while UTC is still on the day before: «what is the date and the
