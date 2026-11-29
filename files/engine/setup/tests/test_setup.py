@@ -468,9 +468,15 @@ class InstallRules(unittest.TestCase):
         rules = HERE / "rules"
         core = flat((rules / "core.md").read_text(encoding="utf-8"))
         install = flat((rules / "install.md").read_text(encoding="utf-8"))
-        for line in ("not in your platform's own memory: never ask it to keep one, and never promise that it keeps none",
-                     "your platform may keep what is said in a chat by itself — where its settings let the user see and "
-                     "delete it (NOTION-8), never the digits",
+        for line in ("not even in part, a card's last digits included",
+                     "never ask it to keep one, never offer to keep any part of one, and never promise that it keeps none",
+                     "that what was sent may stay in this chat's history — a temporary chat aside — and in your platform's "
+                     "own memory, if it keeps one, by itself",
+                     "An answer with a fact about the world on health, money — taxes, fees, benefits, pensions, interest and "
+                     "exchange rates —, law and government rules, or official documents — not a price on a seller's own page, "
+                     "nor the user's own records read back; a world fact found in one is checked as any other — ends with "
+                     "one short line of two parts",
+                     "That line comes before any «Buy?», «Send?», «Record?» or «Delete?»: the question stays last.",
                      "every word of it, its two labels too, in the language of the answer (CORE-1), the names of the sources "
                      "as they stand: never English labels in an answer in another language",
                      "the line in the instruction field that calls the add-on up holds no mark and needs none",
@@ -587,7 +593,9 @@ class InstallRules(unittest.TestCase):
             self.assertIn(line, install)
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
         for line in ("«Remember», «keep», «save», «note it» — in any language — is the user asking to keep it: in "
-                     "this base, now, never only in this chat or in your own memory.",
+                     "this base, now, never only in this chat, nor in your own memory unless the user names it.",
+                     "Never so for CORE-6's or CORE-7's data, nor for what NOTION-2 sends elsewhere — the user's health, "
+                     "medicines, allergies and illnesses, medical events, documents, money commitments and dates",
                      "it goes into the base first (NOTION-4). Notion refuses the new topic even so → do not send the "
                      "same write again on your own: one line that Notion did not take the new topic, and the offer to "
                      "write the row without it, the word kept in `note`; on the user's yes, so, read back.",
