@@ -1,8 +1,8 @@
 {
-  "commit": "571632d3e7b66d14c68c8eec97ae7a8c5c169ffe",
+  "commit": "58df2bff7483d8bf1665f532a758a3b0b8b6b3b8",
   "how": "by hand",
-  "moved": "2026-11-29T15:42:37Z",
-  "reason": "The owner's word, 29.11.2026: go on stable for v0.1.22",
-  "release": "v0.1.22",
+  "moved": "2026-11-29T18:08:10Z",
+  "reason": "The owner's word, 29.11.2026: go on stable for v0.1.23",
+  "release": "v0.1.23",
   "withdrawn": []
 }

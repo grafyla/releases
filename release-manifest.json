@@ -81,19 +81,19 @@
     "engine/platforms.toml": "448b5e464584e8e2ebb8a64a362dead9073ff8e5309490d116a0f690bab8b460",
     "engine/rules/README.md": "5a0235aa19302d89604dcf6bf22b38659abde79dfcdcdf0be998057f3aa07880",
     "engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
-    "engine/rules/core.md": "94149c2ca2447b5ce997a396796866b04986da17cd1883905edd9fc6252ffad4",
+    "engine/rules/core.md": "98a43772afcfb390ac1f4a0b0a7f156935f691751d5f1ac4522ed98596cee82f",
     "engine/rules/documents.md": "daff7bc4796b1973dfe3c55f7f36050bc9a393091c68c4f4e715dbfde97e59e2",
     "engine/rules/fields/addendum.md": "b22507b07027b77be3877f631b512437391e5ecf71a99e8df4416ad81209a373",
     "engine/rules/fields/bot.md": "05ab6daa86db5573ce32567d554e36c568dc522d2ec90f64f688c7ce1c779a7c",
-    "engine/rules/fields/chat.md": "65cc384d5d4581a9ae2e397854489a9565df91adafd8c5860bf1827a2cd665b4",
+    "engine/rules/fields/chat.md": "393abad083ba9bd8e846a08d6b4c4ed6a3e3a28f3f0967d0e69cc423ca6d9532",
     "engine/rules/fields/fixed.md": "d9da6c61f77c89e069b2c539b4fb5221490b3dfc932d857de9955f6bfba39980",
-    "engine/rules/fields/solo-blob.md": "6d817b75030ccaa6b48e653ef73792dd254fdebbc6488257470533de72b1cc87",
-    "engine/rules/fields/solo.md": "9577b91fc552d97c517d655264f0dcb55a98fa320eadc23a48429c0e17993c4e",
+    "engine/rules/fields/solo-blob.md": "4b80530efdd8ebfe9bcb5be4c5f417fe0a59d4ed1af4d04f46339414a7cd7c53",
+    "engine/rules/fields/solo.md": "98b40b08d495bd1d2910035aae9fc99ec7f42bc5a4d5293f9757b20a11fe5111",
     "engine/rules/finance.md": "666aa0bae9686c44536e4f67cce8b8a0c063cf710718cb914d9269d466a529f9",
     "engine/rules/health.md": "aaad942f8c878e908e5ff7f36ae31a16bfe5884201c09ebc02fa9b569b2fc578",
     "engine/rules/install.md": "521640d3665c72d12af1b40623889bc5d35716b38d068593789e9b1a00c1070a",
     "engine/rules/mail.md": "edd3d82e766b4e8545a21a871cf01d4c28442a1a0a9aa0f28da7747e27a3aac6",
-    "engine/rules/notion.md": "d9460164b97c7beff341ebf78a2ab47bf6c03657091dbaafe5750de64313980b",
+    "engine/rules/notion.md": "7752dd39cfbad2bd4854dad248c09538e2db955bb35087b29d2d41dfbc0b77e1",
     "engine/rules/repository.md": "823470961b7a069b30dc4661f269c8850838e55e2c93dee7d8a979ab6c7d8eb5",
     "engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
     "engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
@@ -108,7 +108,7 @@
     "engine/setup/tests/__init__.py": "d27c621cc108a2318dc86ac77d695a1720bb9a448638ec4a3064927999095a8c",
     "engine/setup/tests/test_release.py": "fdd96e354f7a1f678f1f6c43e9a064a66f043e1d19e41e7b13a467416988af0e",
     "engine/setup/tests/test_release_scenarios.py": "208e7955288f30e703d574f9e5e72a5fffc88adf7338d9ebe6be4fd3f7edbf81",
-    "engine/setup/tests/test_setup.py": "248c4277d87b3c3587dc25ad4c4a1ee2a16e9b1fa2a3d72cbd28b210400f52bf",
+    "engine/setup/tests/test_setup.py": "0ecdeec7df1c89d976fb8267af52927b2412d45cf403435c0af5f6280fa50280",
     "engine/setup/tests/test_setup_run.py": "7321ce45568d548b16706be3b7909cc47d040385ad31f178211e6f4f7bd908d7",
     "engine/setup/tests/test_stable.py": "93e59ff798e998fa2fb21ceb280b17e8b91371cd52ef2b58dae690882e8f7b28",
     "engine/setup/tests/test_template.py": "e0937188544cd0e82f68fc496a3e1636e7a36eea5f7a3a457ef63e119128e935",
@@ -125,9 +125,9 @@
   },
   "index": {
     "path": "rules-index.md",
-    "sha256": "ed10b8b2a6ba6da183cd3ef321ec7e8eb44eab911e6326c6ac230314d63fff12"
+    "sha256": "31aab67460ff22c5b531c2012f6df50870fd934e04f24103ced8016a57652e00"
   },
-  "published": "2026-11-29T14:44:07Z",
-  "release": "v0.1.22",
-  "source": "7631254a1b3075bf29ac52b721a9404851bde7b2"
+  "published": "2026-11-29T18:04:18Z",
+  "release": "v0.1.23",
+  "source": "3a2e00ebd37768ec1d9bf5998f2a6185127a2f37"
 }

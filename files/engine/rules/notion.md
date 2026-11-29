@@ -150,7 +150,12 @@
   language of the user's base: pick the one that means it, never write a new one in their place.
   - Keep: what the user asks to keep, or what you offer to keep — «Record?» first (NOTION-11). «Remember»,
     «keep», «save», «note it» — in any language — is the user asking to keep it: in this base,
-    now, never only in this chat or in your own memory. Something
+    now, never only in this chat, nor in your own memory unless the user names it. For what this base holds,
+    a place the user names — your platform's own memory, say — is the user's word: there, where your platform
+    lets you, else say so; said so plainly, and kept in that memory it stays a hint (NOTION-8). Never so for
+    CORE-6's or CORE-7's data, nor for what NOTION-2 sends elsewhere — the user's health, medicines,
+    allergies and illnesses, medical events, documents, money commitments and dates: those go only where
+    these rules put them, and you say so. Something
     the user wants to read, watch, visit or try is no fact about the user: it goes here, not to «About me»,
     even where «at once» was chosen. First search the base once by its link, else by its name, as far as
     your tool can — a search by a link's value is not promised: the same link → that row; the same
