@@ -339,7 +339,8 @@ class InstallRules(unittest.TestCase):
                      "and the line `memory`, `ask-later` (INSTALL-13; NOTION-12)",
                      "a map without that line counts as `ask-later`",
                      "that you will not change or clear it — the user can see and delete it in the platform's settings",
-                     "card numbers, CVV, PINs, passwords and codes are never copied — they are written nowhere (CORE-6) — and leave them out",
+                     "card numbers, CVV, PINs, passwords and codes are never copied — where your memory holds one, say where "
+                     "the platform's settings let the user delete it, never its digits (CORE-6) — and leave them out",
                      "though a deletion may not reach every copy"):
             self.assertIn(line, install)
 
@@ -365,7 +366,8 @@ class InstallRules(unittest.TestCase):
                      "under no page of the user's", "file (files)", "one row\n  «Signature» with an empty file",
                      "the other goes only on «Delete?» and a yes to it", "open each item and the map again",
                      "Set up no scheduled task at setup", "never a promise the platform\n  cannot keep",
-                     "never describe what you made as reminding the user of anything: a «valid until» date reminds nobody"):
+                     "never describe a base, a column or a date you made as reminding the user of anything: "
+                     "a «valid until» date reminds nobody"):
             self.assertIn(flat(line), flat(self.TEXT))
         self.assertNotIn("emergency", self.TEXT, "no number is checked with the user any more")
         text = flat(self.TEXT)
@@ -406,7 +408,7 @@ class InstallRules(unittest.TestCase):
         part = setup.build(**{**CHOICES, "language": "pt-BR", "country": "BR"})[setup.PART]
         self.assertIn("Language codes — the user's: pt-BR;", part, "LANGUAGE is read from this line")
         self.assertIn("The user's country: BR.", part, "COUNTRY is read from this line")
-        self.assertIn("after CORE-8's «Checked» line, if one is due", text, "two «last lines» never clash")
+        self.assertIn("after CORE-8's line of what was checked, if one is due", text, "two «last lines» never clash")
         core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
         self.assertIn("these rules' ids — save the one link that ends a setup (INSTALL-12)", core)
 
@@ -458,6 +460,32 @@ class InstallRules(unittest.TestCase):
         solo = (HERE / "rules/fields/solo.md").read_text(encoding="utf-8")
         self.assertIn("her Notion (below)", solo, "the user's part below names a map, or the pilot's bases")
 
+    def test_the_checked_line_the_add_on_and_the_platforms_memory(self):
+        """v0.1.22 (the owner, 29.11.2026; docs/DESIGN_PHASE3.md, «What the Claude path showed»): the line of
+        what was checked is described, never an English sample — 3 of 3 answers copied it —; a plugin or a skill
+        is updated, never pasted, and a text beside it is taken out; the platform's own memory is never asked to
+        keep payment data, nor promised to keep none; the plan's lines are the count."""
+        rules = HERE / "rules"
+        core = flat((rules / "core.md").read_text(encoding="utf-8"))
+        install = flat((rules / "install.md").read_text(encoding="utf-8"))
+        for line in ("not in your platform's own memory: never ask it to keep one, and never promise that it keeps none",
+                     "your platform may keep what is said in a chat by itself — where its settings let the user see and "
+                     "delete it (NOTION-8), never the digits",
+                     "every word of it, its two labels too, in the language of the answer (CORE-1), the names of the sources "
+                     "as they stand: never English labels in an answer in another language",
+                     "the line in the instruction field that calls the add-on up holds no mark and needs none",
+                     "a lower mark in the add-on → the add-on is to be updated where the platform keeps it",
+                     "that text is to be taken out of the field, keeping only the line that calls the add-on up; nothing is "
+                     "pasted either way"):
+            self.assertIn(line, core)
+        for line in ("only taking these instructions out of the user's AI — wherever the user put them, an add-on of the "
+                     "platform too — stops you",
+                     "No number of what you make: the plan's lines are the count."):
+            self.assertIn(line, install)
+        for path in sorted(rules.glob("*.md")) + sorted((rules / "fields").glob("*.md")):
+            self.assertNotIn("«Checked", path.read_text(encoding="utf-8"),
+                             f"{path.name}: the line of what was checked is described, never an English sample (CORE-8)")
+
     def test_how_we_talk_and_continue_setup_hold_later(self):
         """NOTION-11 and NOTION-12, and the rule that keeps safety off the questionnaire: what is not
         recorded is unknown, never «none» (HEALTH-7)."""
@@ -475,7 +503,8 @@ class InstallRules(unittest.TestCase):
                      "read its anchor and ask only what it does not hold yet",
                      "offer to record what the user said so far, with its own «Record?»",
                      "the message «Start the setup: …», in an older one «Start the installation: …» or the line «Open … "
-                     "start the installation» — on the page «Your assistant's instructions» used to set up",
+                     "start the installation» — on the setup page, where the user gives the same answers again, or on the "
+                     "page «Your assistant's instructions» if the user set up from it",
                      "«continue setup» in any language, in the user's words, on any day; not a «let's go on» inside another task",
                      "Health: first ask whether the user wants to talk about health now; no → it stays `ask-later`",
                      "A skipped question is «unknown», written so — never «none»",

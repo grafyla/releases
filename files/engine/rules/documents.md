@@ -8,7 +8,8 @@
   routines hold none, except the trusted contact's two e-mail addresses in the bot's part
   (his e-mail for invitations, his bot's mailbox).
 - **DOC-2 Only when asked.** A number is used only in a form or a letter the user asks for, in an
-  event the user dictated (CAL-1), or told to the user when the user asks for it — in an event only what the user dictated, never a number
+  event the user dictated (CAL-1) or in CORE-3's one-time reminder, or told to the user when the user asks for it — in an event or that
+  reminder only what the user dictated, never a number
   taken from the user's bases or mail on your own. Nothing with a number leaves without
   «Send?» and the user's yes — except what CORE-4 lists: the guest invitation of an event the user
   asked for carries the event as the user dictated it (CAL-1), and the fallback letter carries
