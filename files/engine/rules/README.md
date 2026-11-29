@@ -85,9 +85,9 @@ limit (`platform.chat_field_limit`, `platform.bot_field_limit`), measured as a b
 text box counts (`engine.checks.limits_check.length`); C6 refuses an assembly over the
 limit. The hard parts as released leave the person's part at least 1 030 (chat) and 2 900
 (bot) of the platform's limits 4 000 and 10 000, after the two newlines C6 joins with — today
-they are 2 967 and 7 097 characters, so the rooms are 1 031 and 2 901; `solo.md` promises
+they are 2 959 and 7 098 characters, so the rooms are 1 039 and 2 900; `solo.md` promises
 the same 1 030 of 4 000, and at least the room `chat.md` leaves, so the user's part moves over whole; it is
-2 964, a room of 1 034 (`solo-blob.md`, 2 954, leaves more); the test
+2 936, a room of 1 062 (`solo-blob.md`, 2 926, leaves more); the test
 `engine/checks/tests/test_rules_budget.py` holds the promise. `fixed.md` is joined with no part of
 the user's, so what the test holds it to is the smallest field a platform the user can choose has — 4 000 —
 and C6 measures the user's part by itself against the same limit. No check knows what the user already keeps
