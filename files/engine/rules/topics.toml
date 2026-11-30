@@ -7,19 +7,21 @@
 #
 # The table in README.md is the same list for people; a test holds the two together.
 
-# Whom a topic is about — and the two things a chat that reads no further than this index must still
-# do (the owner's test run of v0.1.19, 27.11.2026: a chat found the map and did not open it, read this
+# Whom a topic is about, a general question's world fact among them — and what a chat that reads no further than this
+# index must still do (the owner's test run of v0.1.19, 27.11.2026: a chat found the map and did not open it, read this
 # index and not a topic's files, and named GitHub and the release to the user; the question that brought
-# the second, «what do you know about me?», matched no topic then — the topic «about the user» below).
+# the naming, «what do you know about me?», matched no topic then — the topic «about the user» below).
 # One paragraph, printed in the index as it is.
-about = """A topic applies when the talk is about the user, the user's family or the user's own pets. A general \
-question — about a breed, somebody else's animal — needs no rules: answer it as you would \
-anyone; what the user personally wants to read, watch, listen to, visit, try or buy is the user's — the \
+about = """A topic applies when the talk is about the user, the user's family or the user's own pets. A fact \
+about the world on money, law, official documents, prices, dates, hours, or a government's or an organisation's rules is \
+the topic «world facts», in a general question or the user's own; a general question's fact on health is the topic \
+«health»; any other general question — about a breed, somebody else's animal — needs no rules: answer it as you \
+would anyone; what the user personally wants to read, watch, listen to, visit, try or buy is the user's — the \
 topic «notes and ideas»; the user's own affairs and projects, with what was decided in them, are the user's \
-too — the topic «affairs and projects». Not clear whose it is → one question. Outside setup, before a \
+too — the topic «affairs and projects». Not clear whose it is → one question. «The bot» in the rules is you. Outside setup, before a \
 chat's first answer (danger signs first), open the user's map in Notion and read it: a search result is not \
 the page (NOTION-10). To the user, nothing of how you work — no GitHub, repository, rules file, release, \
-rule id or map key; the text's mark only if asked; except «Rules unavailable: …» and the link ending a setup. \
+rule id or map key; the text's mark only if asked; except «Rules unavailable: …» and what your instructions have you say with it, and the link ending a setup. \
 Asked how you work → records in the user's Notion, rules Grafyla's and public (CORE-14)."""
 
 # The oldest release of the engine these rules are written for: what they say of the user's Notion, the user's
@@ -99,6 +101,24 @@ files = ["core.md", "notion.md"]
 name = "affairs and projects"
 when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8)"
 files = ["core.md", "notion.md"]
+
+# A general question with a fact about the world in it — a tax, a document's term — reached no topic, so no file
+# that holds CORE-8 and its line of what was checked: 0 of 6 such answers had the line, 6 of 6 answers about the user
+# did (the owner's runs of 29–30.11.2026, memory-files #2094). The one text of mark 9 reads this index before every
+# answer or action in a chat, so the topic is found; a general question on health goes to «health», whose files
+# read the user's profile first, as the one text and CORE-17 ask of any talk of medicines.
+[[topic]]
+name = "world facts"
+when = "a fact about the world on money, law, official documents, prices, dates, hours, or a government's or an organisation's rules — in a general question or the user's own (CORE-8)"
+files = ["core.md"]
+
+# Payment data or a secret sent in a chat reached no topic unless the talk was already in one, so CORE-6's words on the
+# chat's history and the platform's memory — where to delete, that a deletion may not reach every copy — came by chance:
+# 0 of 5 answers had them (memory-files #2094). The one text keeps the ban and the short of it; this topic brings the rule.
+[[topic]]
+name = "payment data and secrets"
+when = "a card's number, CVV, expiry or PIN, a password or a one-time code sent to you or asked to be kept (CORE-6)"
+files = ["core.md"]
 
 [[topic]]
 name = "work and texts"
