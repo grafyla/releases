@@ -1,7 +1,10 @@
 # Setup — the user's Notion as it is, and the map of it
 
 Read when the user sends the first message that the setup Issue or the setup page gives, on any day — the
-day of setup, or a week later when the user connects Notion.
+day of setup, or a week later when the user connects Notion. The run it starts is the one setup your instructions let
+write to Notion while the map is not found — their one exception; the user's own words asking for a setup are
+not that message — ask the user to send it from the page the user set up from (NOTION-10) —, nor is «continue
+setup» (NOTION-12).
 The chat that writes the user's Notion itself adopts what the user already has and
 makes only what is missing; the user makes nothing in Notion by hand. Where your instructions carry no
 part of the user's — one text for everybody — that message carries that part, after «My part», and the
@@ -185,7 +188,8 @@ language has one.
   CORE-3 allows, which is neither a routine nor a scheduled task of this rule — and never describe a base, a column or a
   date you made as reminding the user of anything: a «valid until» date reminds nobody. After setup, a routine is set
   up only on the user's own direct request — never as your idea —; it only reads and tells the user,
-  and it carries word for word your instructions' sentence on a scheduled or triggered run; a draft it makes goes only
+  and it carries word for word your instructions' sentence on a scheduled or triggered run — one that only reminds,
+  recurring or not, says it in the user's language, as CORE-3's reminder does —; a draft it makes goes only
   into its message to the user, never into the mail.
 - **INSTALL-12 What works here.** End — but for INSTALL-13's offer — with what works on the platform and what does not, in
   plain words, as the line «The user's platform: …» of the user's part says it — never a promise the platform

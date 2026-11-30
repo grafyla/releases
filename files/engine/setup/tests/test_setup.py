@@ -68,7 +68,7 @@ class Build(unittest.TestCase):
                       "language has one", " ".join((HERE / "rules/install.md").read_text(encoding="utf-8").split()))
         self.assertIn("The user's platform: Grok; plan: Plus; writes Notion itself: yes;", part,
                       "INSTALL-12 reads what works here, not the Issue")
-        self.assertIn("Before a chat's first answer — danger signs first — find in the user's Notion the page "
+        self.assertIn("Before a chat's first answer — danger signs first — find the user's Notion page "
                       f"whose title ends with « · {setup.MAP_KEY}» and read it", FIXED,
                       "how we talk holds from the first answer; the danger rule stays first")
         self.assertNotIn("ontinue setup", part, "the map's own «Still to ask» and NOTION-12 hold the phrase")
@@ -616,8 +616,8 @@ class InstallRules(unittest.TestCase):
         self.assertIn("Read the profile yourself, first and unasked, before the answer: never hold the answer back as "
                       "«not read yet», and ask the user nothing about it before you have read it — only a profile you "
                       "tried to read and could not is unread.", health)
-        # The text itself was not touched by that release; its mark now is mark 9 (test_rules_budget.py).
-        self.assertTrue(FIXED.rstrip().endswith("TEXT MARK 9."))
+        # The text itself was not touched by that release; its mark now is mark 10 (test_rules_budget.py).
+        self.assertTrue(FIXED.rstrip().endswith("TEXT MARK 10."))
 
 
 class ThePilot(unittest.TestCase):
@@ -784,13 +784,13 @@ class TheIssue(unittest.TestCase):
                 self.assertNotIn("jsdelivr", page.lower(), "no third party between GitHub and the chat")
                 self.assertIn("run the workflow «settings» in this repository: it gives you one message to send", page)
         for platform in pages:
-            self.assertTrue(setup.field_text(row=self.table[platform]).endswith("\n\nTEXT MARK 9."),
+            self.assertTrue(setup.field_text(row=self.table[platform]).endswith("\n\nTEXT MARK 10."),
                             "the text ends with its mark (CORE-16), which the Issue names for a paste cut short — the "
                             "addendum stands before it")
-        self.assertIn("Check that its last line came in too: it is «TEXT MARK 9.» — keep it: your AI reads it to "
+        self.assertIn("Check that its last line came in too: it is «TEXT MARK 10.» — keep it: your AI reads it to "
                       "know its text is whole and current. The text is the same for everybody", pages["grok"])
         addendum = setup.ADDENDUM.read_text(encoding="utf-8").strip("\n")
-        self.assertIn(f"\n\n{addendum}\n\nTEXT MARK 9.\n```", pages["chatgpt"], "ChatGPT's text: the addendum before the mark")
+        self.assertIn(f"\n\n{addendum}\n\nTEXT MARK 10.\n```", pages["chatgpt"], "ChatGPT's text: the addendum before the mark")
         self.assertNotIn(addendum.split(".")[0], pages["grok"] + pages["claude"], "no addendum where the row asks for none")
         self.assertIn("Open Grok app: the instructions field.", pages["grok"])
 
@@ -1013,8 +1013,9 @@ class WhatThePlatformItselfAsked(unittest.TestCase):
                      if t["name"] == "setup")
         self.assertIn("«Start the setup», in an older message «Start the installation»", topic["when"],
                       "the index names the topic for both first messages: the older one asks for a topic «installation»")
-        self.assertIn("the message that starts the setup is the one exception", " ".join(FIXED.split()),
-                      "the text's «record nothing without a map» must not stop the message that makes the map")
+        self.assertIn("the setup by its rules is the one exception", " ".join(FIXED.split()),
+                      "the text's «record nothing without a map» must not stop the setup that makes the map — run by its "
+                      "rules, which the message «Start the setup» has read (U2 of 30.11.2026: a setup with no rules is none)")
 
     def test_her_one_yes_covers_the_plan_shown_whole(self):
         """The field's «One yes, one action» beside the Issue's «one yes for the whole plan»."""

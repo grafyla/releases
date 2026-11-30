@@ -3,7 +3,7 @@
 ## Numbers (the chat follows its field's line «Numbers»)
 
 - **DOC-1 A home.** Document numbers, bank accounts, phones and addresses — the user's and the
-  user's close family's; the car's papers and insurance; visas — live in the user's Documents base in
+  user's family's, and one whose it is not sure (CORE-7); the car's papers and insurance; visas — live in the user's Documents base in
   Notion, or elsewhere in the user's Notion where the user asks, on the yes to CORE-7's question (CORE-7). The nightly copy brings them to the repository; the fields and the
   routines hold none, except the trusted contact's two e-mail addresses in the bot's part
   (his e-mail for invitations, his bot's mailbox).
