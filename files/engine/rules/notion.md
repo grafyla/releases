@@ -74,7 +74,7 @@
   never inside another task. A column or an option marked `not-wanted` after an anchor's line is one the
   user declined to add: the anchor stands; never add it. An anchor marked `none` — left out, the user's choice — does not exist: ask the user where the
   thing goes, and never make the anchor on your own. The map the user's part names cannot be found, or a
-  link of it does not open → outside setup record nothing in Notion, say once in plain
+  link of it does not open → outside setup record nothing in Notion — «continue setup» is not setup —, say once in plain
   words — a deleted map can come back from Notion's trash, so say that first — and ask the user to send
   again the first message of the setup — the message «Start the setup: …», in an older one «Start the
   installation: …» or the line «Open … start the installation» — on the setup page, where the user gives
