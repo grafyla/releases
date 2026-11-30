@@ -1,8 +1,8 @@
 {
-  "commit": "58df2bff7483d8bf1665f532a758a3b0b8b6b3b8",
+  "commit": "8600a85484625461e10e9a9890fa840246bb5fc9",
   "how": "by hand",
-  "moved": "2026-11-29T18:08:10Z",
-  "reason": "The owner's word, 29.11.2026: go on stable for v0.1.23",
-  "release": "v0.1.23",
+  "moved": "2026-11-30T11:48:34Z",
+  "reason": "the owner's go of 30.11.2026: text mark 9 after his runs of 29-30.11 (memory-files #2094)",
+  "release": "v0.1.24",
   "withdrawn": []
 }
