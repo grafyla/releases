@@ -43,8 +43,9 @@ unknown = "whether its chat finds and reads the rules at the branch stable by it
 
 [claude]
 title = "Claude"
-field_limit = 4000                  # one text for all; the field took 12 000 characters whole (the owner's check,
-                                    # 19.11.2026), a project's holds more (19 931 seen)
+field_limit = 4000                  # one text for all; the field holds at least 30 000 characters (the owner's
+                                    # check on a test account, 28.11.2026, not measured further; it took 12 000 whole
+                                    # on 19.11.2026), a project's holds more (19 931 seen)
 field = "Claude: Settings, Your Claude, Instructions"
                                     # the field for every chat (the owner's decision, 20.11.2026: every chat — a
                                     # project stays the user's own for separate things); Anthropic's help
