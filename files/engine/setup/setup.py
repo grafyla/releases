@@ -44,6 +44,7 @@ PLATFORMS = ENGINE / "platforms.toml"
 DEFAULTS = ENGINE / "defaults.toml"
 FIXED = ENGINE / "rules" / "fields" / "fixed.md"            # the one text for everybody (limits_check.FIXED)
 ADDENDUM = ENGINE / "rules" / "fields" / "addendum.md"      # set before the one text's mark where the platform's row says so
+PLUGIN = ENGINE / "rules" / "fields" / "plugin.md"          # on a platform whose row names a `plugin`: what goes into its field instead
 CONFIG = "user/config.toml"
 PART = "user/fields/chat.md"                                # the user's part: in the first message and on the map, not in the field
 INSTALLABLE = ("supported", "beta")
@@ -312,6 +313,18 @@ def field_text(fixed: str | None = None, row: dict | None = None, addendum: str 
         addendum = ADDENDUM.read_bytes().decode("utf-8")
     body, _, mark = text.rpartition("\n")
     return f"{body.rstrip(chr(10))}\n\n{addendum.strip(chr(10))}\n\n{mark}"
+
+
+def plugin_text(row: dict | None = None, lines: str | None = None) -> str:
+    """What the user pastes on a platform whose row names a `plugin` (Claude, from v0.1.26): not the one
+    text — that comes inside the plugin, as its skill — but the lines that make the chat open that skill
+    before its first reply, at the top of the field, above the user's own instructions, which stay
+    (engine/rules/fields/plugin.md; engine/platforms.toml). Elsewhere: no such lines, an empty string."""
+    if not (row and row.get("plugin")):
+        return ""
+    if lines is None:
+        lines = PLUGIN.read_bytes().decode("utf-8")
+    return lines.strip("\n")
 
 
 # The user's own word that starts the setup, and what the AI is to know of the user from the start: the

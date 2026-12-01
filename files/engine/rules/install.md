@@ -73,7 +73,8 @@ language has one.
   «Health» — stays the user's, and you offer to make the anchor; one such item serves one
   anchor only. Nothing fits → making it goes into the plan; the user says it is not needed → it stays
   out, marked `none` on the map. Then show the user the whole plan at once — adopted, made, completed
-  (INSTALL-5, each «was → is»), left out, and the map page — and ask one «yes?»: the plan shown whole is the one action of «One yes, one
+  (INSTALL-5, each «was → is»), left out, and the map page with the settings it will hold, in plain words
+  (INSTALL-7) — and ask one «yes?»: the plan shown whole is the one action of «One yes, one
   action», so the user's yes covers that plan and nothing else, and you do not ask again for each page.
   No number of what you make: the plan's lines are the count.
 - **INSTALL-5 The user's things stay the user's.** Never rename, move, delete, rewrite or reorder a page or a
@@ -139,9 +140,12 @@ language has one.
   each time, never „safe for you“; Health unread — say so, ask once a chat» (HEALTH-7) — and the answers
   of INSTALL-9; «Still to ask» — city, work, close ones, limits on advice, health, each
   `ask-later`, and the line `memory`, `ask-later` (INSTALL-13; NOTION-12); nothing else. The user's part goes
-  there as it is and without a word about it: to the user, never name it, its heading, its version or its
+  there as it is, and nothing of its form is told: to the user, never name it, its heading, its version or its
   lines' keys — «PERSON PART», «(v3)», «Trusted contact» —; it is «your settings — name, language, time
-  zone» (CORE-14). Its headings and marks are in that language, each ending
+  zone» (CORE-14), told in plain words in the plan before its yes (INSTALL-4) — all of it: the name and the
+  grammar, the languages, the time zone, the country, the platform, and the person it names to trust, if any,
+  each address or login written out exactly —, so that a message no page gave sets nothing unseen; the part
+  given again later — NOTION-10. Its headings and marks are in that language, each ending
   with « · » and its English key, like the titles: the headings `her-part`, `how-we-talk` and `still-to-ask`,
   the marks `none`, `ask-later`, `not-wanted` and `done` — the rules find them by the key. A
   change of an anchor later — a line of the map, on the user's yes. The user's part given again later — NOTION-10.
