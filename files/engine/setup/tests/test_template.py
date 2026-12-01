@@ -330,19 +330,23 @@ class Readme(unittest.TestCase):
         self.assertIn("Your assistant lives in all your chats: the text goes into your AI's field for standing "
                       "instructions, and in each new chat your AI looks at your Notion before its first answer.", FLAT)
         self.assertNotIn("project", FLAT, "no platform's text goes into a project (owner, 20.11 and 23.11.2026)")
-        self.assertIn("On Grok and Claude this way of reading the rules has not been tried yet; the Issue says so.", FLAT)
+        self.assertIn("On Grok this way of reading the rules has not been tried yet; the Issue says so. Claude reads them "
+                      "in the Grafyla plugin instead.", FLAT)
         # Owner, 17.11.2026 (the first post in X): ChatGPT Plus is the first path, Claude and Grok in beta.
         # ChatGPT kept its «beta» too (Tolik on PR #63) until the owner's decision of 25.11.2026, after his
         # four test setups there on 23.11.2026: «supported» from the release v0.1.16 on.
-        self.assertIn("ChatGPT (the Plus plan) — the first path; Claude (the Pro plan) or Grok (the Plus plan) — in beta.", FLAT)
+        # Claude «supported» from v0.1.26, by the plugin (the owner's decision, 30.11.2026).
+        self.assertIn("ChatGPT (the Plus plan) — the first path; Claude (the Pro plan) or Grok (the Plus plan): Claude "
+                      "through the Grafyla plugin, from the setup page; Grok in beta.", FLAT)
         self.assertNotIn("in beta too", FLAT)
         self.assertEqual(setup.platforms()["chatgpt"]["status"], "supported")
         self.assertIn("does not fit the free ChatGPT plan: its Custom Instructions box holds 1 500 characters", FLAT)
         self.assertIn("and checks its facts when it helps you with those", FLAT,
                       "the fact check is read with a topic's rules now, not held in every answer (DESIGN_PHASE3 §4)")
         self.assertEqual([name for name, row in setup.platforms().items() if row.get("field_all")], [])
-        for name in ("grok", "claude"):
-            self.assertEqual(setup.platforms()[name]["status"], "beta", name)
+        self.assertEqual(setup.platforms()["grok"]["status"], "beta")
+        self.assertEqual(setup.platforms()["claude"]["status"], "supported")
+        self.assertEqual(setup.platforms()["claude"]["plugin"], "grafyla/plugin")
 
     def test_the_four_steps_keep_their_names_in_each_language(self):
         """The reader of the change that brought the README its three languages under the new name (Tolik,

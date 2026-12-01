@@ -15,6 +15,9 @@
 # addendum     true: the text the user pastes here is the one text with engine/rules/fields/addendum.md set
 #              before its mark (setup.field_text), and it fits field_limit, not the floor — the one text
 #              alone still fits the floor; absent — the one text alone
+# plugin       a repository the Grafyla plugin is added from on this platform: the one text comes inside the
+#              plugin, and the field takes engine/rules/fields/plugin.md instead (setup.plugin_text); absent —
+#              the field takes the one text
 #
 # The one text for everybody (engine/rules/fields/fixed.md) sends the chat to the rules by the
 # branch `stable` of the repository of releases. Reading a file there by a branch's name was seen
@@ -51,15 +54,24 @@ field = "Claude: Settings, Your Claude, Instructions"
                                     # project stays the user's own for separate things); Anthropic's help
                                     # names it «Instructions» under Settings, «Your Claude», «Account» in the older
                                     # view (read 19.11.2026)
+plugin = "grafyla/plugin"           # the rules come inside the Grafyla plugin, its skill built from a release; the
+                                    # plugin is added from this repository (Plugins, Add, Add marketplace, Add from a
+                                    # repository) with no GitHub account or connector — the owner's run of 30.11.2026,
+                                    # the connector off: the marketplace removed and added again, the plugin with it,
+                                    # and no GitHub asked for (his words: docs/DESIGN_PHASE3.md). The field takes
+                                    # engine/rules/fields/plugin.md at its top (setup.plugin_text), the user's own
+                                    # instructions below it.
 notion = "yes"                      # the Notion connector creates and updates pages and bases
 schedule = "paid"                   # scheduled tasks need Pro; projects may need it too (one report)
 plan = "Pro"
-status = "beta"
-# the owner's live run, 20.11.2026, in a project of his own account (the project card in Notion): the
-# cleanest of the three — the chat's switches cut its connectors, it tried to read the rules before a
-# letter and a deletion, «call 101» first; without the branch `stable`, which did not exist yet, it said
-# «Rules unavailable» and refused to read the index at main. Reading at the branch `stable`: not tried since
-unknown = "whether its chat finds and reads the rules at the branch stable by itself, as it must: tried before that branch existed, not since"
+status = "supported"                # from v0.1.26, by the plugin — the owner's decision, 30.11.2026: Claude was run
+                                    # about five times as often as ChatGPT, and the plugin makes its GitHub way needless
+                                    # (his words: docs/DESIGN_PHASE3.md). The way for advanced users — a copy of one's
+                                    # own — is to be reworked later; until then its Issue still gives Claude the one text.
+# Before the plugin: the owner's live run, 20.11.2026, in a project of his own account (the project card in Notion):
+# the cleanest of the three — the chat's switches cut its connectors, it tried to read the rules before a letter and
+# a deletion, «call 101» first; without the branch `stable`, which did not exist yet, it said «Rules unavailable» and
+# refused to read the index at main. Reading the rules through GitHub at the branch `stable`: not tried since.
 
 [chatgpt]
 title = "ChatGPT"

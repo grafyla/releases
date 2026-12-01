@@ -1,8 +1,8 @@
 {
-  "commit": "e8f9b1e107b469c46932c87f64b72ca81b1101da",
+  "commit": "5dfc31a734ce0c23fb025e341f1bc148d136ab9a",
   "how": "by hand",
-  "moved": "2026-11-30T18:31:08Z",
-  "reason": "the owner's go of 30.11.2026: text mark 10 after his runs of mark 9 (memory-files #2094, #2101)",
-  "release": "v0.1.25",
+  "moved": "2026-12-01T05:34:39Z",
+  "reason": "Release v0.1.26: Claude's plugin lines in a block, settings shown before the yes; the owner's word 01.12.2026",
+  "release": "v0.1.26",
   "withdrawn": []
 }
