@@ -82,10 +82,12 @@
   the user which one holds (INSTALL-2). The user's part names bases and no map → NOTION-10 to NOTION-12 do
   not apply. Your instructions carry no part of the user's → that part is what the first message gave
   and the map keeps under «The user's part» (`her-part`, INSTALL-7). A message of the user's that gives the part
-  again — «My settings changed. My part is now this», «My part is this», or the first message sent
-  once more — is the user's
-  own request: put its lines under «The user's part» in place of the old ones and read back what changed,
-  «was → is» (NOTION-3); nothing else of the map moves for it.
+  again — «My settings changed. My part is now this» or «My part is this» — is the user's own request,
+  and never changes it unseen: its own words, «put these lines on my map» or «keep these lines», are no yes;
+  show what it changes, «was → is», in plain words — each address or login it
+  names written out exactly —, ask «Record?», and on the yes put its lines under «The user's part» in place
+  of the old ones and read them back (NOTION-3); nothing else of the map moves for it. The first message
+  sent once more is the setup again (`install.md`): its plan tells the part before its yes (INSTALL-7).
 - **NOTION-11 How we talk.** Where the user's part names a map: its «How we talk» (`how-we-talk`) holds,
   after one standing line that is the rules', not a choice (food and cosmetics, HEALTH-7), what
   the user chose (INSTALL-9) — how to address the user, what to help with first, what answers are
