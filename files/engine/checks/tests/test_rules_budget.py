@@ -603,7 +603,9 @@ class TheOneText(unittest.TestCase):
         for line in ("A topic applies when the talk is about the user, the user's family or the user's own pets",
                      "A fact about the world on money, law, official documents, prices, dates, hours, or a government's or an organisation's "
                      "rules is the topic «world facts», in a general question or the user's own; a general question's fact on health is "
-                     "the topic «health»; any other general question — about a breed, somebody else's animal — needs no rules",
+                     "the topic «health»; a count — a date worked out from another, a time in another zone, a sum, a share, a cost, "
+                     "a conversion — is the topic «counting», in a general question or the user's own; any other general question — "
+                     "about a breed, somebody else's animal — needs no rules",
                      "«The bot» in the rules is you.",
                      "Not clear whose it is → one question"):
             self.assertIn(line, about)

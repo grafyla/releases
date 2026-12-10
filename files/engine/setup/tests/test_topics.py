@@ -541,8 +541,10 @@ class ThisTemplate(unittest.TestCase):
         self.assertTrue(set(stable.index_names(text)) <= set(self.files))
         # one short read: 4 096 bytes from #59 to mark 9. From mark 9 the index is read in every chat and holds what the
         # one text has no room for — whose talk a topic is, the topics «world facts» and «payment data and secrets»,
-        # «The bot» — so it grew on purpose (4 826 bytes at v0.1.24); the bound still stops a growth nobody decided
-        self.assertLess(len(text.encode()), 5000, "the index is one short read")
+        # «The bot» — so it grew on purpose (4 826 bytes at v0.1.24). The first wave of counting (memory-files #2250, the
+        # owner's «Go» of 10.12.2026) adds the topic «counting» and its words in `about`: 5 161 bytes. The bound still
+        # stops a growth nobody decided
+        self.assertLess(len(text.encode()), 5300, "the index is one short read")
         self.assertEqual(release.publication_findings({"rules-index.md": text.encode()}), [])
 
     def test_the_command_prints_the_same_index(self):
