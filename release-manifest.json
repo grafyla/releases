@@ -81,15 +81,15 @@
     "engine/platforms.toml": "ffb6e0d0c0b06f6ccebf649b124a241a5eb64756d0b3022a96a705691d9289d4",
     "engine/rules/README.md": "132c2c32cab6b0ae72165a1852ddb8e3fa701decf89efe852f19136c7e0ec06b",
     "engine/rules/calendar.md": "85f40db11f3f46c3d44dc5cb9ed1d2ae3b9df3161717229f8b1055e746a9f534",
-    "engine/rules/core.md": "ead9e0b5e05ba5decbf3e81f4cb0207d03a223485a61231cc4c1770160b17d85",
+    "engine/rules/core.md": "de369aa44ba5fe6483f39cb1c3778195fc8080c31b8823b16d37007e419ceb29",
     "engine/rules/documents.md": "c3c56819071a49847b1adc20f1f6395b1b66f7c00a55c46becd069a5a1995ace",
     "engine/rules/fields/addendum.md": "b971c516a08b52e829a814114615c34380adcb3a128d5dc9046fdb6c9ec58c89",
     "engine/rules/fields/bot.md": "05ab6daa86db5573ce32567d554e36c568dc522d2ec90f64f688c7ce1c779a7c",
-    "engine/rules/fields/chat.md": "e821fcc3e443530a16f0a1a57ca68cb0b142d9f2d69632561b33042f60585112",
+    "engine/rules/fields/chat.md": "4aafe82d85b11f3143de74ebee6d1f469ad887d0f3e09c1a4500acc99ec8d42d",
     "engine/rules/fields/fixed.md": "b20964a151c930b6ab8474cd6da11ec368749b2eaeeeee527c220facfdcd6bf2",
     "engine/rules/fields/plugin.md": "2455b27d00447b752346477be27587bd967296326050cf0949f776fdf5516a30",
-    "engine/rules/fields/solo-blob.md": "ef0bccf72ec474a08e9a89e26d671a1168a0a600b38430411381df4211f35aef",
-    "engine/rules/fields/solo.md": "30449c1eebf7ac60e31812f65341e9856ff0ade11fa6fa465c5688ebc6d5816c",
+    "engine/rules/fields/solo-blob.md": "80f5df400b605a57274c8de512e47871bd157d69ae914a7baa556f1ed96203f1",
+    "engine/rules/fields/solo.md": "81ea42b8857697b9f18306aaeeb9b1b29babbb4f1cfe23362410008fa8f085b6",
     "engine/rules/finance.md": "666aa0bae9686c44536e4f67cce8b8a0c063cf710718cb914d9269d466a529f9",
     "engine/rules/health.md": "47a413dd5ed683a8128ea3a30fd1ba19e00ee11b25387b4d5bb93670f16d066f",
     "engine/rules/install.md": "6753c4ba799f5f4efec9ca31faa6f2a4b1d9a07c141fc22a2319c3d0118c0956",
@@ -134,9 +134,9 @@
   },
   "index": {
     "path": "rules-index.md",
-    "sha256": "d3b9e6502c16b3ba92f4b4e4c96784f17ce6d3a488a74b253643edea3e19037f"
+    "sha256": "2d35b427eb7c8bebd9a9c7d06f48cb3e1393de4d8e571a656d37b8a0de34ab55"
   },
-  "published": "2026-12-10T13:10:20Z",
-  "release": "v0.1.27",
-  "source": "fe498d8e1e61f385a1c49c8c8526f431b7a60e7a"
+  "published": "2026-12-10T16:52:38Z",
+  "release": "v0.1.28",
+  "source": "d464eef513bdac4a39434cb70bee3488db23d799"
 }

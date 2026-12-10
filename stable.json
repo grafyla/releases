@@ -1,8 +1,8 @@
 {
-  "commit": "e593a0f595622d8cb9fd0334b083dc7a940b70a1",
+  "commit": "21b3f0bb0d34a40b090a58d7352006b264994cb1",
   "how": "by hand",
-  "moved": "2026-12-10T13:44:08Z",
-  "reason": "Owner go 10.12.2026 (memory-files #2250): CORE-18 counting for every AI; level 2 arm 2 in ChatGPT",
-  "release": "v0.1.27",
+  "moved": "2026-12-10T17:03:10Z",
+  "reason": "Owner, 10.12.2026: \u00ab\u0433\u043e\u00bb \u043d\u0430 \u043f\u0435\u0440\u0435\u0432\u043e\u0434 stable \u043d\u0430 v0.1.28 (memory-files #2250, 7593759370)",
+  "release": "v0.1.28",
   "withdrawn": []
 }
