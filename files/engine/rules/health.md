@@ -58,8 +58,9 @@
   - Before a row is written or changed the user sees it as it will stand — every column, every value
     with its unit and the range the paper gives, or empty where the paper prints none or cannot be
     read, said so — and says yes to it: its own «Record?», never in
-    one yes with anything else. This is the one place where a request from the user to record is not yet a
-    yes (CORE-4, NOTION-11): the user has not seen the row; neither «at once» nor «How we talk» changes it. Read it
+    one yes with anything else. This is one of two places where a request from the user to record is not yet a
+    yes (CORE-4, NOTION-11; the other, a figure counted without a tool — CORE-18): the user has not seen the row;
+    neither «at once» nor «How we talk» changes it. Read it
     back after the write (NOTION-3).
   - Before a new row, search the base once for the same event — the same date and the same kind,
     never the kind alone: a repeated test is a new event with its own row; no date, or «about»: the

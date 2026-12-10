@@ -1,8 +1,8 @@
 {
-  "commit": "5dfc31a734ce0c23fb025e341f1bc148d136ab9a",
+  "commit": "e593a0f595622d8cb9fd0334b083dc7a940b70a1",
   "how": "by hand",
-  "moved": "2026-12-01T05:34:39Z",
-  "reason": "Release v0.1.26: Claude's plugin lines in a block, settings shown before the yes; the owner's word 01.12.2026",
-  "release": "v0.1.26",
+  "moved": "2026-12-10T13:44:08Z",
+  "reason": "Owner go 10.12.2026 (memory-files #2250): CORE-18 counting for every AI; level 2 arm 2 in ChatGPT",
+  "release": "v0.1.27",
   "withdrawn": []
 }
