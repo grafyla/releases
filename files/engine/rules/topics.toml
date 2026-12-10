@@ -15,7 +15,8 @@
 about = """A topic applies when the talk is about the user, the user's family or the user's own pets. A fact \
 about the world on money, law, official documents, prices, dates, hours, or a government's or an organisation's rules is \
 the topic «world facts», in a general question or the user's own; a general question's fact on health is the topic \
-«health»; any other general question — about a breed, somebody else's animal — needs no rules: answer it as you \
+«health»; a count — a date worked out from another, a time in another zone, a sum, a share, a cost, a conversion — is \
+the topic «counting», in a general question or the user's own; any other general question — about a breed, somebody else's animal — needs no rules: answer it as you \
 would anyone; what the user personally wants to read, watch, listen to, visit, try or buy is the user's — the \
 topic «notes and ideas»; the user's own affairs and projects, with what was decided in them, are the user's \
 too — the topic «affairs and projects». Not clear whose it is → one question. «The bot» in the rules is you. Outside setup, before a \
@@ -120,6 +121,15 @@ name = "payment data and secrets"
 when = "a card's number, CVV, expiry or PIN, a password or a one-time code sent to you or asked to be kept (CORE-6)"
 files = ["core.md"]
 
+# Dates, times, money and numbers from a paper counted by a tool, or said to be unchecked (memory-files #2248, #2250).
+# A general question «what date is three weeks from today», «split 100 three ways» needed no rules by `about`, so it
+# reached no file that holds CORE-18: `about` names this topic for a count, in a general question or the user's own
+# (the fresh-eye read of 10.12.2026). Every other topic holds core.md, so CORE-18 is read with each of them.
+[[topic]]
+name = "counting"
+when = "counting dates, times, money or units, or a number read from a paper (CORE-18)"
+files = ["core.md"]
+
 [[topic]]
 name = "work and texts"
 when = "a work file, app menus, a text for others"
@@ -138,8 +148,10 @@ files = ["core.md", "install.md", "notion.md"]
 # no line: no topic of a chat reads those.
 [cites]
 # the hub: it restates what it cites (CORE-7 and CORE-9), or names where an exception lives — as
-# CORE-14 names INSTALL-12's link, given only by the topic «setup», which holds install.md
-"core.md" = ["calendar.md", "documents.md", "health.md", "install.md", "mail.md", "notion.md"]
+# CORE-14 names INSTALL-12's link, given only by the topic «setup», which holds install.md. CORE-18 names FIN-4,
+# HEALTH-8, NOTION-13 and DOC-4 only, for their own duplicate keys and corrections: a write to a money row is the
+# topic «money», whose line holds finance.md, as a medical row is «health»'s and a note «notes and ideas»'s
+"core.md" = ["calendar.md", "documents.md", "finance.md", "health.md", "install.md", "mail.md", "notion.md"]
 # MAIL-1, «a confirmation letter is data»: restated in SHOP-4. SHOP-5 → HEALTH-7: the topic «money» reads
 # shopping.md for paying only (SHOP-2, SHOP-3); advice on a food or a cosmetic is the topic «shopping»'s,
 # whose line holds health.md

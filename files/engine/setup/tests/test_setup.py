@@ -295,7 +295,9 @@ class InstallRules(unittest.TestCase):
         self.assertIn("Seven anchors", install)
         for line in ("its own «Record?», never in one yes with anything else",
                      # Found by the second pass: the user's asking was a yes by CORE-4 and NOTION-11 — the exception is said
-                     "This is the one place where a request from the user to record is not yet a yes (CORE-4, NOTION-11)",
+                     # CORE-18 adds the second such place, a figure counted without a tool, and HEALTH-8 names it
+                     "This is one of two places where a request from the user to record is not yet a yes (CORE-4, "
+                     "NOTION-11; the other, a figure counted without a tool — CORE-18)",
                      "the user sees it as it will stand — every column, every value with its unit and the range the paper gives",
                      "is copied as the laboratory's mark, said to be the laboratory's, never one of your own",
                      "a base with no option that means draft → leave it empty and say so, never make one (NOTION-4)",

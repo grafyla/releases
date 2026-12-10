@@ -1,8 +1,9 @@
 """The template is English for everyone (docs/DESIGN.md §11): no
-Cyrillic or Hebrew anywhere in the tracked files but docs/, with three exceptions, each
+Cyrillic or Hebrew anywhere in the tracked files but docs/, with five exceptions, each
 for a reason — C5 catches Latin/Cyrillic look-alike swaps, so its comments and its tests
 show Cyrillic words; C4's tests hold an Israeli ID written the Israeli way and Russian
-lines that must not trip the number patterns. docs/ is the design record and is not
+lines that must not trip the number patterns; the counting script that reads a paper
+reads the shekel, the units and the months as Israeli and Russian papers write them, and its test holds that. docs/ is the design record and is not
 checked here. The person's language lives
 in the user's part, under user/, never in the engine."""
 import re
@@ -16,6 +17,8 @@ ALLOWED = frozenset({
     "engine/checks/text_check.py",            # C5: the look-alike examples are Cyrillic by nature
     "engine/checks/tests/test_text.py",       # C5's fixtures
     "engine/checks/tests/test_numbers.py",    # C4: an Israeli ID as Israelis write it; Russian lines that must pass
+    "engine/scripts/record.py",               # shekel, units, months as Hebrew and Russian papers write them
+    "engine/scripts/tests/test_record.py",    # its fixture
 })
 SKIP_PREFIX = "docs/"
 
