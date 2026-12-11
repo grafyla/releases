@@ -43,7 +43,9 @@
   its source on the row's page. A policy whose «Documents» row holds its «valid until»: `due` is that day,
   read from that row, and one event is offered for both. Nothing looks at a date by itself (INSTALL-11):
   never promise to remind — offer a calendar event (CORE-3, `calendar.md`). A `due` already past when you
-  read the row → say so in one line and ask what the row says now; never move it on your own.
+  read the row → the user has already given the date that holds now → count from it (CORE-19) and keep
+  the row as it is until the user's yes; else say so in one line and ask what the row says now; never
+  move it on your own.
 - **FIN-6 Answers from the rows.** «What leaves on the 10th», «when does the car insurance renew»,
   «what does the car cost us a year» → search the base, never read it whole when your tool can
   filter; a sum over the year is the plan the rows give, said so — not what was paid —, with how many

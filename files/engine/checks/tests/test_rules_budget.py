@@ -650,7 +650,9 @@ class TheOneText(unittest.TestCase):
                      "It never stands in for a reading your instructions or these rules require: the user's health "
                      "profile — the map's `health` — is read before any talk of medicines, supplements, procedures or symptoms, "
                      "whatever the user has just said",
-                     "where the two differ on something that matters → show both and ask",
+                     # The owner's word of 11.12.2026 after run 4 (memory-files #2250, 7618712044): a difference
+                     # between the user's words and Notion is asked about only as CORE-19 says.
+                     "a difference between the two is shown and asked about only as CORE-19 says",
                      "unread is not «not found», and not «nothing recorded»",
                      "Your instructions' «rules may waive» is two rules and no other. DOC-15's: a row of «Documents» "
                      "with no date «valid until» — nothing is said or asked of the date. And HEALTH-7's: a food, a "
@@ -707,6 +709,33 @@ class TheOneText(unittest.TestCase):
                      "unless the user asks about it"):
             self.assertIn(line, core, "what the index repeats is CORE-14's and CORE-16's")
         self.assertIn("**NOTION-8 What is not in Notion is not known; your memory is a hint.**", notion)
+
+    def test_plain_words_are_taken_as_said(self):
+        """The owner's word of 11.12.2026 after run 4 (memory-files #2250, 7618712044): the user's plain words —
+        a date, a time, a sum, a dictated text — are not checked again by a caveat or changed, and a difference
+        between them and the user's Notion is asked about only where CORE-19's (b) or (c) turns on it. The text's
+        «A real difference → show both and ask» stands as it is (its fingerprint): CORE-19 says which is real."""
+        core = " ".join((FIELDS.parent / "core.md").read_text(encoding="utf-8").split())
+        notion = " ".join((FIELDS.parent / "notion.md").read_text(encoding="utf-8").split())
+        for line in ("are taken as said, and a text the user dictated keeps the user's words: no caveat that "
+                     "checks them again («sure?», «but that is a Saturday»), no word of them changed",
+                     "only what cannot be what it says is asked, as «Never a guess» says (CORE-18)",
+                     "an action the user asks for at a time already past is said to be impossible, never moved on "
+                     "your own",
+                     "a signature (DOC-10) or the calendar's guest invitation (CAL-1) — inside the one confirmation "
+                     "CORE-4 or DOC-10 asks",
+                     # Tolik's note 1 on #118: both branches of (b) — the guest invitation has no confirmation.
+                     "go by the user's words, with no question; the difference is real — both shown, one question — "
+                     "only where it would change what (b) names, asked where (b) asks: inside that one confirmation, "
+                     "or, where none is asked, before the event is made; or where (c) holds"):
+            self.assertIn(line, core)
+        # Tolik's note 2 on #118: a past `due` asks nothing when the user has already given the date.
+        finance = " ".join((FIELDS.parent / "finance.md").read_text(encoding="utf-8").split())
+        self.assertIn("the user has already given the date that holds now → count from it (CORE-19) and keep the row "
+                      "as it is until the user's yes; else say so in one line and ask what the row says now", finance)
+        self.assertIn("Notion and what the user says now differ → the user's words, asked about only as CORE-19 says",
+                      notion)
+        self.assertIn("A real difference → show both and ask", " ".join(self.TEXT.split()))
 
     def test_send_has_no_exception(self):
         """«Send?» for every message, a dictated one too (the owner's decision of 26.11.2026; MAIL-8). The text
