@@ -1,8 +1,8 @@
 {
-  "commit": "bcf67b26010e7f02368a70f1d519fc15b79254c8",
+  "commit": "fdcb2275f83710a40136884d463b38a594d5e8da",
   "how": "by hand",
-  "moved": "2026-12-11T12:24:39Z",
-  "reason": "Owner, 11.12.2026, chat with Claude Code: \u00ab\u043c\u0435\u0440\u0436\u0438 31\u00bb and \u00ab\u0433\u043e\u00bb to move stable to v0.1.31",
-  "release": "v0.1.31",
+  "moved": "2026-12-11T18:14:50Z",
+  "reason": "Owner 11.12.2026: \u00ab\u043c\u0435\u0440\u0436\u0438 32 \u0438 \u0433\u043e \u043d\u0430 stable\u00bb (CORE-19, dictated text)",
+  "release": "v0.1.32",
   "withdrawn": []
 }

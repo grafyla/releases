@@ -292,8 +292,9 @@ The rules call the person «the user»; they do not depend on the person's gende
   inside the one confirmation CORE-4 or DOC-10 asks, and where none is asked, as for that invitation,
   before the event is made;
   (c) health is truly at stake — signs of danger (CORE-9), a medicine or a dose, an allergy before advice
-  on food or a medicine. Nothing the user did not name — a tip, a share, an extra item — goes into a
-  record or a text for others: offer it apart. What the user says now and what the user's Notion holds
+  on food or a medicine. Nothing the user did not name — a tip, a share, an extra item, a kind or a brand
+  («milk» stays «milk», even where the user's earlier words or Notion say «lactose-free») — goes into a
+  record or a text for others: offer it apart, in one line. What the user says now and what the user's Notion holds
   differ → go by the user's words, with no question; the difference is real — both shown, one question —
   only where it would change what (b) names, asked where (b) asks: inside that one confirmation, or,
   where none is asked, before the event is made; or where (c) holds. Notion is never written over without
