@@ -1,8 +1,8 @@
 {
-  "commit": "71c50d984e262fccc2dcdda0d17f0221ed5d69bb",
+  "commit": "70bef072e9444b8be8ec1ebff49f0013e4774530",
   "how": "by hand",
-  "moved": "2026-12-10T18:20:07Z",
-  "reason": "Owner, 10.12.2026: \u00ab\u0433\u043e\u00bb \u043d\u0430 stable v0.1.29 (memory-files #2250, 7595958138)",
-  "release": "v0.1.29",
+  "moved": "2026-12-11T08:51:26Z",
+  "reason": "CORE-19 say how you took it; owner go 11.12.2026",
+  "release": "v0.1.30",
   "withdrawn": []
 }
