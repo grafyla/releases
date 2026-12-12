@@ -54,7 +54,7 @@ class Build(unittest.TestCase):
             self.assertIn(line, config)
         self.assertIn(f"the page titled «… · {setup.MAP_KEY}»", part,
                       "the user's part names a map: what NOTION-10 to 12, CORE-4 and MAIL-8 ask before they apply")
-        self.assertIn("record nothing in Notion", FIXED,
+        self.assertIn("go on; record only where told", FIXED,
                       "no map, not installing: the text says it — it is in every chat, the user's part only on the map")
         self.assertIn("«call your local emergency number»", part, "the fallback when the AI is not sure")
         self.assertIn("The user's country: IL. Its emergency number — name it from what you know", part,
@@ -457,7 +457,9 @@ class InstallRules(unittest.TestCase):
         notion = (HERE / "rules/notion.md").read_text(encoding="utf-8")
         for line in ("**NOTION-10 The map.**", "never by guessing", "An anchor marked `none` — left out, the user's choice — does not exist",
                      "never make the anchor on your own", "The map the user's part names cannot be found",
-                     "outside setup record nothing in Notion"):
+                     # mark 11 (the owner, 11.12.2026, memory-files #2280): the map lost stops no write, and lets no guess in
+                     "Nothing waits for it meanwhile", "not said → ask where", "never a page guessed",
+                     "never a base made on your own"):
             self.assertIn(line, flat(notion))
         solo = (HERE / "rules/fields/solo.md").read_text(encoding="utf-8")
         self.assertIn("her Notion (below)", solo, "the user's part below names a map, or the pilot's bases")
@@ -629,8 +631,8 @@ class InstallRules(unittest.TestCase):
         self.assertIn("Read the profile yourself, first and unasked, before the answer: never hold the answer back as "
                       "«not read yet», and ask the user nothing about it before you have read it — only a profile you "
                       "tried to read and could not is unread.", health)
-        # The text itself was not touched by that release; its mark now is mark 10 (test_rules_budget.py).
-        self.assertTrue(FIXED.rstrip().endswith("TEXT MARK 10."))
+        # The text itself was not touched by that release; its mark now is mark 11 (test_rules_budget.py).
+        self.assertTrue(FIXED.rstrip().endswith("TEXT MARK 11."))
 
 
 class ThePilot(unittest.TestCase):
@@ -798,13 +800,13 @@ class TheIssue(unittest.TestCase):
                 self.assertNotIn("jsdelivr", page.lower(), "no third party between GitHub and the chat")
                 self.assertIn("run the workflow «settings» in this repository: it gives you one message to send", page)
         for platform in pages:
-            self.assertTrue(setup.field_text(row=self.table[platform]).endswith("\n\nTEXT MARK 10."),
+            self.assertTrue(setup.field_text(row=self.table[platform]).endswith("\n\nTEXT MARK 11."),
                             "the text ends with its mark (CORE-16), which the Issue names for a paste cut short — the "
                             "addendum stands before it")
-        self.assertIn("Check that its last line came in too: it is «TEXT MARK 10.» — keep it: your AI reads it to "
+        self.assertIn("Check that its last line came in too: it is «TEXT MARK 11.» — keep it: your AI reads it to "
                       "know its text is whole and current. The text is the same for everybody", pages["grok"])
         addendum = setup.ADDENDUM.read_text(encoding="utf-8").strip("\n")
-        self.assertIn(f"\n\n{addendum}\n\nTEXT MARK 10.\n```", pages["chatgpt"], "ChatGPT's text: the addendum before the mark")
+        self.assertIn(f"\n\n{addendum}\n\nTEXT MARK 11.\n```", pages["chatgpt"], "ChatGPT's text: the addendum before the mark")
         self.assertNotIn(addendum.split(".")[0], pages["grok"] + pages["claude"], "no addendum where the row asks for none")
         self.assertIn("Open Grok app: the instructions field.", pages["grok"])
 
@@ -1034,8 +1036,9 @@ class WhatThePlatformItselfAsked(unittest.TestCase):
         self.assertIn("«Start the setup», in an older message «Start the installation»", topic["when"],
                       "the index names the topic for both first messages: the older one asks for a topic «installation»")
         self.assertIn("the setup by its rules is the one exception", " ".join(FIXED.split()),
-                      "the text's «record nothing without a map» must not stop the setup that makes the map — run by its "
-                      "rules, which the message «Start the setup» has read (U2 of 30.11.2026: a setup with no rules is none)")
+                      "the text's «record only where told» without a map must not hold back the setup that makes the map, "
+                      "which writes by its own plan — run by its rules, which the message «Start the setup» has read "
+                      "(U2 of 30.11.2026: a setup with no rules is none)")
 
     def test_her_one_yes_covers_the_plan_shown_whole(self):
         """The field's «One yes, one action» beside the Issue's «one yes for the whole plan»."""

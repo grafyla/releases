@@ -1,8 +1,8 @@
 {
-  "commit": "fdcb2275f83710a40136884d463b38a594d5e8da",
+  "commit": "c905db5a92e84e34d9933a3a656cfac62aa49d88",
   "how": "by hand",
-  "moved": "2026-12-11T18:14:50Z",
-  "reason": "Owner 11.12.2026: \u00ab\u043c\u0435\u0440\u0436\u0438 32 \u0438 \u0433\u043e \u043d\u0430 stable\u00bb (CORE-19, dictated text)",
-  "release": "v0.1.32",
+  "moved": "2026-12-12T09:47:18Z",
+  "reason": "Owner 12.12.2026: \u00ab\u201e\u043c\u0435\u0440\u0436\u0438 33\" \u0438 \u201e\u0433\u043e \u043d\u0430 stable\" \u043f\u043e\u0441\u043b\u0435 \u0445\u043e\u0440\u043e\u0448\u0435\u0433\u043e \u0432\u0435\u0440\u0434\u0438\u043a\u0442\u0430\u00bb; Tolik APPROVE WITH NOTES (releases #33, 7648935453)",
+  "release": "v0.1.33",
   "withdrawn": []
 }
