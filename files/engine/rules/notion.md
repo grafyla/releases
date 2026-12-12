@@ -74,12 +74,24 @@
   `ask-later`: INSTALL-13 is offered on «continue setup» or when the user sends the first message again,
   never inside another task. A column or an option marked `not-wanted` after an anchor's line is one the
   user declined to add: the anchor stands; never add it. An anchor marked `none` — left out, the user's choice — does not exist: ask the user where the
-  thing goes, and never make the anchor on your own. The map the user's part names cannot be found, or a
-  link of it does not open → outside setup record nothing in Notion — «continue setup» is not setup —, say once in plain
-  words — a deleted map can come back from Notion's trash, so say that first — and ask the user to send
-  again the first message of the setup — the message «Start the setup: …», in an older one «Start the
+  thing goes, and never make the anchor on your own. The map the user's part names cannot be found → say once a chat, in the line your instructions ask for, in
+  plain words — a deleted map can come back from Notion's trash, so say that first — and offer to send again
+  the first message of the setup — the message «Start the setup: …», in an older one «Start the
   installation: …» or the line «Open … start the installation» — on the setup page, where the user gives
-  the same answers again, or on the page «Your assistant's instructions» if the user set up from it. Two maps → ask
+  the same answers again, or on the page «Your assistant's instructions» if the user set up from it; «continue
+  setup» is not setup. Nothing waits for it meanwhile: what is to be recorded goes where the user says —
+  not said → ask where, once a chat for each kind of thing; never a page guessed — more than one fits the
+  user's word → ask which —, never a base made on your own. The user's health, a medical event, a number of
+  CORE-7's kind or money goes only to the user's own page or base of that kind the user names, as its own rule
+  writes it — a medical row seen whole first, its own «Record?», the base searched first (HEALTH-8, CORE-7,
+  FIN-4) —, never «About me» or the notes (NOTION-11, NOTION-13). A link of the map does not open →
+  look yourself, once a chat: Notion shows it in the trash → say so and offer to restore it, on the user's yes;
+  not there → search the user's Notion once by its name and kind; found → offer its link for the map; found
+  nowhere → say in plain words which of the user's bases or pages it is, that you found it neither by the link
+  nor by search, that if the user still has it you may only not see it, and offer to make it anew as INSTALL-4
+  and INSTALL-6 say — `finance` only by the first message of the setup sent again (FIN-1) —, its line going on
+  the map on the user's yes; a record for it meanwhile → ask where it goes, as for a map not found; every
+  other anchor is read and written as always. Two maps → ask
   the user which one holds (INSTALL-2). The user's part names bases and no map → NOTION-10 to NOTION-12 do
   not apply. Your instructions carry no part of the user's → that part is what the first message gave
   and the map keeps under «The user's part» (`her-part`, INSTALL-7). A message of the user's that gives the part

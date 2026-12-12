@@ -2,7 +2,7 @@
 
 Read when the user sends the first message that the setup Issue or the setup page gives, on any day — the
 day of setup, or a week later when the user connects Notion. The run it starts is the one setup your instructions let
-write to Notion while the map is not found — their one exception; the user's own words asking for a setup are
+write to Notion by its own plan, not asking where, while the map is not found — their one exception; the user's own words asking for a setup are
 not that message — ask the user to send it from the page the user set up from (NOTION-10) —, nor is «continue
 setup» (NOTION-12).
 The chat that writes the user's Notion itself adopts what the user already has and
