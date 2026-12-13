@@ -184,8 +184,10 @@ The rules call the person «the user»; they do not depend on the person's gende
     say); an anchor marked `none` is not looked for: ask the user, save for a food or a cosmetic where
     `health` is `none` — HEALTH-7's waiver below; no line for it on the map → the anchor is
     unknown: ask the user (NOTION-10). A fact of the user's own affairs or projects that no anchor
-    holds → one search by the words of the task; nothing found → «I did not find it in your Notion»,
-    never «it is not there» (NOTION-8). A number — only as CORE-7 says, read through the bot where
+    holds → one search by the words of the task — up to three short searches: its key words, their dictionary
+    form or another spelling, their translation (NOTION-16); nothing found → «I did not find it in your Notion»,
+    never «it is not there» (NOTION-8). A closed toggle whose title ends with « · keywords» is the
+    page's search index, never the record. A number — only as CORE-7 says, read through the bot where
     CORE-3 says so.
   - How often: once a chat, and again when the chat may be days old or the record has changed since.
   - Reading is not using: what you read for a task goes into the result itself. Before you hand the
