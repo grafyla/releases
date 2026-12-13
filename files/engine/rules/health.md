@@ -111,6 +111,7 @@
     the page's line «was → is» and change the page only on its own yes; the page holds the
     profile, the row the event, and numbers are not copied from one to the other.
   - Look first: before talking about the user's tests, results or past visits, search the base once,
+    made as NOTION-16 says,
     kept to it where your tool allows; never read it whole; «I did not find it in your records»,
     never «there is none». A repeated test → compare with the latest earlier row you found by
     `date`, never with your memory, and say it is the latest you found: the change as value, was,
