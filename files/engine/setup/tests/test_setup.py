@@ -381,6 +381,38 @@ class InstallRules(unittest.TestCase):
                      "use the formal «you» where the user's language has one"):
             self.assertIn(line, text)
 
+    def test_the_grok_probe_of_15_12(self):
+        """memory-files #1929 (the setup in a clean Grok, 15.12.2026) and claim #2351: the link «it worked» was left out
+        in both runs, the questions of INSTALL-9 came with no word that the setup goes on, the first of them read two
+        ways, the caveats of INSTALL-13 came cut, health went in on one yes with the map and once with none, the
+        rules' own words reached the user. The owner's words that day: medicines and allergies are asked about even
+        on «at once», and the user is told so at the start."""
+        text = flat(self.TEXT)
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        for line in ("never how these rules run: no rule's name or number, no «exception», and none of the map's words",
+                     "and if the user later lets you record new things at once, the user's medicines, allergies and "
+                     "illnesses still wait for «Record?» (NOTION-11)",
+                     "wait for the answer: the setup of Notion, INSTALL-2 on, comes in your next message",
+                     "say nothing of keys to the user",
+                     "Before the first question still to come, one line in the user's language: the setup goes on",
+                     "«How should I address you: by your name or another, formally or informally?»",
+                     "never so that it reads as how the user is to address you",
+                     "The read-back shows the four only and its yes covers them only; what the user must avoid is read "
+                     "back apart, after the four are written, with its own «Record?»",
+                     "any other reply, the user moving on to something else included, counts as «not now»",
+                     "never twice in one setup, so not again here when NOTION-12 has just offered it",
+                     "The setup ends in one order and is not over before it: INSTALL-10's line and the blocks the user "
+                     "takes now, then INSTALL-13's offer, then what works on the platform",
+                     "«The setup is done», or words like them, come only with these closing lines, never instead of them",
+                     "saying first, all of it, in plain words: that nothing is taken out of your memory"):
+            self.assertIn(line, text)
+        for line in ("the user's health fund or insurer and the user's doctors are no such case: on «at once» they go to "
+                     "«Health» at once, read back",
+                     "one for the whole health block, never one per line, a medical row apart (HEALTH-8)",
+                     "the health fund or insurer and the doctors in «Health», below",
+                     "inside a setup, INSTALL-12's closing lines follow"):
+            self.assertIn(line, notion)
+
     def test_the_link_it_worked(self):
         """DESIGN_PHASE3 §5a, «The counter»: an installation of the one text ends with the link of the page «it
         worked», where one line goes only on the user's own press; the AI never opens it. The link names the AI
@@ -423,7 +455,7 @@ class InstallRules(unittest.TestCase):
                      "first why you ask: you will keep to it when you suggest food or recipes, choose a cosmetic or "
                      "order something, without a reminder each time",
                      "The user may skip any: a skip is written «unknown», and the default holds",
-                     "«only what the user tells me directly; health and numbers — „Record?“ first»",
+                     "«only what the user tells me directly; medicines, allergies, illnesses and numbers — „Record?“ first»",
                      "the user answered nothing → one line, «nothing chosen — the defaults hold», is the read-back",
                      "What the user must avoid goes to «Health» only on its own «Record?» — a write into a page of the user's, "
                      "as INSTALL-5 allows; a skip writes nothing into «Health»",
@@ -527,7 +559,7 @@ class InstallRules(unittest.TestCase):
                      "A name never lets you write to that person, or to anyone, on the user's behalf",
                      "Outside «continue setup» ask no block on your own",
                      "Three kinds of «no», kept apart",
-                     "and stop there. These five blocks are all it asks: never «Documents», a document, a number, a "
+                     "and stop there — inside a setup, INSTALL-12's closing lines follow. These five blocks are all it asks: never «Documents», a document, a number, a "
                      "file or a scan — the user adds those personally when a task needs one",
                      "«don't keep this» → use the answer in this chat only and write nothing",
                      "ask whether you may note just that on the map, with no reason",
