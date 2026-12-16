@@ -427,9 +427,10 @@ class InstallRules(unittest.TestCase):
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
         for line in ("an item is named by its title without « · » and its key, the map itself as «your settings», never "
                      "by its title (CORE-14)",
-                     "not even when you ask the language — never «in Russian, with English keys at the end of the titles»",
+                     "say nothing of keys to the user — not when you ask the language, not in the plan (INSTALL-4), not "
+                     "in a read-back",
                      "one line per anchor with its link: «Ready: what → link» — NOTION-3's read-back for what was made or "
-                     "adopted, in this word —",
+                     "adopted, «Ready» in place of «Recorded»",
                      "in the read-back the limit is said too, in the user's language and to the user: «only what you tell "
                      "me yourself; medicines, allergies, illnesses and numbers — I ask „Record?“ first»",
                      "until that yes an answer is taken, never recorded: acknowledge it in your own words, never "
@@ -459,8 +460,8 @@ class InstallRules(unittest.TestCase):
                      "to its own question",
                      "written by name as the user tells them, a skip as «unknown», read back (NOTION-11), on that standing "
                      "yes",
-                     "inside «continue setup» a block's answers wait for its yes all the same, the doctors and the health "
-                     "fund or insurer aside (NOTION-12)",
+                     "inside the setup or «continue setup» an answer of its questions waits for its yes all the same, the "
+                     "doctors and the health fund or insurer of the health block aside (NOTION-12)",
                      "what «at once» has already written of the block stays — say so in one line and offer to remove it, on "
                      "«Delete?»",
                      "offer to record what the user said so far and is not written yet",
@@ -471,6 +472,60 @@ class InstallRules(unittest.TestCase):
                      "doctors, the health fund or insurer — one the page already holds is not asked",
                      "On «at once», the doctors and the health fund or insurer are written by name as the user tells them"):
             self.assertIn(line, notion)
+
+    def test_the_repeat_of_16_12(self):
+        """memory-files #1929, the repeat of the setup after claim #2360, 16.12.2026: Claude (plugin 0.1.18, v0.1.36,
+        7779335819) read back «Ready» and «Recorded» in English in a Russian chat — the field's «Recorded: what → where»
+        and INSTALL-8's «in this word» taken literally; Grok («Expert», 7780158744) answered the language question
+        almost word for word with the phrase INSTALL-3 named as forbidden, showed the plan with the titles' keys, the
+        map by its title and the word «anchors», skipped INSTALL-10's line in silence, asked «what to help with first»
+        the wrong way round, wrote what the user loves into «Health» with what to avoid, and left «what annoys» out of
+        the map instead of «unknown» (7780298981). The owner's word to fix them all, with the setup page brought to
+        this release: memory-files #1929, 7780214060; claim #2364."""
+        text = flat(self.TEXT)
+        core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        for line in ("So is every word these rules or your instructions put in «» for you to say to the user — «Recorded: "
+                     "what → where», «Ready: what → link», «Record?», «In your notes: …» and the like —: in the language "
+                     "of the answer, the word a person of it would say, never the English word left in an answer in "
+                     "another language — in a Russian chat, the Russian word; a word they forbid you is forbidden in "
+                     "every language.",
+                     "Only a link, a file's path, a title or a column's or option's name as it stands in Notion, and what "
+                     "the user is to find or paste as printed — a message of the setup page, the lines from «GRAFYLA "
+                     "START.» — stay as they stand; «continue setup» is given in the user's language (INSTALL-10)."):
+            self.assertIn(line, core)
+        for line in ("«Ready» in place of «Recorded» and, like it, in the user's language (CORE-1): in a Russian chat the "
+                     "Russian word, never the English one",
+                     "where the plan gives a key to the hint of a column of the user's own (INSTALL-5), that hint is shown "
+                     "«was → is» as it will stand, its ending neither named nor explained",
+                     "The question and your word on its answer are about the language alone: «In which language should I "
+                     "name the pages and bases in your Notion?», then «They will be in <the language named>», and nothing "
+                     "more of the titles.",
+                     "In the plan each item goes by its title in the language of the names, without « · » and its key, and "
+                     "the map as «your settings», never by its title",
+                     "never as keys, anchors, blocks or marks (CORE-14).",
+                     "what the user must avoid (INSTALL-9), what the user likes, told with it (INSTALL-9), a block of "
+                     "NOTION-12 — go in only on their own yes",
+                     "what the user wants help with first — asked as what you are to help the user with: «What should I help "
+                     "you with first?», never so that it reads as what the user is to help with",
+                     "a half the user leaves unanswered is «unknown» too",
+                     "Only what the user must avoid goes there. What the user says with it that is no such thing — what the "
+                     "user likes, a perfume or a dish the user loves — is «About me»'s (CORE-12; a thing to try goes to the "
+                     "notes, NOTION-13): once what to avoid is written or skipped, it is read back in a message of its own "
+                     "with its own «Record?» — on «at once» too: an answer of the setup waits for its yes —; «About me» "
+                     "`none` → ask once where it goes, nothing written before the answer (NOTION-10); never into «Health».",
+                     "That line comes in your reply to INSTALL-9's last answer — with the read-back line of its last write, "
+                     "after a skip or a no alike —, or, when INSTALL-9 asks nothing, right after INSTALL-8's read-back; "
+                     "always before INSTALL-13 and the rest of INSTALL-12's end, and it is never skipped in silence: only "
+                     "no block left `ask-later` leaves it out."):
+            self.assertIn(line, text)
+        for line in ("«Recorded: what → where» — its word «Recorded» in the language of the answer (CORE-1): in a Russian "
+                     "chat the Russian word, never the English one —",
+                     "how to address the user, what the user wants help with first, what answers are"):
+            self.assertIn(line, notion)
+        self.assertNotIn("in this word", text, "read literally, it kept «Ready» in English")
+        self.assertNotIn("with English keys at the end of the titles", text, "the forbidden phrase came back almost word "
+                         "for word: the question is shown as it is to be asked instead")
 
     def test_the_link_it_worked(self):
         """DESIGN_PHASE3 §5a, «The counter»: an installation of the one text ends with the link of the page «it
