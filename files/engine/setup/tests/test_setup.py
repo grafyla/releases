@@ -402,15 +402,74 @@ class InstallRules(unittest.TestCase):
                      "any other reply, the user moving on to something else included, counts as «not now»",
                      "never twice in one setup, so not again here when NOTION-12 has just offered it",
                      "The setup ends in one order and is not over before it: INSTALL-10's line and the blocks the user "
-                     "takes now, then INSTALL-13's offer, then what works on the platform",
+                     "takes now, each write read back (NOTION-3), then, while `memory` is `ask-later`, INSTALL-13's "
+                     "offer or its one line, then what works on the platform",
                      "«The setup is done», or words like them, come only with these closing lines, never instead of them",
                      "saying first, all of it, in plain words: that nothing is taken out of your memory"):
             self.assertIn(line, text)
         for line in ("the user's health fund or insurer and the user's doctors are no such case: on «at once» they go to "
                      "«Health» at once, read back",
-                     "one for the whole health block, never one per line, a medical row apart (HEALTH-8)",
+                     "one for the whole health block, asked after its last answer — one write, its questions never in one "
+                     "message; on «at once», for its medicines, allergies and illnesses only —, never one per line, a medical "
+                     "row apart (HEALTH-8)",
                      "the health fund or insurer and the doctors in «Health», below",
                      "inside a setup, INSTALL-12's closing lines follow"):
+            self.assertIn(line, notion)
+
+    def test_the_grok_probe_of_15_12_evening(self):
+        """memory-files #1929, 7742988627 (the setup in Grok, «Expert», on v0.1.35, 15.12.2026 evening) and claim #2360:
+        the chat told the user of English keys, called the map by its title, said «Recorded» before the read-back's
+        yes and left «at once» without its limit there, answered the user's own story with «anything else to tell?»,
+        asked health in one question and wrote it with no read-back line before «the setup is done», skipped the offer
+        of its memory in silence, asked «Record this in Health? Record?», and turned «Mapped» into a word nobody says.
+        The owner's word to fix them all: memory-files #1929, 7743077477."""
+        text = flat(self.TEXT)
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        for line in ("an item is named by its title without « · » and its key, the map itself as «your settings», never "
+                     "by its title (CORE-14)",
+                     "not even when you ask the language — never «in Russian, with English keys at the end of the titles»",
+                     "one line per anchor with its link: «Ready: what → link» — NOTION-3's read-back for what was made or "
+                     "adopted, in this word —",
+                     "in the read-back the limit is said too, in the user's language and to the user: «only what you tell "
+                     "me yourself; medicines, allergies, illnesses and numbers — I ask „Record?“ first»",
+                     "until that yes an answer is taken, never recorded: acknowledge it in your own words, never "
+                     "«Recorded», «Saved» or «Noted»",
+                     "a yes, or the user starting to tell any of it, is «now»",
+                     "counts as «not now», and that answer goes on to the end of the setup in INSTALL-12's order",
+                     "what the user told counts as its blocks' answers, read back as NOTION-12 says, and the next "
+                     "question is the first still open, one at a time, never an open «anything else to tell?»",
+                     "then, while `memory` is `ask-later`, INSTALL-13's offer or its one line",
+                     "one plain line in the offer's place says that there is no such memory you can read here, and then the map's "
+                     "`memory` is `done`, the line added if the map had none: the step is never skipped in silence"):
+            self.assertIn(line, text)
+        self.assertNotIn("Mapped", text, "a word that came out as a calque in Russian")
+        self.assertIn("go in only on their own yes; on «at once», the doctors and the health fund or insurer on the "
+                      "standing yes of «at once», as they are told (NOTION-11, NOTION-12)", text,
+                      "Tolik on #126: an adopted page's own yes and «at once» for the doctors and the fund")
+        for line in ("never left out, a setup's write before its closing lines: «Recorded: what → where»",
+                     "an item named by its title without « · » and its key, the map as «your settings» (CORE-14); a "
+                     "mark on the map alone gets no such line",
+                     "«Delete?». «Record?» is one question",
+                     "the user starting to tell it is that yes",
+                     "«unknown — not asked yet» holds nothing",
+                     "record a block only after the user's yes to it — on «at once» too, the doctors and the health fund or "
+                     "insurer above excepted, and never «Recorded» before that yes",
+                     "on that standing yes, not on the block's — the only answers of a block written before its yes. A "
+                     "number or a phone told with them is in neither yes: it goes as CORE-7 and NOTION-11 say, on the yes "
+                     "to its own question",
+                     "written by name as the user tells them, a skip as «unknown», read back (NOTION-11), on that standing "
+                     "yes",
+                     "inside «continue setup» a block's answers wait for its yes all the same, the doctors and the health "
+                     "fund or insurer aside (NOTION-12)",
+                     "what «at once» has already written of the block stays — say so in one line and offer to remove it, on "
+                     "«Delete?»",
+                     "offer to record what the user said so far and is not written yet",
+                     "on «at once», for its medicines, allergies and illnesses",
+                     "«Record?» is one question, asked once in the rules' word or in your own, never both",
+                     "never one open question for a block or for all, «anything else to tell?»",
+                     "yes → its five questions, each in a message of its own: medicines with doses, allergies, illnesses, "
+                     "doctors, the health fund or insurer — one the page already holds is not asked",
+                     "On «at once», the doctors and the health fund or insurer are written by name as the user tells them"):
             self.assertIn(line, notion)
 
     def test_the_link_it_worked(self):
@@ -546,12 +605,13 @@ class InstallRules(unittest.TestCase):
                      "with at most three questions each, health five",
                      "Each «unknown — not asked yet» line of the page gives way to what the user says",
                      "read its anchor and ask only what it does not hold yet",
-                     "offer to record what the user said so far, with its own «Record?»",
+                     "offer to record what the user said so far and is not written yet, with its own «Record?»",
                      "the message «Start the setup: …», in an older one «Start the installation: …» or the line «Open … "
                      "start the installation» — on the setup page, where the user gives the same answers again, or on the "
                      "page «Your assistant's instructions» if the user set up from it",
                      "«continue setup» in any language, in the user's words, on any day; not a «let's go on» inside another task",
-                     "Health: first ask whether the user wants to talk about health now; no → it stays `ask-later`",
+                     "Health: first ask whether the user wants to talk about health now, that question alone — the user "
+                     "starting to tell it is that yes; no → it stays `ask-later`",
                      "A skipped question is «unknown», written so — never «none»",
                      "`not-wanted`, never asked again", "record a block only after the user's yes to it",
                      "health — its own «Record?», never in one yes with another block",

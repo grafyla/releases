@@ -85,16 +85,16 @@
     "engine/rules/documents.md": "c3c56819071a49847b1adc20f1f6395b1b66f7c00a55c46becd069a5a1995ace",
     "engine/rules/fields/addendum.md": "b971c516a08b52e829a814114615c34380adcb3a128d5dc9046fdb6c9ec58c89",
     "engine/rules/fields/bot.md": "05ab6daa86db5573ce32567d554e36c568dc522d2ec90f64f688c7ce1c779a7c",
-    "engine/rules/fields/chat.md": "9d0d86db72e3e4f2dff7156679a7ab989a2f8bbf2f376454a3f958cf4c821e8f",
+    "engine/rules/fields/chat.md": "abccfe6e2444fb5d51bce8d7f5d3ca1bc97cf9604941a7449188b3396d948206",
     "engine/rules/fields/fixed.md": "f37dff6bc5ee007c394b20dea1027b07f6134e1fa3f59f91c565ab2c9a887fee",
     "engine/rules/fields/plugin.md": "2455b27d00447b752346477be27587bd967296326050cf0949f776fdf5516a30",
-    "engine/rules/fields/solo-blob.md": "45b77438b99d5d982b9c822e1f6f9298a36a81e6bfde08da88cba810ec9f8241",
-    "engine/rules/fields/solo.md": "73b526ad55007ede77308febd49e3fa4afd5bb3692b3fccae29d9755ea65b086",
+    "engine/rules/fields/solo-blob.md": "8324653a982be3ffeb46683f36d59344e0732c26384cbdf6fce03680d4bf648a",
+    "engine/rules/fields/solo.md": "9dd266e894e81a19639bc2111146f075e1b86946147bb27cb4417773b2bfeb1c",
     "engine/rules/finance.md": "d3fe70850a928c60603d6c371839457af4f877d3fc1573f0a47d3127b35ea6a2",
     "engine/rules/health.md": "f747e7b6ff78dba71dab3f8ba438d47cf81fdc49f3499f6a1f261409e15d014c",
-    "engine/rules/install.md": "9406daa6b563c951e6bfde9ca20d495ea08077fdfe36102d73767cd7a3edc7f5",
+    "engine/rules/install.md": "290cfa6c31c959a17dd396922d604ad876cbf584a6bfd17328cf39a2a7cf7fbf",
     "engine/rules/mail.md": "edd3d82e766b4e8545a21a871cf01d4c28442a1a0a9aa0f28da7747e27a3aac6",
-    "engine/rules/notion.md": "d1335a4c52670e2bd9836399eda5dd73a69e27d488c8db4fd380c5874afa3a30",
+    "engine/rules/notion.md": "edae17157c0099cbab9523f89619b1c05184f0ca38658aa35f1ddcf2ed978119",
     "engine/rules/repository.md": "823470961b7a069b30dc4661f269c8850838e55e2c93dee7d8a979ab6c7d8eb5",
     "engine/rules/routines.md": "9591ee98954236a6fce1563be8cae0b4d6610a051466d5536339f71207614b7c",
     "engine/rules/shopping.md": "ba4846632867459bd562654753e18e641334415aff06dabe68e5772d2e12b59b",
@@ -117,7 +117,7 @@
     "engine/setup/tests/__init__.py": "d27c621cc108a2318dc86ac77d695a1720bb9a448638ec4a3064927999095a8c",
     "engine/setup/tests/test_release.py": "fdd96e354f7a1f678f1f6c43e9a064a66f043e1d19e41e7b13a467416988af0e",
     "engine/setup/tests/test_release_scenarios.py": "208e7955288f30e703d574f9e5e72a5fffc88adf7338d9ebe6be4fd3f7edbf81",
-    "engine/setup/tests/test_setup.py": "a924fa3337ef270eb24acba2a93b0205280952e5c26a1ac17062c2149e771049",
+    "engine/setup/tests/test_setup.py": "c79654687998161eca4a55b831a4e79d8df9b40be971771f081f6cdc697bd095",
     "engine/setup/tests/test_setup_run.py": "7321ce45568d548b16706be3b7909cc47d040385ad31f178211e6f4f7bd908d7",
     "engine/setup/tests/test_stable.py": "93e59ff798e998fa2fb21ceb280b17e8b91371cd52ef2b58dae690882e8f7b28",
     "engine/setup/tests/test_template.py": "940284910f85ff1ce644d958c17fe3f24389c97f12edd3e3cd915fac3fe1ab44",
@@ -134,9 +134,9 @@
   },
   "index": {
     "path": "rules-index.md",
-    "sha256": "de139582fe7400fb67996cb7018e8047acd718967e58f4d74c81937a523ca6da"
+    "sha256": "4352b129b5d4c9438b540be0872290b0eac6e00e0ce07bae3756fd160854943d"
   },
-  "published": "2026-12-15T13:40:48Z",
-  "release": "v0.1.35",
-  "source": "27353fd73ce30a11469089bf0062abf37f1308f3"
+  "published": "2026-12-16T15:34:39Z",
+  "release": "v0.1.36",
+  "source": "4846e6c295d81e3c9c7575cbc8234af6efaefb81"
 }

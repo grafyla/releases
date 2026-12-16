@@ -1,8 +1,8 @@
 {
-  "commit": "0d5eee7f1edc937f19b9e6ef38b27d086fb811b5",
+  "commit": "b59a7adb5b10f5c85d7928b85198699a8bce94b0",
   "how": "by hand",
-  "moved": "2026-12-15T15:01:03Z",
-  "reason": "The owner's go, 15.12.2026, chat with Claude Code: the setup in Grok is to be tried on v0.1.35 (memory-files #2351)",
-  "release": "v0.1.35",
+  "moved": "2026-12-16T15:46:26Z",
+  "reason": "the owner's \u00ab\u0433\u043e \u043d\u0430 stable\u00bb, chat with Claude Code, 16.12.2026: the repeat of the setup in Grok and the control setup in Claude on v0.1.36 (memory-files #1929, claim #2360)",
+  "release": "v0.1.36",
   "withdrawn": []
 }
