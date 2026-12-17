@@ -843,15 +843,48 @@ class ThePilot(unittest.TestCase):
 
     def test_the_map_rules_do_not_reach_her(self):
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
-        for rule in ("NOTION-10 The map.**", "NOTION-11 How we talk.**", "NOTION-12 «Continue setup».**"):
+        for rule in ("NOTION-10 The map.**", "NOTION-11 How we talk.**", "NOTION-12 «Continue setup».**",
+                     "NOTION-14 Affairs on the map.**"):
             self.assertIn(f"{rule} Where the user's part names a map", notion)
-        self.assertIn("The user's part names bases and no map → NOTION-10 to NOTION-12 do not apply", notion)
+        self.assertIn("The user's part names bases and no map → NOTION-10 to NOTION-12 and NOTION-14 do not apply",
+                      notion)
         core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
         self.assertIn("«How we talk», where the user's part names a map", core)
         for field in ("chat.md", "bot.md", "solo.md"):
             text = (HERE / "rules/fields" / field).read_text(encoding="utf-8")
             self.assertNotRegex(text, r"(?i)\bmap\b", f"{field}: the hard part speaks to the pilot too")
 
+
+    def test_an_affairs_line_only_points(self):
+        # memory-files #2280: the line is a pointer, never a second place of a fact; no line on a shared map for
+        # what tells of health, a debt or someone else; the map is never rewritten whole; a line goes only on a yes,
+        # its page stays; another page the user set aside and that is unchanged since does not outweigh the line's,
+        # any other is asked about (the owner's word 17.12.2026, #2366; Tolik's CHANGES on #122, 7794948976); the
+        # link changes only on its own yes; one question, one action: closing at the limit, and «Delete?» of a closed
+        # line only when affairs-closed is full (Grok Bot's opinion, mf#2366.4; the owner's word 17.12.2026)
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        for phrase in ("never its date, sum, status, phase, an address or a number of any kind (CORE-7)",
+                       "gets no line, and none is offered, unless the map's `audience`",
+                       "not shown → not private",
+                       "never rewrite either section or the map whole",
+                       "never a page a search chose",
+                       "the line is never the only source",
+                       "only its link leaves the settings page and its own page stays as it is",
+                       "a plain link, by the page's id alone and never a mention of it",
+                       "set aside on the line and last edited before its `checked:` day",
+                       "not set aside, edited that day or after, or its last edit not shown → show both",
+                       "It names a page without that yes → that page is current for this chat's answers",
+                       "keeping only those of its pages last edited before the old `checked:` day",
+                       "with `affairs-closed` full, first «Delete?» of its least lately checked line",
+                       "no → say the affair stays among the current ones, and nothing moves",
+                       "saying it moves to the closed ones and its page stays",
+                       "none → the new affair gets no line, said in one line",
+                       "Here the date is the page's last edit, never a date the page tells of",
+                       "such a row is never offered for a line"):
+            self.assertIn(phrase, notion)
+        core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
+        self.assertIn("An affairs line named before a record the user asked for rides in that record's yes: it is part of the "
+                      "record, not an idea of yours (`notion.md`, NOTION-14).", core)
 
 class TheIssue(unittest.TestCase):
     def setUp(self):
@@ -1017,8 +1050,8 @@ class TheIssue(unittest.TestCase):
             self.assertIn(line, core_one)
         self.assertIn("Language codes — the user's: ", setup.build(**CHOICES)[setup.PART], "the line CORE-1 names")
         install = flat((HERE / "rules/install.md").read_text(encoding="utf-8"))
-        self.assertIn("the headings `her-part`, `how-we-talk` and `still-to-ask`", install,
-                      "the user's part is found on the map by its key, as the two other headings are")
+        self.assertIn("the headings `her-part`, `how-we-talk`, `still-to-ask`, `affairs` and `affairs-closed`", install,
+                      "the user's part is found on the map by its key, as the other headings are")
         core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
         for line in ("**CORE-15 One assistant, one text for everybody.**",
                      "CORE-3's handoff does not apply, and you write yourself after the user's yes",
