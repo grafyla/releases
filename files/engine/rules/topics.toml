@@ -161,7 +161,7 @@ files = ["core.md", "install.md", "notion.md"]
 "documents.md" = ["calendar.md"]                  # CAL-1, the event the user dictates: restated in DOC-2
 # NOTION-12 restates «unknown, never none» (HEALTH-7); NOTION-2, NOTION-4, NOTION-12 and NOTION-15 name HEALTH-8 only —
 # a medical paper or event is the topic «health», whose line holds health.md; INSTALL-2, INSTALL-7
-# and INSTALL-9 are named only, and NOTION-10's «as INSTALL-4 and INSTALL-6 say» is a known gap for the
+# and INSTALL-9 are named only, INSTALL-13 too: NOTION-12 restates the three points of its offer, and NOTION-10's «as INSTALL-4 and INSTALL-6 say» is a known gap for the
 # anchors made outside setup (the fresh-eye read of 27.11.2026) — `finance` is made only by setup (FIN-1)
 # NOTION-2 names FIN-1 only: a money commitment is the topic «money», whose line holds finance.md
 # NOTION-14 names HEALTH-8, FIN-4 and DOC-1 only, and says to read that topic's file first: a medical,
