@@ -458,7 +458,7 @@ class NothingOfMarkTenIsLost(unittest.TestCase):
         # open too (NOTION-10). Now the chat says so in a line and goes on, and records only where the user tells it — it
         # no longer refuses to record; not told → it asks where, and never guesses a page or makes a base on its own:
         # NOTION-10 says the rest — the setup's first message offered again, health, a medical event, a number or money
-        # only to the user's own page of that kind, a link of the map that does not open, every other anchor as always.
+        # only to the user's own page of that kind, the link of an anchor that does not open, every other anchor as always.
         # The setup by its rules stays the one exception: the one run that writes by its own plan, not asking where
         # (install.md)
         "Not found or unreadable → say so in a line, record nothing in Notion, go on; the setup by its rules is the one "

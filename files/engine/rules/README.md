@@ -55,7 +55,7 @@ is in this index (F2).
 | `shopping.md` | chat by its link, bot | finding, comparing, ordering, paying; advising a food, a recipe or a cosmetic |
 | `finance.md` | the chat that writes, by its link; bot | the user's money commitments and dates: standing orders, instalments, policies, taxes, pensions and savings, subscriptions, income (FIN-1) |
 | `documents.md` | bot (the chat: its field's line «Numbers»); the chat that writes, by its link | document numbers, forms, PDF, the user's signature |
-| `notion.md` | bot; the chat that writes, by its link | every write to Notion, «continue setup» (NOTION-12); what the user wants to read, watch, listen to, visit, try or buy, an idea the user is weighing, a link or a recommendation to keep (NOTION-13); a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8) |
+| `notion.md` | bot; the chat that writes, by its link | every write to Notion, «continue setup» (NOTION-12); what the user wants to read, watch, listen to, visit, try or buy, an idea the user is weighing, a link or a recommendation to keep (NOTION-13); a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8, NOTION-14) |
 | `calendar.md` | chat by its link, bot | reading the user's calendar, creating events, invitations to the user |
 | `routines.md` | bot | writing or changing a routine; the daily mark; updating after a release |
 | `repository.md` | bot | every pull request; a read-back the trusted contact asks for |

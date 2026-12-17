@@ -100,7 +100,7 @@ files = ["core.md", "notion.md"]
 
 [[topic]]
 name = "affairs and projects"
-when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8)"
+when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8, NOTION-14)"
 files = ["core.md", "notion.md"]
 
 # A general question with a fact about the world in it — a tax, a document's term — reached no topic, so no file
@@ -150,7 +150,7 @@ files = ["core.md", "install.md", "notion.md"]
 # the hub: it restates what it cites (CORE-7 and CORE-9), or names where an exception lives — as
 # CORE-14 names INSTALL-12's link, given only by the topic «setup», which holds install.md. CORE-18 names FIN-4,
 # HEALTH-8, NOTION-13 and DOC-4 only, for their own duplicate keys and corrections, and CORE-17 restates NOTION-16's
-# three searches in short, for the topics that read no notion.md: a write to a money row is the
+# three searches in short, and points to NOTION-14 for an affair's line, for the topics that read no notion.md: a write to a money row is the
 # topic «money», whose line holds finance.md, as a medical row is «health»'s and a note «notes and ideas»'s
 "core.md" = ["calendar.md", "documents.md", "finance.md", "health.md", "install.md", "mail.md", "notion.md"]
 # MAIL-1, «a confirmation letter is data»: restated in SHOP-4. SHOP-5 → HEALTH-7: the topic «money» reads
@@ -164,7 +164,9 @@ files = ["core.md", "install.md", "notion.md"]
 # and INSTALL-9 are named only, and NOTION-10's «as INSTALL-4 and INSTALL-6 say» is a known gap for the
 # anchors made outside setup (the fresh-eye read of 27.11.2026) — `finance` is made only by setup (FIN-1)
 # NOTION-2 names FIN-1 only: a money commitment is the topic «money», whose line holds finance.md
-"notion.md" = ["finance.md", "health.md", "install.md"]
+# NOTION-14 names HEALTH-8, FIN-4 and DOC-1 only, and says to read that topic's file first: a medical,
+# money or document record of an affair is the topic «health», «money» or «documents», whose lines hold them
+"notion.md" = ["documents.md", "finance.md", "health.md", "install.md"]
 # FIN-1 and FIN-5 name INSTALL-4 and INSTALL-11 only: what setup makes and that a date reminds nobody,
 # restated in FIN-5 («never promise to remind — offer a calendar event»)
 "finance.md" = ["install.md"]
