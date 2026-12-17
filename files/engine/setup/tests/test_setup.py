@@ -405,7 +405,8 @@ class InstallRules(unittest.TestCase):
                      "takes now, each write read back (NOTION-3), then, while `memory` is `ask-later`, INSTALL-13's "
                      "offer or its one line, then what works on the platform",
                      "«The setup is done», or words like them, come only with these closing lines, never instead of them",
-                     "saying first, all of it, in plain words: that nothing is taken out of your memory"):
+                     "saying first, all of it, in plain words, in the offer's own message before its question — never the question "
+                     "without all three —: that nothing is taken out of your memory"):
             self.assertIn(line, text)
         for line in ("the user's health fund or insurer and the user's doctors are no such case: on «at once» they go to "
                      "«Health» at once, read back",
@@ -415,6 +416,47 @@ class InstallRules(unittest.TestCase):
                      "the health fund or insurer and the doctors in «Health», below",
                      "inside a setup, INSTALL-12's closing lines follow"):
             self.assertIn(line, notion)
+
+    def test_round_four_of_the_setup_in_grok(self):
+        """memory-files #1929, 7784637658 and 7784689375 (the setup in Grok, «Expert», on v0.1.37, 16.12.2026) and
+        claim #2373: on «at once» Grok wrote the user's own story, what to avoid and the health block without a yes,
+        said in Russian that it had recorded after each health answer, joined the health question to another block's, gave the memory offer
+        without its three points and put a line after the link. Claude on the same text did none of it (7785308001)."""
+        install = flat((HERE / "rules/install.md").read_text(encoding="utf-8"))
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        for line in ("«At once» never covers the setup's own questions, «continue setup» included — the doctors and the "
+                     "health fund or insurer of the health block alone aside: every other answer of them waits for the yes "
+                     "the setup asks for it — the read-back's here, its block's on «continue setup»",
+                     "never «Recorded», «Saved» or «Noted», or a word of the user's language or any other that says so",
+                     "only on its own «Record?», on «at once» too",
+                     "the link ends the setup's last message, and nothing follows it",
+                     "in the offer's own message before its question — never the question without all three",
+                     "where the link is given, before it: the link ends the setup's last message"):
+            self.assertIn(line, install)
+        for line in ("and until that yes nothing of it is written or said to be written, in any language",
+                     "the doctors and the health fund or insurer written on «at once» are read back as written (NOTION-3)",
+                     "What an answer tells that fits no block and whose home CORE-12 makes «About me» — an age, a pet, what the "
+                     "user likes — is read back apart, after the block it came with, in a message of its own with its own "
+                     "«Record?», for «About me» (CORE-12), on «at once» too",
+                     "What has a home of its own — a money commitment or date (FIN-4), a number, phone or address of CORE-7's "
+                     "kind, a medical event (HEALTH-8) — goes there as NOTION-11 says, on the yes its own rule asks, never to "
+                     "«About me»",
+                     "in the offer's own message, before its question, INSTALL-13's three points",
+                     "one question at a time and one to a message",
+                     "never joined to a question of another block",
+                     "before that «Record?» each answer of the block is only taken, nothing of it written or said to be, the "
+                     "doctors and the health fund or insurer on «at once» aside"):
+            self.assertIn(line, notion)
+        # A mixed answer (Tolik's case on PR #128: «I live in Haifa, on Friday I must pay the deposit for the flat»):
+        # the branch for what fits no block names only facts whose home is «About me», and the sentence after it
+        # sends a money commitment to its own home, as FIN-4 asks even on «at once».
+        branch = notion.split("What an answer tells that fits no block", 1)[1].split("never into «Health».", 1)[0]
+        self.assertIn("whose home CORE-12 makes «About me»", branch)
+        rest = notion.split("never into «Health».", 1)[1][:400]
+        self.assertIn("a money commitment or date (FIN-4)", rest)
+        self.assertIn("never to «About me»", rest)
+        finance = flat((HERE / "rules/finance.md").read_text(encoding="utf-8"))
+        self.assertIn("never to «About me» or the notes — even where «at once» was chosen", finance)
 
     def test_the_grok_probe_of_15_12_evening(self):
         """memory-files #1929, 7742988627 (the setup in Grok, «Expert», on v0.1.35, 15.12.2026 evening) and claim #2360:
@@ -431,8 +473,11 @@ class InstallRules(unittest.TestCase):
                      "in a read-back",
                      "one line per anchor with its link: «Ready: what → link» — NOTION-3's read-back for what was made or "
                      "adopted, «Ready» in place of «Recorded»",
-                     "in the read-back the limit is said too, in the user's language and to the user: «only what you tell "
-                     "me yourself; medicines, allergies, illnesses and numbers — I ask „Record?“ first»",
+                     "in the read-back the limit is said too, in the user's language and to the user, in two short sentences: "
+                     "«I record at once what you tell me yourself. Your answers to my setup questions — now, or later on "
+                     "„continue setup“ —, and medicines, allergies, illnesses, numbers of documents, accounts, phones and "
+                     "addresses I first show you and ask „Record?“; only your doctors and your health fund or insurer, if you "
+                     "tell me them, I record at once»",
                      "until that yes an answer is taken, never recorded: acknowledge it in your own words, never "
                      "«Recorded», «Saved» or «Noted»",
                      "a yes, or the user starting to tell any of it, is «now»",
@@ -454,14 +499,15 @@ class InstallRules(unittest.TestCase):
                      "the user starting to tell it is that yes",
                      "«unknown — not asked yet» holds nothing",
                      "record a block only after the user's yes to it — on «at once» too, the doctors and the health fund or "
-                     "insurer above excepted, and never «Recorded» before that yes",
+                     "insurer above excepted, and never «Recorded», or a word of any language that says it, before that yes",
                      "on that standing yes, not on the block's — the only answers of a block written before its yes. A "
                      "number or a phone told with them is in neither yes: it goes as CORE-7 and NOTION-11 say, on the yes "
                      "to its own question",
                      "written by name as the user tells them, a skip as «unknown», read back (NOTION-11), on that standing "
                      "yes",
-                     "inside the setup or «continue setup» an answer of its questions waits for its yes all the same, the "
-                     "doctors and the health fund or insurer of the health block aside (NOTION-12)",
+                     "it never covers an answer to a question of the setup or of «continue setup»: such an answer waits for "
+                     "the yes the setup asks for it — its block's (NOTION-12) or the read-back's (INSTALL-9) — all the same, "
+                     "the doctors and the health fund or insurer of the health block alone aside (NOTION-12)",
                      "what «at once» has already written of the block stays — say so in one line and offer to remove it, on "
                      "«Delete?»",
                      "offer to record what the user said so far and is not written yet",
@@ -569,9 +615,11 @@ class InstallRules(unittest.TestCase):
                      "first why you ask: you will keep to it when you suggest food or recipes, choose a cosmetic or "
                      "order something, without a reminder each time",
                      "The user may skip any: a skip is written «unknown», and the default holds",
-                     "«only what the user tells me directly; medicines, allergies, illnesses and numbers — „Record?“ first»",
+                     "«only what the user tells me directly; answers to my setup questions — at setup or on „continue setup“ —, "
+                     "medicines, allergies, illnesses, and numbers of documents, accounts, phones and addresses — „Record?“ "
+                     "first, the doctors and the health fund or insurer aside»",
                      "the user answered nothing → one line, «nothing chosen — the defaults hold», is the read-back",
-                     "What the user must avoid goes to «Health» only on its own «Record?» — a write into a page of the user's, "
+                     "What the user must avoid goes to «Health» only on its own «Record?», on «at once» too — a write into a page of the user's, "
                      "as INSTALL-5 allows; a skip writes nothing into «Health»",
                      "the map's «How we talk» notes «what to avoid: skipped»",
                      "«unknown» and «what to avoid: skipped» counting as answers",
@@ -650,8 +698,9 @@ class InstallRules(unittest.TestCase):
         recorded is unknown, never «none» (HEALTH-7)."""
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
         for line in ("«ask first» until the user chooses otherwise", "it changes how you talk, never what these rules require",
-                     "«At once» is a standing yes — the only one these rules allow — for new "
-                     "facts about the user that the user tells you in the chat",
+                     "«At once» is a standing yes — the only one these rules allow —, and it never covers an answer to a "
+                     "question of the setup or of «continue setup»",
+                     "Outside those questions it covers new facts about the user that the user tells you in the chat",
                      "anything from a letter, document, photo, page or tool result",
                      "another person's health — recorded only when the user asks, under that person's name, never among "
                      "the user's own medicines and allergies",
@@ -665,8 +714,9 @@ class InstallRules(unittest.TestCase):
                      "start the installation» — on the setup page, where the user gives the same answers again, or on the "
                      "page «Your assistant's instructions» if the user set up from it",
                      "«continue setup» in any language, in the user's words, on any day; not a «let's go on» inside another task",
-                     "Health: first ask whether the user wants to talk about health now, that question alone — the user "
-                     "starting to tell it is that yes; no → it stays `ask-later`",
+                     "Health: first ask whether the user wants to talk about health now, that question alone, in a message of "
+                     "its own — never joined to a question of another block; the user starting to tell it is that yes; no → it "
+                     "stays `ask-later`",
                      "A skipped question is «unknown», written so — never «none»",
                      "`not-wanted`, never asked again", "record a block only after the user's yes to it",
                      "health — its own «Record?», never in one yes with another block",
