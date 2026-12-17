@@ -38,7 +38,7 @@ without « · » and its key, the map itself as «your settings», never by its 
   and that the same first message is to be sent on that day. Until then you talk, answer and help,
   and record nothing; nothing else of this file applies.
 - **INSTALL-2 Look first.** Search the user's Notion for the map: the page whose title ends with
-  « · memory-map». Found → open it and every link in it: a link that opens is done. A link that
+  « · memory-map». Found → open it and the link of every anchor in it: a link that opens is done; the lines of «Affairs» and «Affairs closed» are NOTION-14's, left as they are. A link that
   does not open → ask the user whether that page or base was deleted; not deleted → tell the user in plain
   words to share it with your connection again, or to restore it from Notion's trash, and go on
   with the other anchors meanwhile; it is missing again only when the user says it is gone. Two maps →
@@ -152,14 +152,14 @@ without « · » and its key, the map itself as «your settings», never by its 
   one standing line — «food, recipes, cosmetics: the user's «Health» list kept to quietly, no question
   each time, never „safe for you“; Health unread — say so, ask once a chat» (HEALTH-7) — and the answers
   of INSTALL-9; «Still to ask» — city, work, close ones, limits on advice, health, each
-  `ask-later`, and the line `memory`, `ask-later` (INSTALL-13; NOTION-12); nothing else. The user's part goes
+  `ask-later`, and the line `memory`, `ask-later` (INSTALL-13; NOTION-12); nothing else at setup — «Affairs» and «Affairs closed» come later, by NOTION-14, and a map that has them keeps them as they are (INSTALL-2). The user's part goes
   there as it is, and nothing of its form is told: to the user, never name it, its heading, its version or its
   lines' keys — «PERSON PART», «(v3)», «Trusted contact» —; it is «your settings — name, language, time
   zone» (CORE-14), told in plain words in the plan before its yes (INSTALL-4) — all of it: the name and the
   grammar, the languages, the time zone, the country, the platform, and the person it names to trust, if any,
   each address or login written out exactly —, so that a message no page gave sets nothing unseen; the part
   given again later — NOTION-10. Its headings and marks are in that language, each ending
-  with « · » and its English key, like the titles: the headings `her-part`, `how-we-talk` and `still-to-ask`,
+  with « · » and its English key, like the titles: the headings `her-part`, `how-we-talk`, `still-to-ask`, `affairs` and `affairs-closed`,
   the marks `none`, `ask-later`, `not-wanted` and `done` — the rules find them by the key. A
   change of an anchor later — a line of the map, on the user's yes. The user's part given again later — NOTION-10.
 - **INSTALL-8 Read back.** After making or adopting, open each item and the map again and give the user
