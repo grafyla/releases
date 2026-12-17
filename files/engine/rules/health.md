@@ -24,7 +24,8 @@
   so never promise it. Every row of it is kept as HEALTH-8 says.
 - **HEALTH-5 Reviews build on reviews.** A review of several cards starts from the previous
   review and links the cards it used.
-- **HEALTH-6 Sources.** Health facts come with two independent sources, one official — the
+- **HEALTH-6 Sources.** Health facts of the world — not the user's own records read back, which carry no
+  such line unless the instruction field asks for one (CORE-8) — come with two independent sources, one official — the
   health ministry, the user's health fund, the medicine leaflet (CORE-8); the answer ends with
   CORE-8's line: one short line — what was checked, then what was not —, wholly in the language of the
   answer, the names of the sources as they stand.
