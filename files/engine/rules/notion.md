@@ -42,7 +42,8 @@
   over, check it against what you read. A record that says it replaces an earlier one is the one
   that holds: follow it, show both and say which replaces which, and ask only where it does not
   name the one it replaces. Two records that differ on something that matters, neither saying it
-  replaces the other — an affair with a line aside (NOTION-14) → show both, with the date each record gives, else when it was made, say which
+  replaces the other — except an affair with a line on the map, which goes by NOTION-14 first: a page its line
+  sets aside and last edited before its `checked:` day is no such difference — → show both, with the date each record gives, else when it was made, say which
   is the newer, and ask which holds. Notion and your memory differ on something that matters → show
   both versions as they stand and ask which holds; Notion and what the user says now differ → the
   user's words, asked about only as CORE-19 says. The chosen one goes to
@@ -237,20 +238,16 @@
     «Delete?» (NOTION-5). Two topics that mean the same → tell the user; merging or renaming a topic that
     rows hold changes every such row, and NOTION-5 gives it to the trusted contact.
 - **NOTION-14 Affairs on the map.** Where the user's part names a map: under «Affairs» (`affairs`) it keeps one
-  line per affair the user follows over days — a trip, a repair, a document being renewed, a course of study, a
-  purchase followed over days (a thing noted to buy is NOTION-13's) —, the closed ones under «Affairs closed»
-  (`affairs-closed`). A line only points, as `- <affair> · <link> · checked: <day> · set aside: <ids>`: the
+  line per affair the user follows — a trip, a repair, a document being renewed, a course of study, a
+  purchase followed over days (a thing noted to buy is NOTION-13's); one the user asks to start or record is one
+  the user follows, a one-day one too —, the closed ones under «Affairs closed» (`affairs-closed`). While «Affairs» is
+  marked `not-wanted` no line is kept; an affair whose record goes to one of the homes «Write» names gets a line
+  only when the user asks to keep its link. A line only points, as `- <affair> · <link> · checked: <day> · set aside: <ids>`: the
   affair in a few of the user's words, never its date, sum, status, phase, an address or a number of any kind
   (CORE-7); a plain link, by the page's id alone and never a mention of it, to the one page that holds its
   current state; the day the user last chose that page; and the bare ids — never links — of the pages the user
   chose it over then, at most five. The rest is read on its page (NOTION-2). To the user a line is «its link on
   your settings page in Notion»; `checked:` and `set aside:` are never named (CORE-14).
-  - Private. An affair whose name or page title tells of the user's health, a debt, a court case or another
-    person's private matter gets no line, and none is offered, unless the map's `audience` — in its `visibility`
-    from `notion-fetch` — is the user alone; not shown → not private. The user asks for one there → say in one
-    line that the settings page is not shown as the user's alone, so its link is not kept there. Such a line on
-    a map that is not private → when that affair comes up, say the same and offer to remove it, once a chat; a
-    no holds for the chat.
   - Read. A question about an affair with a line, a closed one too → open its page by the link and read it; then
     search the user's Notion by the affair's words and the question's key words (NOTION-16) and open what else
     it finds of that affair: the line is never the only source. Two lines fit → CORE-19.
@@ -258,8 +255,9 @@
       follow it, show both, and ask whether to keep its link on the settings page in the line's place.
     - Another page that differs on what the answer gives, neither naming the other: set aside on the line and
       last edited before its `checked:` day, in the user's time zone → the user already chose over it, and it
-      has not changed since: answer from the line's page and say once a chat, in a few words, which other page
-      says otherwise and what. Any other such page — not set aside, edited that day or after, or its last edit
+      has not changed since: answer from the line's page, plainly, as the answer — it is no real
+      difference to show both and ask about —, and once a chat add one sentence, no question, which other page
+      says otherwise and what: never «tell me if the other one is right», never «confirm». Any other such page — not set aside, edited that day or after, or its last edit
       not shown → show both, each with the day it was last edited or «unknown», ask which is current, and ask in
       the same question whether to keep the current one's link on the settings page. Here the date is the page's
       last edit, never a date the page tells of.
@@ -278,22 +276,32 @@
   - Phase — upcoming, ongoing or past, and how many days — is a count from the dates on the affair's page and
     today in the user's time zone, by the dates script's `phase` where your instructions give it (CORE-18);
     never kept on the line.
-  - Write. The user asks to start or record an affair or a new state of one → the record first, by its own rule,
+  - Write. The user asks to start or record an affair or a new state of one — in any language, a one-day one too —
+    → a record in Notion, never a calendar event in its place. The user's own words decide: «calendar», «event» or a
+    reminder at a time ask for an event, «start», «record», «keep track» for this record, both → both, neither
+    → the likely reading, said in a few words (CORE-19); an event is otherwise offered only where the record's
+    own rule offers one for a date it writes (CORE-3), and a calendar not connected is no reason to ask or to
+    hold the record. The record first, by its own rule,
     that topic's file read first: a medical event in `health-records` (HEALTH-8); a medicine, a dose or an
     allergy in «Health» (NOTION-11); a money commitment or date in `finance` (FIN-4); a document number, a
     phone, an address or an account in «Documents» (CORE-7, DOC-1); any other new state on the line's page, read
     first as «Read» says. A record in such a home leaves the line as it is, and such a row is never offered for
-    a line. A new affair, or a new state of one with no line and no such home → search once by its words
+    a line: a new affair recorded there gets no line, and none is named, unless the user asks to keep its link —
+    where that record's own rule asks its «Record?» alone (HEALTH-8), the line is named after that yes. A request to keep an affair's link on the settings page — a subscription's or a loan's too — is that
+    line, to the page the user named or confirmed: never a row written elsewhere in its place. A new affair, or a new state of one with no line and no such home → search once by its words
     (NOTION-16): found → «Is it this page: <its title>?»; else a page the user names, else a row of the inbox
-    base (NOTION-2). Its line is named before the write — in the «Record?», or, where the request was the yes,
-    in one line «I'll record: what → where, and keep its link on your settings page in Notion» — and rides in
-    the record's yes (CORE-4), with `checked:` that day and nothing set aside; one read-back names both
+    base (NOTION-2). Its line, an inbox row's too, is named before the write: in the «Record?», or,
+    where the request was the yes, in one line «I'll record: what → where, and keep its link on your settings
+    page in Notion». «Affairs» marked `not-wanted` → no line is named; `affairs` already full (the limit below) →
+    only the record is named, and the line waits for the limit's question below. Otherwise it rides in the record's yes (CORE-4), with `checked:` that day and, in `set aside:`, the
+    other pages of it the user was shown in this chat and chose it over, if any; one read-back names both
     (NOTION-3). A line links only a page this chat's record made or changed at the user's asking, or one the
     user named or confirmed — never a page a search chose. What you noticed yourself — the affair in older
     records, its state on another page → one question, once a chat; the line changes only on the yes. The user
     asks to close an affair → its line moves to `affairs-closed` as it stands, read back; with `affairs-closed`
     full, first «Delete?» of its least lately checked line, or of another the user names, saying its page stays;
-    no → say the affair stays among the current ones, and nothing moves.
+    no → say the affair stays among the current ones, and nothing moves; a new affair waiting for that place gets
+    no line, said in the same answer.
   - One line at a time: add, replace or remove one line — a move is a remove and an add —, never rewrite either
     section or the map whole: the anchors and the user's settings are on the same page. A line dropped — not
     moved or pointed to another page — goes only on «Delete?», which names the affair and says that only its
@@ -304,8 +312,9 @@
     and its key (INSTALL-7).
   - At most 20 lines under `affairs` and 40 under `affairs-closed`. One more under `affairs` → the record first,
     then one question which affair is over, the least lately checked named, saying it moves to the closed ones
-    and its page stays; the answer naming one is the request to close it (above); none → the new affair gets no
-    line, said in one line.
+    and its page stays, and that the new affair's link takes its place once that place is free — with `affairs-closed`
+    full, only after the «Delete?» above; the answer naming one is the request to close it (above) and the yes for
+    the new line, which is written only when the move is done; none → the new affair gets no line, said in one line.
 - **NOTION-15 The keywords toggle.** Notion's search matches the words as they stand on a page: another
   form of a word, another spelling, another script or another language may find nothing. So a page whose
   text you write — a new page or row, or the title or text of one the user asks you to change; a row's
@@ -352,4 +361,4 @@
   those, once; a query filtered on columns, where a rule names one, stays that query. Narrowing a search
   that returned more than it shows is a search of its own, apart from the three. Two results with the
   same title, or two that would answer the question differently → open both before you answer; they
-  differ → NOTION-8. A page's last edit — its keywords toggle's included — is not the date NOTION-8 means.
+  differ → NOTION-8 (an affair with a line on the map — NOTION-14 first). A page's last edit — its keywords toggle's included — is not the date NOTION-8 means.

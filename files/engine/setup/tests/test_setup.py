@@ -751,7 +751,7 @@ class InstallRules(unittest.TestCase):
         self.assertIn("a letter or message → to whom, text → «Send?»; deleting → «Delete?».", solo,
                       "the field names the recipient, and «Send?» has no exception (the owner, 26.11.2026)")
         self.assertNotIn("natural, field terms as they are", solo, "CORE-1 keeps it")
-        self.assertIn("natural and professional, field terms as they are", core)
+        self.assertIn("natural, professional where the question is professional, field terms as they are", core)
         # The one text asks before advice that depends on an unread profile; HEALTH-7 said one line and the advice.
         # Both now say the same (the owner's decision after the brainstorm of 25.11.2026): the line, one question,
         # and meanwhile only what does not rest on the profile — and the map's standing line never says less.
@@ -906,16 +906,15 @@ class ThePilot(unittest.TestCase):
 
 
     def test_an_affairs_line_only_points(self):
-        # memory-files #2280: the line is a pointer, never a second place of a fact; no line on a shared map for
-        # what tells of health, a debt or someone else; the map is never rewritten whole; a line goes only on a yes,
+        # memory-files #2280: the line is a pointer, never a second place of a fact (the rule against a line on a shared
+        # map for what tells of health, a debt or someone else was dropped by the owner's word of 17.12.2026, #2280,
+        # 7806883100: it is the client's own Notion, not ours); the map is never rewritten whole; a line goes only on a yes,
         # its page stays; another page the user set aside and that is unchanged since does not outweigh the line's,
         # any other is asked about (the owner's word 17.12.2026, #2366; Tolik's CHANGES on #122, 7794948976); the
         # link changes only on its own yes; one question, one action: closing at the limit, and «Delete?» of a closed
         # line only when affairs-closed is full (Grok Bot's opinion, mf#2366.4; the owner's word 17.12.2026)
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
         for phrase in ("never its date, sum, status, phase, an address or a number of any kind (CORE-7)",
-                       "gets no line, and none is offered, unless the map's `audience`",
-                       "not shown → not private",
                        "never rewrite either section or the map whole",
                        "never a page a search chose",
                        "the line is never the only source",

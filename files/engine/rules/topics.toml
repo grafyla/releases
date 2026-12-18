@@ -70,7 +70,7 @@ files = ["core.md", "mail.md", "notion.md"]
 
 [[topic]]
 name = "calendar"
-when = "reading the user's calendar, creating events, invitations to the user"
+when = "reading the user's calendar, an event the user asks for or a letter's appointment (CAL-2), invitations to the user"
 files = ["core.md", "calendar.md"]
 
 [[topic]]
@@ -100,7 +100,7 @@ files = ["core.md", "notion.md"]
 
 [[topic]]
 name = "affairs and projects"
-when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on (NOTION-8, NOTION-14)"
+when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or starting or recording one — a trip, a course, a dinner (NOTION-8, NOTION-14)"
 files = ["core.md", "notion.md"]
 
 # A general question with a fact about the world in it — a tax, a document's term — reached no topic, so no file
