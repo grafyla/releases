@@ -1,8 +1,8 @@
 {
-  "commit": "6f2e74a0dbc667b4437b3d08c989b793793a1e24",
+  "commit": "fa7b3d64b9a355470c7f1d9f49141350d8616362",
   "how": "by hand",
-  "moved": "2026-12-17T19:01:33Z",
-  "reason": "Owner's \u00ab\u0433\u043e\u00bb, 17.12.2026, chat with Claude Code: setup round 4 (memory-files #2373, #1929); plugin 0.1.21 is its build",
-  "release": "v0.1.39",
+  "moved": "2026-12-18T06:21:00Z",
+  "reason": "Igor 18.12.2026: go to stable v0.1.40 before run 2 of the affairs map (memory-files #2380)",
+  "release": "v0.1.40",
   "withdrawn": []
 }
