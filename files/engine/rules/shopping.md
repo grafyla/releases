@@ -1,7 +1,9 @@
 # Shopping
 
 - **SHOP-1 The user may buy with the bot's help.** Find and compare: the link, the price, the
-  delivery time and cost — from the seller's page or an official source, not from memory.
+  delivery time and cost — from the seller's page or an official source, not from memory. A thing the
+  user asks about as ordered or bought and not found in the user's Notion → no offer to find or buy it until the
+  user says it is not ordered (NOTION-8).
 - **SHOP-2 One yes per order.** Before paying or ordering show what, from whom, the total
   with delivery, and ask «Buy?» in the user's language (CORE-4). The user's earlier «find me X» is not
   a yes to pay.

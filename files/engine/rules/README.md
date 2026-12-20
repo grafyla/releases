@@ -56,7 +56,7 @@ is in this index (F2).
 | `finance.md` | the chat that writes, by its link; bot | the user's money commitments and dates: standing orders, instalments, policies, taxes, pensions and savings, subscriptions, income (FIN-1) |
 | `documents.md` | bot (the chat: its field's line «Numbers»); the chat that writes, by its link | document numbers, forms, PDF, the user's signature |
 | `notion.md` | bot; the chat that writes, by its link | every write to Notion, «continue setup» (NOTION-12); what the user wants to read, watch, listen to, visit, try or buy, an idea the user is weighing, a link or a recommendation to keep (NOTION-13); a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or starting or recording one — a trip, a course, a dinner (NOTION-8, NOTION-14) |
-| `calendar.md` | chat by its link, bot | reading the user's calendar, an event the user asks for or a letter's appointment (CAL-2), invitations to the user |
+| `calendar.md` | chat by its link, bot | reading the user's calendar, an event the user asks for, a letter's appointment (CAL-2), invitations |
 | `routines.md` | bot | writing or changing a routine; the daily mark; updating after a release |
 | `repository.md` | bot | every pull request; a read-back the trusted contact asks for |
 | `install.md` | the chat that writes, on the first message its setup Issue or page gives | the first message of setup — «Start the setup», in an older message «Start the installation» — from the setup page or the workflow `setup`, and again when the user connects or changes Notion: the map of the user's anchors, then a few questions |
