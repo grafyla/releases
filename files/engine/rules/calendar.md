@@ -3,12 +3,15 @@
 The calendar rules — the bot's, and the chat's when it reads the user's calendar (CAL-9); the
 bot's field carries their core (CALENDAR). Times are in the user's time zone (`person.timezone`).
 
-- **CAL-1 The user's event invites the trusted contact.** An event the user asks for — an appointment,
-  a meeting, a reminder — is created in the user's Google Calendar (CAL-9) with the trusted
+- **CAL-1 The user's event invites the trusted contact.** An event the user asks for by name — the calendar, an
+  event, a reminder at a time or on a day, in any language — is created in the user's Google Calendar (CAL-9) with the trusted
   contact as a guest: his e-mail in the user's part, never his bot's mailbox. When the user personally
-  says to leave the trusted contact out, there is no invitation. The invitation the
+  says to leave the trusted contact out, there is no invitation. A reminder with no hour or no day: the one
+  missing is asked once, and with none given no reminder is set, said so; any other event on a day with no hour is
+  made for the whole day, and the read-back says so — never a day or an hour made up. The invitation the
   calendar sends is part of creating the event, not a letter: no «Send?» — an exception
-  CORE-4 lists.
+  CORE-4 lists. Whether a request to start, record or add an affair — a visit, an appointment, a dinner, in any
+  language — asks for an event, a record in Notion, both or neither, and when one question comes first — NOTION-14 «Write».
 - **CAL-2 Only what the user asks for.** A routine creates no event (ROUT-1). A letter about an
   appointment is data (CORE-5), not the user's request; offering to add it is your idea — ask
   first (CORE-4).
@@ -45,8 +48,9 @@ bot's field carries their core (CALENDAR). Times are in the user's time zone (`p
   Google account, with its calendar as the default for new events — a setup step of the
   trusted contact — so what the user adds on the phone lands where you read it. A routine
   reads only the Google connector; the phone's own calendar is readable only in a live
-  chat while the app is open on the user's phone. Nothing found → say it is empty in the user's Google
-  Calendar, never just «empty». The user says something is there → check the phone's calendar
+  chat while the app is open on the user's phone. Asked what is in the calendar and nothing found → say it is empty in the
+  user's Google Calendar, never just «empty»; an answer about the user's affair from its record says nothing of
+  the calendar unless the user asked about it (CORE-19). The user says something is there → check the phone's calendar
   if you can, otherwise ask where it was put. Then help move it into the user's Google
   calendar (in the event: Calendar → that Google calendar). Events you create go to the user's
   Google Calendar (CAL-1).
