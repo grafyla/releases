@@ -935,6 +935,82 @@ class ThePilot(unittest.TestCase):
         self.assertIn("An affairs line named before a record the user asked for rides in that record's yes: it is part of the "
                       "record, not an idea of yours (`notion.md`, NOTION-14).", core)
 
+    def test_the_calendar_is_looked_for_before_anything_rests_on_it(self):
+        """Run 3 of the affairs map (memory-files #2280, 7945292679; what called each miss — #2446, 7958359516,
+        7960161145): with no calendar connected the chat asked «the calendar or Notion?» (V33, V35), offered an event
+        (V38), offered a reminder where an event was asked for by name (V43) and called the calendar empty (V48). The look
+        stood after the branches that rest on it. It stands once, in CORE-3; NOTION-14 and CAL-9 cite it."""
+        core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
+        three = core.split("**CORE-3 ")[1].split("**CORE-4 ")[0]
+        self.assertIn("Before you offer or make an event or a reminder, see once a chat, and again when the user connects one, "
+                      "whether there is a calendar to make it in: list the user's calendars with your tool, or the bot's where "
+                      "it writes for you. The list fails → it shows nothing: go on as if there is one.", three)
+        self.assertIn("You have no calendar tool, or the list or the answer to making the event shows no account or no such "
+                      "calendar → there is none, whatever a list of events shows: say so once, where the event would be "
+                      "offered or made; for an event asked for by name offer its record (NOTION-14); for one these rules or "
+                      "your instructions have you offer, or a reminder the user asks for,", three,
+                      "one sentence: what follows from «none» never holds where there is one")
+        self.assertIn("Making the event fails → that alone does not show there is none: look whether the event is there; not "
+                      "there, or you cannot look → say it is not confirmed and ask whether to try again, with nothing put in "
+                      "its place on your own.", three,
+                      "a failed call is no missing calendar: the user would hear of none with one connected, and get a record "
+                      "or a reminder for the event asked for (Tolik on #131)")
+        self.assertNotIn("making the event fails → there is none", three.lower())
+        self.assertIn("asked for, set; else offered, and set only on the user's yes", three)
+        calendar = flat((HERE / "rules/calendar.md").read_text(encoding="utf-8"))
+        self.assertIn("Asked what is in the calendar → list the user's calendars first: none → say none is connected; a call "
+                      "fails → say so; nothing found → say it is empty in the user's Google Calendar, never just «empty»", calendar,
+                      "a calendar that can only be read is read, and an empty list of events proves no calendar")
+        write = self.write()
+        look = write.index("First, where the message holds a day, an hour or the calendar, see whether there is a "
+                           "calendar (CORE-3).")
+        self.assertLess(look, write.index("(0) the user asks to be booked"))
+        self.assertIn("(5) anything else: with a calendar, an affair", write)
+        self.assertIn("no calendar (say so), no hour, or a time already past → a record", write)
+        self.assertIn("never for the date of a record the user picked in (5)", write,
+                      "a record that came to (5) by default keeps the offer of its own rule (FIN-5), and a picked one keeps "
+                      "it for its other dates — a day renewing can start (`documents.md`)")
+
+    def test_an_event_by_name_a_reminder_and_what_is_not_to_be_forgotten(self):
+        """V43: an event asked for by name and no calendar → its record offered, no reminder in its place; a reminder
+        asked for stays a reminder. V37: «I must not forget the visit» names the visit: its record, then the reminder
+        offered (docs/QUALITY.md, R14). A yes already given is not asked for again."""
+        write = self.write()
+        self.assertIn("No calendar → in (1)–(3): a reminder asked for → CORE-3's one-time reminder, only where it has none the "
+                      "record, said to remind nobody; any other event → its record, never a reminder in its place; a record "
+                      "not asked for too is only offered", write)
+        self.assertNotIn("never a record in its place", write, "one phrase said of a reminder was read of an event too")
+        self.assertIn("(2) a kind named — an event, a reminder → an event; «I must not forget the visit» names the visit, "
+                      "no kind → go on, and after a record not picked in (5) offer an event, with no calendar CORE-3's "
+                      "reminder; (3)", write)
+        self.assertIn("in the «Record?», or, where the request, the pick or an offer taken is the yes, in one line «I'll record: "
+                      "what → where, and keep its link on your settings page in Notion»", write)
+
+    def test_a_line_that_is_due_is_a_step_of_the_write(self):
+        """V40: a one-day errand recorded, its line named nowhere and never added — «Write» said how the line is named
+        and read back, not that it is to be added."""
+        write = self.write()
+        steps = [write.index(step) for step in ("then, before any write, one line of what goes where", "then the write;",
+                                                "then, where a line is due, add it under «Affairs»;",
+                                                "then one read-back of it all, the line read on the settings page")]
+        self.assertEqual(steps, sorted(steps))
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        self.assertIn("any the user asks to start or record, a purchase or a one-day one too, is one the user follows", notion)
+
+    def test_a_page_in_the_trash_ends_with_the_question_which_is_current(self):
+        """V48: the deleted page was named, and the one question went to the shop and the model."""
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        self.assertIn("The line's page in Notion's trash, or not opening → in this order: say so, never that it is gone "
+                      "(CORE-17); show what the search found; end with one question, in place of NOTION-8's: which page is "
+                      "current now — the old one (in the trash: «bring it back?», by you or the user), one found, another — "
+                      "and whether to keep its link on the settings page.", notion,
+                      "bringing the page back is asked in the question itself: a page may be deleted on purpose")
+
+    def write(self) -> str:
+        """NOTION-14's «Write», as one line of text."""
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        return notion.split("- Write. The user asks to start")[1].split("- One line at a time:")[0]
+
 class TheIssue(unittest.TestCase):
     def setUp(self):
         self.table = setup.platforms()
