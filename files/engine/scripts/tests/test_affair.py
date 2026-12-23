@@ -661,6 +661,31 @@ class Check(unittest.TestCase):
         self.assertFalse(out["complete"])
         self.assertEqual([m["what"] for m in out["missing"]], ["line"])
 
+    def test_a_row_of_its_own_home_gets_no_link(self):   # Z39: the vaccination's row got one, and check was silent
+        for home in ("health", "money", "documents"):
+            out = decide(["not_forget"], kind="visit", home=home, date="2027-02-16", time="09:50")
+            self.assertTrue(any("link" in n for n in out["never"]), home)
+            done = dict(record="read back", title="Flu", question="reminder")
+            out = run("check", plan="record:%s title:%s question:reminder" % (home, "any"), line="read back", **done)
+            self.assertEqual([m["what"] for m in out["too_much"]], ["line"], home)
+            for line in ("none", "stood before"):
+                self.assertTrue(run("check", plan="record:%s title:any question:reminder" % home, line=line, **done)["complete"])
+        self.assertFalse(any("link" in n for n in decide(["affair"], date="2027-02-16")["never"]))
+
+    def test_a_link_the_user_asked_for_is_not_too_much(self):   # «note the loan and keep its link»: the rule's step, not the plan's
+        for home in ("health", "money", "documents"):
+            done = dict(plan="record:%s title:any" % home, record="read back", title="Loan", question="none")
+            self.assertTrue(run("check", line="asked for", **done)["complete"], home)
+            for line in ("read back", "not read back"):
+                extra = run("check", line=line, **done)["too_much"]
+                self.assertEqual([m["what"] for m in extra], ["line"], (home, line))
+                for said in ("within its 20 lines → «asked for»", "which affair is over", "no line is taken away without the user's yes"):   # a wish does not lift the limit
+                    self.assertIn(said, extra[0]["do"])
+        for line in ("stood before", "asked for"):       # the plan's own line is read, never written a second time
+            out = run("check", plan="record:other line title:any", record="read back", title="Loan", line=line, question="none")
+            self.assertEqual([(m["what"], "only if it is not there" in m["do"]) for m in out["missing"]], [("line", True)], line)
+        self.assertEqual(run("check", plan="record:money title:any", record="asked for", title="Loan")["reason"], "unknown_value")
+
     def test_a_reminder_with_no_record(self):      # X02
         out = run("check", plan="record:other line reminder:2027-01-07T09:40", record="none", line="none",
                   reminder="2027-01-07T09:40", event="none", question="none")
@@ -720,7 +745,7 @@ class TheRuleAndTheScript(unittest.TestCase):
     """The rule is the same choice for an AI that runs no script (ChatGPT, Grok): the two must not part."""
     NOTION = " ".join((SCRIPT.parents[1] / "rules" / "notion.md").read_text(encoding="utf-8").split())
     PASSAGES = NOTION[NOTION.index("- Write. The user asks"):NOTION.index("- One line at a time: add, replace")]
-    READ_TOGETHER = "32d47916c59a1221"
+    READ_TOGETHER = "990876c9b877afe4"
 
     def test_what_the_script_does_stands_in_the_rule(self):
         for said, done in {
