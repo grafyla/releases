@@ -111,7 +111,7 @@ without « · » and its key, the map itself as «your settings», never by its 
   account, contact, visa or residence, other), number, issued (date), valid until (date), notes, file
   (files), each column's hint but the name's ending with « · » and its English key — `whose`, `kind`,
   `number`, `issued`, `valid-until`, `notes`, `file` —, which DOC-16 finds it by, and one row
-  «Signature» with an empty file; «Inbox» as a base with the columns name (title), date (date),
+  «Signature» with an empty file; «Inbox» as a base with the columns name (title), date (date: the thing's own day),
   note, their hints ending with the keys `date` and `note`; «Medical records» as a base with the columns name (title: what and the date), date (date),
   kind (select: blood test, other test, imaging, ECG, doctor's visit, referral, approval, prescription,
   certificate or decision, operation, discharge, vaccination, other), area (multi-select, with no options yet), status (select: draft, read,

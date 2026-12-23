@@ -104,7 +104,7 @@ files = ["core.md", "notion.md"]
 
 [[topic]]
 name = "affairs and projects"
-when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or starting or recording one — a trip, a course, a dinner (NOTION-8, NOTION-14)"
+when = "a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or one to start, record or not forget — a trip, a dinner (NOTION-8, NOTION-14)"
 files = ["core.md", "notion.md"]
 
 # A general question with a fact about the world in it — a tax, a document's term — reached no topic, so no file
@@ -174,7 +174,7 @@ files = ["core.md", "install.md", "notion.md"]
 # unless the user leaves him out, an overlap named, a day with no hour
 "notion.md" = ["calendar.md", "documents.md", "finance.md", "health.md", "install.md"]
 # FIN-1 and FIN-5 name INSTALL-4 and INSTALL-11 only: what setup makes and that a date reminds nobody,
-# restated in FIN-5 («never promise to remind — offer a calendar event»)
+# restated in FIN-5 («never promise to remind — list the calendars»)
 "finance.md" = ["install.md"]
 # INSTALL-4, 6, 7 and 9 restate the columns, the row «Signature», «unknown — not asked yet»; INSTALL-1 names MAIL-8
 # INSTALL-4 and INSTALL-6 restate the columns of «Money» and name FIN-1, FIN-2, FIN-3; DOC-16 is named only

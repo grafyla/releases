@@ -28,7 +28,8 @@
   anything is signed or sent: the user decides whether the document is still used — no question of its own. No such column,
   or no date in the row → say nothing of the date. What a place asks beyond that day — a passport
   valid some months past a trip — is a fact about the world, checked as CORE-8 says when the form or the user names that place.
-  Nothing looks at that date by itself: never promise to remind — offer a calendar event (CORE-3). When
+  Nothing looks at that date by itself: never promise to remind — list the calendars, then offer an event,
+  or with none CORE-3's reminder. When
   you write a «valid until», offer one event for the day renewing can start — the window the issuing
   country's official page gives for that document (CORE-8); none found → say so and offer the event on a
   day the user chooses — never a window from memory.

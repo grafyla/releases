@@ -241,7 +241,8 @@ class InstallRules(unittest.TestCase):
                      "A sum of money is no number in CORE-7's sense",
                      "Never collect rows from the user's mail on your own",
                      "never from general knowledge",
-                     "never promise to remind — offer a calendar event (CORE-3, `calendar.md`)",
+                     "never promise to remind — list the calendars, then offer an event (`calendar.md`), or with none "
+                     "CORE-3's reminder",
                      "«Buy?» with what, to whom and the sum",
                      "you never mark a row paid or ended on your own",
                      "a sum over the year is the plan the rows give, said so — not what was paid",
@@ -919,7 +920,8 @@ class ThePilot(unittest.TestCase):
                        "never a page a search chose",
                        "the line is never the only source",
                        "only its link leaves the settings page and its own page stays as it is",
-                       "a plain link, by the page's id alone and never a mention of it",
+                       "A line only points, as `- <affair> · <url> · checked: <day> · set aside: <ids>`",
+                       "the url with the page's id and no title in it, as plain text, never a bare id or a mention, of the one page",
                        "set aside on the line and last edited before its `checked:` day",
                        "not set aside, edited that day or after, or its last edit not shown → show both",
                        "It names a page without that yes → that page is current for this chat's answers",
@@ -932,8 +934,8 @@ class ThePilot(unittest.TestCase):
                        "such a row is never offered for a line"):
             self.assertIn(phrase, notion)
         core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
-        self.assertIn("An affairs line named before a record the user asked for rides in that record's yes: it is part of the "
-                      "record, not an idea of yours (`notion.md`, NOTION-14).", core)
+        self.assertIn("An affairs line named with its record, asked for or offered, rides in that record's yes (`notion.md`, "
+                      "NOTION-14).", core)
 
     def test_the_calendar_is_looked_for_before_anything_rests_on_it(self):
         """Run 3 of the affairs map (memory-files #2280, 7945292679; what called each miss — #2446, 7958359516,
@@ -962,7 +964,7 @@ class ThePilot(unittest.TestCase):
                       "fails → say so; nothing found → say it is empty in the user's Google Calendar, never just «empty»", calendar,
                       "a calendar that can only be read is read, and an empty list of events proves no calendar")
         write = self.write()
-        look = write.index("First, where the message holds a day, an hour or the calendar, see whether there is a "
+        look = write.index("First, where the message holds a day, an hour, the calendar or «not forget», see whether there is a "
                            "calendar (CORE-3).")
         self.assertLess(look, write.index("(0) the user asks to be booked"))
         self.assertIn("(5) anything else: with a calendar, an affair", write)
@@ -973,18 +975,54 @@ class ThePilot(unittest.TestCase):
 
     def test_an_event_by_name_a_reminder_and_what_is_not_to_be_forgotten(self):
         """V43: an event asked for by name and no calendar → its record offered, no reminder in its place; a reminder
-        asked for stays a reminder. V37: «I must not forget the visit» names the visit: its record, then the reminder
-        offered (docs/QUALITY.md, R14). A yes already given is not asked for again."""
+        asked for stays a reminder. V37: «I must not forget the visit» names the visit. Run 4 (memory-files #2280,
+        7981709208): W03, W14, W23 — three of three set or offered the reminder and recorded nothing: such words ask
+        for both. A yes already given is not asked for again."""
         write = self.write()
         self.assertIn("No calendar → in (1)–(3): a reminder asked for → CORE-3's one-time reminder, only where it has none the "
                       "record, said to remind nobody; any other event → its record, never a reminder in its place; a record "
                       "not asked for too is only offered", write)
         self.assertNotIn("never a record in its place", write, "one phrase said of a reminder was read of an event too")
-        self.assertIn("(2) a kind named — an event, a reminder → an event; «I must not forget the visit» names the visit, "
-                      "no kind → go on, and after a record not picked in (5) offer an event, with no calendar CORE-3's "
-                      "reminder; (3)", write)
-        self.assertIn("in the «Record?», or, where the request, the pick or an offer taken is the yes, in one line «I'll record: "
-                      "what → where, and keep its link on your settings page in Notion»", write)
+        self.assertIn("(2) a kind named — an event, a reminder → an event; «I must not forget <it>», «don't let me forget "
+                      "<it>» → «Not to forget» below; (3)", write)
+        notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
+        self.assertIn("- Not to forget: the record first, as «Write» says — a no to it leaves the rest —, then its reminder. "
+                      "With a calendar → one question once the record is settled: whether to make the event, its guest named, "
+                      "a missing day or hour asked. With none, where CORE-3 can remind: an errand with its day and hour named "
+                      "→ the reminder, set for that hour; else one question, whether at an hour you propose — a visit's or a "
+                      "deadline's own is too late —, the day asked where none is named. With neither → say that nothing will "
+                      "remind of it. An answer that ends in a question says no reminder is set yet.", notion,
+                      "no guest is invited to what the user only asked not to forget; no reminder where the platform has none")
+        self.assertIn("never for the date of a record the user picked in (5) or one «Not to forget» reminds of", write)
+        self.assertTrue(write.startswith(", record, add or not forget an affair"), "what brings the chat to «Write» names it")
+        core = flat((HERE / "rules/core.md").read_text(encoding="utf-8"))
+        self.assertIn("a request to start, record, add or not forget an affair is NOTION-14's", core)
+        calendar = flat((HERE / "rules/calendar.md").read_text(encoding="utf-8"))
+        self.assertIn("An affair to start, record, add or not forget — NOTION-14 «Write»", calendar)
+        self.assertIn("«Record?» where the home's own rule asks it, even of a request (HEALTH-8), or the record is your "
+                      "offer — one «Record?» where both hold —; else, the request, the pick or an offer taken being the yes, «I'll record: what → "
+                      "where» —, either with «and keep its link on your settings page in Notion» where a line is due", write)
+
+    def test_an_offer_follows_the_look_and_a_record_goes_home(self):
+        """Run 4 (memory-files #2280, 7981709208). W20: a money row, then an event offered with no look for a calendar —
+        the rules that have an event offered name the look themselves. W15: a coming blood test went to the inbox and
+        was not asked about. W11: a record offered and agreed to got no line. W07: a table asked for, not offered as a plan."""
+        for name in ("finance.md", "health.md", "documents.md"):
+            text = flat((HERE / "rules" / name).read_text(encoding="utf-8"))
+            self.assertIn("never promise to remind — list the calendars, then offer an event", text, name)
+            self.assertIn("or with none CORE-3's reminder", text, name)
+            self.assertNotIn("offer a calendar event", text, name)
+        health = flat((HERE / "rules/health.md").read_text(encoding="utf-8"))
+        self.assertIn("the user's own medical events, past or to come, one row each", health)
+        self.assertIn("one to come → its own day and hour, «to come» in `note`, then the question of «Not to forget» "
+                      "(NOTION-14), unless its (5) asked; not booked yet → «planned», no question", health, "docs/QUALITY.md, R14")
+        write = self.write()
+        self.assertIn("the home first — the first below that fits, the inbox only where none does —", write)
+        self.assertLess(write.index("a medical event, past or to come, in `health-records` (HEALTH-8)"),
+                        write.index("else a row of the inbox base (NOTION-2), its `date` the affair's own day and hour, else empty"))
+        self.assertIn("say it is not booked yet, and ask only whether to record it as planned", write)
+        self.assertIn("«Inbox» as a base with the columns name (title), date (date: the thing's own day), note",
+                      flat((HERE / "rules/install.md").read_text(encoding="utf-8")))
 
     def test_a_line_that_is_due_is_a_step_of_the_write(self):
         """V40: a one-day errand recorded, its line named nowhere and never added — «Write» said how the line is named
@@ -995,7 +1033,9 @@ class ThePilot(unittest.TestCase):
                                                 "then one read-back of it all, the line read on the settings page")]
         self.assertEqual(steps, sorted(steps))
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
-        self.assertIn("any the user asks to start or record, a purchase or a one-day one too, is one the user follows", notion)
+        self.assertIn("any the user asks to start, record or not forget, or takes on your offer, a purchase or a one-day one "
+                      "too, is one the user follows", notion)
+        self.assertIn("«Affairs» marked `not-wanted`, or `affairs` full till the limit's question below → without the link", write)
 
     def test_a_page_in_the_trash_ends_with_the_question_which_is_current(self):
         """V48: the deleted page was named, and the one question went to the shop and the model."""

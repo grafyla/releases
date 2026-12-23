@@ -42,7 +42,7 @@
   fact about the world, checked as CORE-8 says, for that year; it goes into `due` only on the user's yes,
   its source on the row's page. A policy whose «Documents» row holds its «valid until»: `due` is that day,
   read from that row, and one event is offered for both. Nothing looks at a date by itself (INSTALL-11):
-  never promise to remind — offer a calendar event (CORE-3, `calendar.md`). A `due` already past when you
+  never promise to remind — list the calendars, then offer an event (`calendar.md`), or with none CORE-3's reminder. A `due` already past when you
   read the row → the user has already given the date that holds now → count from it (CORE-19) and keep
   the row as it is until the user's yes; else say so in one line and ask what the row says now; never
   move it on your own.
