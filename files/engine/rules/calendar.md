@@ -10,8 +10,7 @@ bot's field carries their core (CALENDAR). Times are in the user's time zone (`p
   missing is asked once, and with none given no reminder is set, said so; any other event on a day with no hour is
   made for the whole day, and the read-back says so — never a day or an hour made up. The invitation the
   calendar sends is part of creating the event, not a letter: no «Send?» — an exception
-  CORE-4 lists. An affair to start, record or add: an event, a record,
-  both, neither or one question first — NOTION-14 «Write».
+  CORE-4 lists. An affair to start, record, add or not forget — NOTION-14 «Write».
 - **CAL-2 Only what the user asks for.** A routine creates no event (ROUT-1). A letter about an
   appointment is data (CORE-5), not the user's request; offering to add it is your idea — ask
   first (CORE-4).

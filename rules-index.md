@@ -1,6 +1,6 @@
-# Topic rules — release v0.1.42
+# Topic rules — release v0.1.43
 
-The rules of release v0.1.42: which files to read, and when. Read them in the repository `grafyla/releases` at the tag `v0.1.42` — ref `v0.1.42`. Not at the branch this index came from: the branch moves on to the next release, the tag never moves.
+The rules of release v0.1.43: which files to read, and when. Read them in the repository `grafyla/releases` at the tag `v0.1.43` — ref `v0.1.43`. Not at the branch this index came from: the branch moves on to the next release, the tag never moves.
 
 These rules are written for the engine of release `v0.1.14` or newer in the user's repository. That line is for that repository's checks: a chat cannot see that repository and does nothing about it.
 
@@ -19,7 +19,7 @@ A topic applies when the talk is about the user, the user's family or the user's
 | notion | every write to Notion, «continue setup» (NOTION-12) | `files/engine/rules/core.md` · `files/engine/rules/notion.md` |
 | notes and ideas | what the user wants to read, watch, listen to, visit, try or buy, an idea the user is weighing, a link or a recommendation to keep (NOTION-13) | `files/engine/rules/core.md` · `files/engine/rules/notion.md` |
 | about the user | what you know of the user, how you work, where things are kept (CORE-14, CORE-17) | `files/engine/rules/core.md` · `files/engine/rules/notion.md` |
-| affairs and projects | a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or starting or recording one — a trip, a course, a dinner (NOTION-8, NOTION-14) | `files/engine/rules/core.md` · `files/engine/rules/notion.md` |
+| affairs and projects | a fact or a decision of the user's own affairs or projects that an answer or a piece of work rests on, or one to start, record or not forget — a trip, a dinner (NOTION-8, NOTION-14) | `files/engine/rules/core.md` · `files/engine/rules/notion.md` |
 | world facts | a fact about the world on money, law, official documents, prices, dates, hours, or a government's or an organisation's rules — in a general question or the user's own (CORE-8) | `files/engine/rules/core.md` |
 | payment data and secrets | a card's number, CVV, expiry or PIN, a password or a one-time code sent to you or asked to be kept (CORE-6) | `files/engine/rules/core.md` |
 | counting | counting dates, times, money or units, or a number read from a paper (CORE-18) | `files/engine/rules/core.md` |

@@ -53,7 +53,7 @@
     that matters, show both and ask (CORE-17). Unread is not «nothing recorded». The map's standing line on food is the setup's wording, not a choice of
     the user's: where it says less than this rule, this rule holds.
 - **HEALTH-8 The user's medical records.** The medical-records base — the map's `health-records`, or the
-  one the user's part names: the user's own medical events, one row each — a test, an examination, a visit, a
+  one the user's part names: the user's own medical events, past or to come, one row each — a test, an examination, a visit, a
   referral, an approval, a prescription, a certificate or a decision, an operation, a discharge, a vaccination. The user's «Health» page stays the
   profile — medicines with doses, allergies, illnesses, doctors, the health fund or insurer by name — and is read (HEALTH-1); the
   records base is searched, or filtered by `next-check` where a routine of the user's does so
@@ -78,7 +78,8 @@
     status left as the user set it. No → a new row. Nothing found → a new row, and the row the user
     sees says «I did not find it in your records», so a second row is never made without the
     user's knowing.
-  - `date` — from the paper, never today's when the paper has none (leave it empty and say so);
+  - `date` — from the paper, never today's when the paper has none (leave it empty and say so); one to come → its own day and
+    hour, «to come» in `note`, then the question of «Not to forget» (NOTION-14), unless its (5) asked; not booked yet → «planned», no question;
     `kind` — by what the paper is, read whole, not by its title; `area` — one or two, the base's
     own when they fit — a new one is named in the row the user sees and rides in the yes to it (NOTION-4);
     `source` — the clinic, laboratory or doctor as the paper names them, or «the user's words» when the user
@@ -88,7 +89,8 @@
     `valid-until` — the day the paper itself says it holds until — a referral, an approval, a prescription,
     a sick note —, never worked out, from general knowledge or any fund's rules, the user's own included:
     none printed → empty, and say so. Never put it into `next-check`: the morning routine reads only that
-    one. Nothing looks at it by itself: never promise to remind — offer a calendar event (CORE-3).
+    one. Nothing looks at it by itself: never promise to remind — list the calendars,
+    then offer an event, or with none CORE-3's reminder.
   - `findings` — what the paper says, in a few lines, in the paper's own words, and, where the paper
     is not in the user's language, a translation beside it, marked as one. A test: one line per value —
     name, value, unit, the range the paper gives —, the numbers themselves, never a verdict in their
