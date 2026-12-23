@@ -16,7 +16,7 @@ called off, or put off with no new day (NOTION-14 «An affair that moved»).
 
 decide — the fields, each from the user's message and your tools, never a guess; not known → null, and it says
 where it cannot go on without one:
-  what       the affair in a few of the user's words
+  what       the affair in a few of the user's words; one you are not sure of stays as the user wrote it, no guess at it
   asked      a list: everything the message holds, in any language —
                book        a place or an hour to be got from somebody else («book a table», «sign me up with the
                            tailor», «arrange it with the neighbour»)
@@ -32,9 +32,9 @@ where it cannot go on without one:
   kind       errand — done at its hour where the user is (call, send, switch on); there — an errand at a place
              (pick up, bring, take to); visit — be somewhere at the hour others set (a doctor, a class, a
              meeting); deadline — to be done by that day (a payment, a renewal)
-  home       health — a test, a visit to a doctor, a procedure; money — a sum, a payment, a debt, a subscription;
-             documents — a paper's number, a phone, an address, an account; other — all else, a paper's
-             term with no number in the message too
+  home       health, in any language — of the body, never of a paper or a car: a test, a check, a scan, a mapping (moles),
+             a vaccination, a visit to a doctor, a procedure; money — a sum, a payment, a debt, a subscription; documents —
+             a paper's number, a phone, an address, an account; other — all else, a paper's term with no number in the message too
   days       a list: every day and hour the user's words name about this affair (a week, a month, «soon» is no day:
              it goes into the record's note), a day with its hour as one entry —
              {"words": as the user said it, "whose": affair, reminder, other or unclear, "of": for the last two, whose
@@ -73,7 +73,7 @@ or null; «then» — what follows each answer to it, in the same form or in wor
 «never» — what this answer must not hold; «plan» — a line to hand to check.
 
 check — «plan» as decide gave it, and what your tools showed, not what you meant to do:
-  record, line      «read back», «not read back», «stood before» — it was there before this answer — or none
+  record, line      «read back», «not read back», «stood before» — before this answer — or none; line: «asked for» — by the user, beyond the plan, the page within its 20 lines
   title             the record's title as it reads in Notion now
   numbers           what a number in the title is when it is no day and no hour («58 — the sum»), or none
   reminder, event   the day and hour it stands at, in the user's time zone, «YYYY-MM-DDTHH:MM» (a day for a whole-day
@@ -101,6 +101,7 @@ ORDER = ("move", "book", "calendar", "not_forget", "reminder", "note", "affair")
 KINDS = ("errand", "there", "visit", "deadline")
 HOMES = ("health", "money", "documents", "other")
 BEFORE = "stood before"
+ASKED = "asked for"
 WHOSE = ("affair", "reminder", "other", "unclear")
 AT_HOUR = ("decide again: «asked» — reminder, that day and hour in «remind_at», «recorded» and «standing» as they are now")
 EVENT_AGAIN = ("decide again: «asked» — calendar, and reminder where «remind_at» is there; the day and hour, «recorded» and "
@@ -357,6 +358,11 @@ def changed(a: Affair) -> dict:
     return part([step, {"do": "read_back"}])
 
 
+def no_link(a: Affair) -> list:
+    """A row of a home of its own gets its line on the map only when the user asks for it (NOTION-14 «Write»)."""
+    return [] if a.home == "other" else ["a link to it on the settings page, made or offered, that the user did not ask for"]
+
+
 def record(a: Affair) -> dict:
     if a.recorded:
         return changed(a)
@@ -370,7 +376,7 @@ def record(a: Affair) -> dict:
     full = a.home == "other" and a.line == "full"      # NOTION-14, the limit: the record first, then this question
     return part(steps, {"about": "full", "show": "which affair on the settings page is over, the least lately checked "
                                                  "named"} if full else None,
-                {"one named": "close it, then keep this one's link", "none": part()} if full else None,
+                {"one named": "close it, then keep this one's link", "none": part()} if full else None, never=no_link(a),
                 say=say + (["repeat"] if a.repeat else []))
 
 
@@ -529,7 +535,7 @@ def kept(a: Affair, after: dict, wanted=False) -> dict:
         return after
     if a.home == "health":
         return part(question={"about": "record", "show": row(a)}, say=["no_reminder_yet"] if wanted and not a.stood else [],
-                    then={"yes": join(record(a), after), "no": after if wanted else part()})
+                    then={"yes": join(record(a), after), "no": after if wanted else part()}, never=no_link(a))
     return join(record(a), after)
 
 
@@ -553,7 +559,7 @@ def offered(a: Affair, about: str, say: list, never: list) -> dict:
     if a.home == "other" and a.line == "keep":
         show += ", and that its link is kept on the settings page: one yes covers both"
     return part(question={"about": about, "show": show}, then={"yes": record(a), "no": part()},
-                say=say, never=never + ["the record before the user's yes"])
+                say=say, never=never + ["the record before the user's yes"] + no_link(a))
 
 
 def whose_day(a: Affair) -> dict:
@@ -774,10 +780,10 @@ def c_check(d):
         v = d.get(key)
         if v in (None, "", "none", False):
             return None
-        if v == BEFORE:
+        if v == BEFORE or (key, v) == ("line", ASKED):
             return None if key not in wanted else v
         if key in ("record", "line") and v not in ("read back", "not read back"):
-            refuse("unknown_value", field=key, value=v, allowed=["read back", "not read back", BEFORE, "none"])
+            refuse("unknown_value", field=key, value=v, allowed=["read back", "not read back", BEFORE, "none"] + [ASKED] * (key == "line"))
         if v is True:
             refuse("unknown_value", field=key, value=v, allowed=["what it is, as the first lines say", "none"])
         return v
@@ -799,12 +805,17 @@ def c_check(d):
     elif seen("record"):
         extra.append({"what": "record", "do": "written in this answer: say that it was before the user's yes, offer to "
                                               "remove it; there before → «stood before»"})
-    if "line" in wanted and seen("line") == "not read back":
+    if "line" in wanted and seen("line") in ("not read back", BEFORE, ASKED):
         lacks.append({"what": "line", "do": "read it on the settings page, and add it only if it is not there"})
     elif "line" in wanted and seen("line") != "read back":
         lacks.append({"what": "line", "do": "add its link on the settings page now and read it back: the yes to the record "
                       "covers it, do not ask; no «Affairs» there yet → this line brings the heading (NOTION-14); "
                       "only if the write itself failed, say that the link is not there"})
+    elif "line" not in wanted and wanted.get("record") in OWN_REMINDER and seen("line"):
+        extra.append({"what": "line", "do": "a row of that home gets no link on the settings page unless the user asked (NOTION-14): "
+                      "added in this answer → say in a sentence, no question, that it is there and goes at the user's word; "
+                      "there before → «stood before»; the user asked for it and the page is within its 20 lines → «asked for»; over them → "
+                      "it went in too early: say so and ask which affair is over; no line is taken away without the user's yes to that (NOTION-14)"})
     for key in ("reminder", "event"):
         got = seen(key)
         if key in wanted and got == "not read back":

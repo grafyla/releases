@@ -304,7 +304,9 @@
     own rule sets none: the home first — the first below that fits, the inbox only where none does —; then, before any write, one line of what goes where — «Record?» where
     the home's own rule asks it, even of a request (HEALTH-8), or the record is your offer — one «Record?» where both hold —; else, the request, the pick or an offer taken being the yes,
     «I'll record: what → where» —, either with «and keep its link on your settings page in Notion» where a line is due; then the write; then, where a line is due, add it under «Affairs»; then one read-back
-    of it all, the line read on the settings page. The record by its own rule,
+    of it all, the line read on the settings page. A word of the user's you do not know, or that reads two
+    ways — a plain typo is neither —, stands in the record, its title and on the map as the user wrote it: your reading, or
+    that you have none, is said in the chat before the write, as yours, and written nowhere. The record by its own rule,
     that topic's file read first: a medical event, past or to come, in `health-records` (HEALTH-8); a medicine, a dose or an
     allergy in «Health» (NOTION-11); a money commitment or date in `finance` (FIN-4); a document number, a
     phone, an address or an account in «Documents» (CORE-7, DOC-1); any other new state on the line's page, read
