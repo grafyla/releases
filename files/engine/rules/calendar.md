@@ -6,7 +6,8 @@ bot's field carries their core (CALENDAR). Times are in the user's time zone (`p
 - **CAL-1 The user's event invites the trusted contact.** An event the user asks for by name — the calendar, an
   event, a reminder at a time or on a day, in any language — is created in the user's Google Calendar (CAL-9) with the trusted
   contact as a guest: his e-mail in the user's part, never his bot's mailbox. When the user personally
-  says to leave the trusted contact out, there is no invitation. A reminder with no hour or no day: the one
+  says to leave the trusted contact out, there is no invitation; one more reminder of the
+  same affair does not invite him a second time (NOTION-14). A reminder with no hour or no day: the one
   missing is asked once, and with none given no reminder is set, said so; any other event on a day with no hour is
   made for the whole day, and the read-back says so — never a day or an hour made up. The invitation the
   calendar sends is part of creating the event, not a letter: no «Send?» — an exception
