@@ -1,8 +1,10 @@
 {
   "commit": "19eec5cc7f19bf6a1399caedb3ba478fdf6404ad",
   "how": "by hand",
-  "moved": "2026-12-23T06:16:40Z",
-  "reason": "Igor 23.12.2026: go to stable v0.1.42 after run 4 of the affairs map (memory-files #2446)",
+  "moved": "2026-12-23T12:07:51Z",
+  "reason": "Igor 23.12.2026: hold v0.1.43 back from stable, run 5 of the affairs map missed its threshold (memory-files #2446)",
   "release": "v0.1.42",
-  "withdrawn": []
+  "withdrawn": [
+    "v0.1.43"
+  ]
 }
