@@ -138,17 +138,18 @@ class Duplicate(unittest.TestCase):
 
 
 class AloneInAFolder(unittest.TestCase):
-    """The plugin puts the three scripts in one folder of its skill, with nothing else: each runs from there."""
+    """The plugin puts the scripts in one folder of its skill, with nothing else: each runs from there."""
 
     def test_each_script_runs_from_a_folder_of_its_own(self):
         with tempfile.TemporaryDirectory() as tmp:
-            for name in ("dates.py", "money.py", "record.py"):
+            for name in ("dates.py", "money.py", "record.py", "affair.py"):
                 shutil.copy(HERE / name, tmp)
             for script, command, data, key, want in [
                     ("record.py", "parse", {"text": "1 249,90 ₪"}, "value", "1249.90"),
                     ("money.py", "split", {"amount": "100.00", "currency": "ILS", "parts": 3}, "shares",
                      ["33.34", "33.33", "33.33"]),
-                    ("dates.py", "shift", {"date": "2026-12-10", "add": {"weeks": 3}}, "date", "2026-12-31")]:
+                    ("dates.py", "shift", {"date": "2026-12-10", "add": {"weeks": 3}}, "date", "2026-12-31"),
+                    ("affair.py", "check", {"plan": "nothing"}, "complete", True)]:
                 with self.subTest(script=script):
                     p = subprocess.run([sys.executable, str(Path(tmp) / script), command, json.dumps(data)],
                                        capture_output=True, text=True, cwd="/", check=True)

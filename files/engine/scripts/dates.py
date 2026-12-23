@@ -307,7 +307,7 @@ def run(command: str, data) -> dict:
 
 
 def cli(argv, runner, name: str, commands: list) -> int:
-    """The command line of the three scripts: `<command> '<json>'`, or `<command> -` with the JSON on
+    """The command line of the scripts: `<command> '<json>'`, or `<command> -` with the JSON on
     standard input — a quoted heredoc keeps an apostrophe («1'234», «McDonald's») out of the shell's way."""
     argv = sys.argv[1:] if argv is None else argv
     if len(argv) != 2:

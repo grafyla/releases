@@ -980,11 +980,12 @@ class ThePilot(unittest.TestCase):
         for both. A yes already given is not asked for again."""
         write = self.write()
         self.assertIn("No calendar → in (1)–(3): a reminder asked for → CORE-3's one-time reminder, only where it has none the "
-                      "record, said to remind nobody; any other event → its record, never a reminder in its place; a record "
-                      "not asked for too is only offered", write)
+                      "record, said to remind nobody; at the hour the user names for it, a visit's or a deadline's own being no "
+                      "such hour: none named → asked as in «Not to forget»; any other event → its record, never a reminder in "
+                      "its place; a record not asked for too is only offered", write)
         self.assertNotIn("never a record in its place", write, "one phrase said of a reminder was read of an event too")
         self.assertIn("(2) a kind named — an event, a reminder → an event; «I must not forget <it>», «don't let me forget "
-                      "<it>» → «Not to forget» below; (3)", write)
+                      "<it>» → «Not to forget» below, with «remind me» beside it too; (3)", write)
         notion = flat((HERE / "rules/notion.md").read_text(encoding="utf-8"))
         self.assertIn("- Not to forget: the record first, as «Write» says — a no to it leaves the rest —, then its reminder. "
                       "With a calendar → one question once the record is settled: whether to make the event, its guest named, "
