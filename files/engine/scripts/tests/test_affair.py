@@ -1,9 +1,13 @@
 """The affair module: what goes where, and what an answer left undone. The messages are those of the fifth
 run of the affairs map (memory-files #2280, X01 to X39), which no longer serve as an exam."""
 import hashlib
+import itertools
 import json
+import random
+import string
 import subprocess
 import sys
+import unicodedata
 import unittest
 from pathlib import Path
 
@@ -18,7 +22,7 @@ def run(command, **data):
 
 
 def decide(asked, kind="errand", home="other", date=None, time=None, **more):
-    data = {"what": "x", "asked": asked, "kind": kind, "home": home, "date": date, "time": time,
+    data = {"what": "x", "words": [], "asked": asked, "kind": kind, "home": home, "date": date, "time": time,
             "days": [{"words": "%s %s" % (date or "", time or ""), "whose": "affair"}] if date or time else [],
             "calendar": "none", "reminders": "yes", "tz": "Asia/Jerusalem", "now": NOW,
             "recorded": "yes" if "move" in str(asked) else None,
@@ -29,8 +33,8 @@ def decide(asked, kind="errand", home="other", date=None, time=None, **more):
 
 
 def bare(out):
-    """The plan without what a title may hold."""
-    return " ".join(w for w in out["plan"].split() if not w.startswith("title:"))
+    """The plan without what a title may hold and the hour a question offers."""
+    return " ".join(w for w in out["plan"].split() if not w.startswith(("title:", "asks:", "tells:")))
 
 
 def branches(out):
@@ -269,11 +273,12 @@ class WhoseDay(unittest.TestCase):
     def test_a_number_left_in_the_affair_is_accounted_for(self):
         for what in ("send the invitation to the dinner on 5 February", "Rendez-vous le 5 mai",
                      "\u0665 \u0645\u0627\u0631\u0633"):
-            self.assertEqual(decide(["note"], what=what)["ask"], "numbers", what)
-        self.assertEqual(decide(["note"], what="buy 3 bulbs", numbers="3 — the bulbs")["status"], "ok")
-        self.assertEqual(decide(["note"], what="find the receipt of 19 January",
+            self.assertEqual(decide(["note"], what=what, words=[{"word": what, "may_be": ["x"]}])["ask"], "numbers", what)
+        self.assertEqual(decide(["note"], what="buy 3 bulbs", numbers="3 — the bulbs",
+                                words=[{"word": "bulbs", "may_be": ["x"]}], rest=["buy"])["status"], "ok")
+        self.assertEqual(decide(["note"], what="find the receipt of 19 January", words=[{"word": "find", "may_be": ["x"]}, {"word": "receipt", "may_be": ["x"]}], rest=["the", "of"],
                                 days=[{"words": "19 January", "whose": "other", "of": "the receipt"}])["status"], "ok")
-        self.assertEqual(decide(["note"], what="buy 3 bulbs", date="2027-02-05")["status"], "ok")
+        self.assertEqual(decide(["note"], what="buy 3 bulbs", words=[{"word": "bulbs", "may_be": ["x"]}], rest=["buy"], date="2027-02-05")["status"], "ok")
 
 
 class SomebodyElsesPlace(unittest.TestCase):
@@ -310,12 +315,12 @@ class TheSecondTurn(unittest.TestCase):
         out = decide(["not_forget"], "visit", date="2027-05-05", time="10:00", days=[], recorded="yes", standing="none")
         self.assertEqual(bare(out), "change_record question:reminder")
         self.assertTrue(run("check", plan=out["plan"], record="read back", title="The dentist, 5 May 10:00",
-                            question="reminder")["complete"])
+                            question="reminder", asks="At {hour}?")["complete"])
         self.assertEqual(decide(["not_forget"], date="2027-05-05", days=[])["ask"], "days")
 
     def test_an_answer_is_not_asked_for_again(self):
         out = decide(["not_forget"], "visit", "health", "2027-01-12", "10:00", recorded="declined")
-        self.assertEqual(out["plan"], "question:reminder")
+        self.assertEqual(out["plan"], "question:reminder asks:2027-01-11T20:00")
         out = decide(["not_forget"], calendar="yes")
         self.assertEqual((out["question"]["about"], out["then"]["yes"]), ("event", affair.EVENT_AGAIN))
         event = dict(asked=["calendar"], kind="visit", date="2027-01-12", time="10:00", calendar="yes", recorded="yes")
@@ -738,14 +743,414 @@ class Check(unittest.TestCase):
                     seen["record"] = "read back" if "record" in done else "none"
                     seen["line"] = "read back" if "line" in done else "none"
                     seen["title"] = "A walk, 12.01.2027, 10:00"
+                    seen["asks"] = "A reminder on the {day}th at {hour}?"
                     self.assertTrue(run("check", plan=plan, **seen)["complete"], plan)
+
+
+HOTPLATE = "\u05e4\u05dc\u05d8\u05d4"          # the seventh run, Q18: a painter's palette, taken for a hot plate
+
+
+class WordsAndTheHourAsked(unittest.TestCase):
+    """The seventh run (memory-files #2557, 8013155667): the user was told of a strange word after the write, or not that it
+    was read; a reminder was asked of at the visit's own hour, and check said «complete»."""
+    WIPE, MOUSE = {"word": "wipe", "may_be": ["clean"]}, {"word": "mouse", "may_be": ["a computer's", "an animal"]}
+    STRANGE = {"word": "mouse", "may_be": ["?"]}
+    DAY = dict(date="2027-01-25", time="19:10", what="wipe the mouse", rest=["the"])
+
+    def test_every_word_is_given_what_it_may_be(self):
+        self.assertEqual(decide(["affair"], **self.DAY, words=None)["ask"], "words")
+        out = decide(["affair"], **self.DAY, words=[self.WIPE])
+        self.assertEqual((out["ask"], out["found"]), ("words", ["mouse"]))
+        self.assertEqual(decide(["affair"], **{**self.DAY, "rest": ["wipe", "the"]}, words=[self.MOUSE])["status"], "ok")
+        self.assertEqual(decide(["affair"], **{**self.DAY, "what": "wipe the hub"}, words=[self.WIPE])["found"], ["hub"])
+        for no_list in ({}, {"may_be": None}, {"may_be": "an animal"}, {"may_be": []}):
+            self.assertEqual(decide(["affair"], **self.DAY, words=[self.WIPE, {"word": "mouse", **no_list}])["found"], ["mouse"])
+        self.assertEqual(decide(["affair"], **self.DAY, words="mouse")["reason"], "unknown_value")
+        self.assertEqual(decide(["affair"], **self.DAY, words=[{"may_be": ["x"]}])["reason"], "missing")
+        for word in (HOTPLATE, "\u05d4" + HOTPLATE):               # with the letter of «the» before it, and without
+            self.assertEqual(decide(["affair"], **{**self.DAY, "what": "\u05d0\u05ea \u05d4" + HOTPLATE}, words=[
+                {"word": word, "may_be": ["x"]}])["status"], "ok", word)
+
+    def test_a_word_not_known_or_of_two_readings(self):
+        plain = decide(["affair"], **self.DAY, words=[self.WIPE, {"word": "mouse", "may_be": ["a computer's"]}])
+        self.assertEqual((moves(plain), "word:" in plain["plan"], "mouse" in " ".join(plain["say"] + plain["never"])),
+                         (["record", "line", "read_back"], False, False))
+        for odd, told in ((self.MOUSE, False), ({"word": "mouse", "may_be": ["?"]}, True)):
+            out = decide(["affair"], **self.DAY, words=[self.WIPE, odd])
+            self.assertEqual(moves(out), moves(plain))                      # no step and no question more
+            self.assertTrue(any("keywords" in n and "mouse" in n for n in out["never"]))
+            self.assertIn("word:mouse", out["plan"].split())
+            # the owner, 24.12.2026: no heap of words on every occasion — a word that is only of two readings is written, not talked of
+            self.assertEqual(("tells:mouse" in out["plan"].split(), "«mouse»" in out["say"][0]), (told, told))
+
+    def test_a_row_shown_first(self):
+        out = decide(["affair"], "visit", "health", **self.DAY, words=[self.WIPE, self.STRANGE])
+        self.assertEqual((out["now"], out["plan"]), ([], "question:record tells:mouse"))
+        self.assertNotIn("tells:", out["then"]["yes"]["plan"])
+        self.assertEqual([m["what"] for m in run("check", plan=out["plan"], question="record")["missing"]], ["tells"])
+        self.assertIn("word:mouse", out["then"]["yes"]["plan"])
+
+    def test_the_user_is_told_once(self):
+        told = lambda out: "tells:mouse" in out["plan"].split()  # noqa: E731
+        words = dict(words=[self.WIPE, self.STRANGE], what="wipe the mouse", rest=["the"])
+        self.assertFalse(told(decide(["reminder"], **words)))                                   # only a question for the day: nothing kept yet
+        self.assertTrue(told(decide(["reminder"], **words, date="2027-01-25", time="19:10")))
+        self.assertTrue(told(decide(["book"], "visit", **words, date="2027-01-25", time="19:10")))      # «Record it as planned?»
+        place = decide(["affair"], **words, date="2027-01-25", time="19:10", calendar="yes")      # the calendar or Notion? nothing told yet
+        notion = place["then"]["Notion"]
+        self.assertEqual((told(place), told(notion), "«mouse»" in notion["say"][0]), (False, True, True))
+        yes = decide(["book"], "visit", **words, date="2027-01-25", time="19:10")["then"]["yes"]          # told with the question
+        self.assertEqual((told(yes), any("«mouse»" in x for x in yes["say"])), (False, False))
+        # a row refused, a reminder at another hour: the word was told of with the row (Tolik, #136)
+        again = dict(asked=["reminder"], kind="visit", home="health", **words, date="2027-01-25", time="19:10", remind_at="2027-01-25T12:00",
+                     recorded="declined")
+        self.assertEqual([told(decide(**again, told=[])), told(decide(**again, told=["mouse"]))], [True, False])
+        three = [{"word": w, "may_be": ["?"]} for w in ("Blue Harbor", "Red Peak", "Red Harbor")]        # two names told of do not make a third
+        out = decide(["note"], what="Blue Harbor, Red Peak, Red Harbor", words=three, told=["Blue Harbor", "Red Peak"])
+        self.assertIn("tells:Red_Harbor", out["plan"].split())
+        self.assertTrue(all("«told»" in x for x in (affair.AT_HOUR, affair.EVENT_AGAIN, affair.AGAIN)))
+        for later in (dict(asked=["move"], standing="2027-01-24T10:00", remind_at="none"), dict(asked=["note"], recorded="yes", standing="none"),
+                      dict(asked=["reminder"], standing="2027-01-25T09:00", second=True, remind_at="2027-01-25T12:00", told=["mouse"])):
+            out = decide(**later, **words, date="2027-01-25", time="19:10")
+            self.assertEqual((out["status"], told(out)), ("ok", False), later)
+
+    def test_check_asks_where_the_reading_stands(self):
+        plan = decide(["affair"], **self.DAY, words=[self.WIPE, self.STRANGE])["plan"]
+        done = dict(plan=plan, record="read back", line="read back", title="Wipe the mouse, 25 January 2027, 19:10", question="none",
+                    tells="«mouse» I do not know, left as is.")
+        self.assertEqual(run("check", **done, reading="none")["holds"], done["tells"])
+        long = done["tells"] + " It may be a kind of cheese, or a make of car."       # the owner: no heap of words
+        self.assertIn("too long", run("check", **{**done, "tells": long}, reading="none")["missing"][0]["do"])
+        for bad in (None, "It stands as you wrote it."):
+            self.assertEqual([m["what"] for m in run("check", **{**done, "tells": bad}, reading="none")["missing"]], ["tells"])
+        for none in ("none", [], "None", ["none"], {"mouse": "nowhere"}):
+            self.assertTrue(run("check", **done, reading=none)["complete"], none)
+        self.assertEqual([m["what"] for m in run("check", **done)["missing"]], ["reading"])
+        out = run("check", **done, reading=["keywords: rodent"])
+        self.assertEqual(out["missing"][0]["found"], ["keywords: rodent"])
+        self.assertIn("take it out", out["missing"][0]["do"])
+        out = run("check", **{**done, "title": "Wipe the rodent, 25 January 2027, 19:10"}, reading="none")
+        self.assertEqual((out["missing"][0]["what"], out["missing"][0]["found"]), ("title", ["mouse"]))
+        for own in ("The kitchen", "Rodent"):               # a page that stood before keeps the title the user gave it
+            there = decide(["note"], **self.DAY, words=[self.WIPE, self.STRANGE], recorded="yes", standing="none")["plan"]
+            self.assertTrue(run("check", plan=there, record="read back", title=own, reading="none")["complete"], (own, there))
+        for word in ("106", "\u2615"):
+            plan = decide(["affair"], **{**self.DAY, "what": "get " + word, "rest": ["get"]}, numbers="106 \u2014 a form", words=[
+                {"word": word, "may_be": ["?"]}])["plan"]
+            self.assertTrue(run("check", plan=plan, record="read back", line="read back", title="Get " + word, numbers="106 \u2014 a form",
+                                tells=word + " I do not know, left as is", reading="none")["complete"], word)
+        two = decide(["affair"], **{**self.DAY, "what": "call Red Barn"}, words=[
+            {"word": "call", "may_be": ["phone"]}, {"word": "Red Barn", "may_be": ["?"]}])
+        self.assertIn("word:Red_Barn", two["plan"].split())
+        for title, tells, left in (("Call Red Barn", "Red Barn I do not know", []), ("Call the barn", "Red Barn I do not know", ["title"]),
+                                   ("Call Red Barn", "Barn I do not know", ["tells"]), ("Call Red", "Red I do not know", ["title", "tells"])):
+            out = run("check", plan=two["plan"], record="read back", line="read back", title=title, tells=tells, reading="none")
+            self.assertEqual([m["what"] for m in out["missing"]], left, title)
+
+    def test_the_hour_of_the_question_is_the_plan_s(self):       # Q39: the plan said 16:40, the question 18:40
+        plan = decide(["not_forget"], "visit", date="2027-03-10", time="18:40")["plan"]
+        self.assertIn("asks:2027-03-10T16:40", plan.split())
+        ask = lambda text, **k: run("check", **{**dict(plan=plan, record="read back", line="read back", title="Juggling",  # noqa: E731
+                                                       question="reminder", asks=text), **k})
+        # no digit of the AI's own: neither another hour nor another day can stand in it, whatever the language or the way it is written
+        for bad in (None, "A reminder?", "A reminder on 10 March at 16:40?", "At 18:40 instead of {hour}?", "At {hour}, or at 18:40?", "On 3 March at {hour}?",
+                    "On {day} March?", "At {hour} {place}?", "At {hour"):
+            out = ask(bad)
+            self.assertEqual(([m["what"] for m in out["missing"]], out["missing"][0]["at"]), (["asks"], "2027-03-10T16:40"), bad)
+            self.assertNotIn("end", out)
+        for good, end in (("A reminder on {day} March at {hour}, two hours before?", "A reminder on 10 March at 16:40, two hours before?"),
+                          ("At {hour}?", "At 16:40?")):
+            out = ask(good)
+            self.assertEqual((out["complete"], out["end"]), (True, end))
+        april = run("check", plan="question:reminder asks:2027-04-06T16:04", question="reminder", asks="On April {day}, {hour}?")
+        self.assertEqual(april["end"], "On April 6, 16:04?")
+        out = ask("waits")                                           # another affair's question ends the answer
+        self.assertEqual((out["complete"], "end" in out), (True, False))
+        self.assertEqual([m["what"] for m in ask("At {hour}?", question="none")["missing"]], ["question"])
+        lost = run("check", plan="reminder:2027-01-12T15:00 question:reminder asks:2027-01-12T09:00", reminder="not read back")
+        self.assertEqual(lost["missing"], [])
+        self.assertNotIn("asks:", decide(["not_forget"])["plan"])          # a question for a day offers none
+
+
+def names_of_every_kind():
+    """Names a user may write: words of many scripts, every sign alone, before, inside and after a word, and names made at random."""
+    cup, hebrew = "\u2615", "\u05dc\u05de\u05d3\u05e8\u05d9\u05da"
+    out = ["Nova", "Cafe North", "Hush Hush", "Red Barn", "106", "Room 106", "a_b", "%5F", "%7C", "%25", "none", "nothing", "word:x", "tells:y", "{hour}",
+           "...", "\u2014", "Dr. Levi", "O'Neil", "O\u2019Neil", "\u05e6\u05d4\"\u05dc", cup, cup + cup, "Get " + cup, "\U0001f44d\U0001f3fd",
+           "\U0001f468\u200d\U0001f469", hebrew, hebrew + " " + hebrew, "\u0411\u0435\u0433\u0435\u043c\u043e\u0442\u0430", "caf\u00e9", "I\u0307x",
+           "\u0939\u093f\u0928", "\u0646\u0648\u0641\u0627", "The Old House of the Seven Winds by the Bridge over the River"]
+    for c in string.punctuation + "\u2116\u20aa\u00b0\u2122\u05f4\u00ab\u201c\u2026\u00b7":
+        out += [c, c + c, c + "Q", "Q" + c, "Q" + c + "Z", "Q " + c + " Z"]
+    dice = random.Random(136)
+    letters = "QZxk7" + "\u05d0\u05d1\u0436\u0639" + string.punctuation + "  " + cup + "\u20ac\u0301"
+    out += ["".join(dice.choice(letters) for _ in range(dice.randint(1, 9))) for _ in range(300)]
+    return list(dict.fromkeys(n for n in map(affair.plain, out) if n and not unicodedata.combining(n[0])))
+
+
+def damaged(name):
+    """The name as it must not come back: a letter or a sign of it lost, changed, moved, added, its words joined, parted or dropped."""
+    other = "w" if "w" not in name else "j"
+    out = [other + name, name + other, "#" + name, name + "+"]
+    out += [x for c in "-/.'&@#%*+\\_\u2010\u2013\u2019\u00b7" for x in (name + c + other, other + c + name)]        # joined to a word by any sign that joins
+    out += ["." + name] * any(c.isalnum() for c in name)          # «.NET» is no «NET»
+    for i, c in enumerate(name):
+        out += [name[:i] + name[i + 1:], name[:i] + other + name[i + 1:], name[:i] + "+" * (c != "+") + "=" * (c == "+") + name[i + 1:],
+                name[:i] + c.swapcase() + name[i + 1:] if len(c.swapcase()) == 1 else ""]
+        out += [name[:i] + other + name[i:], name[:i] + " " + name[i:]] if i else []
+        out += [name[:i] + name[i + 1] + c + name[i + 2:]] if i + 1 < len(name) else []
+    out += [" ".join(w) for n in range(len(name.split())) for w in itertools.combinations(name.split(), n)]
+    return [x for x in dict.fromkeys(map(affair.plain, out)) if x != name]
+
+
+class ANameStandsAsWritten(unittest.TestCase):
+    """The property, not the cases (Tolik's fifth reading of memory-engine #136; memory-files #2573): a name of the user's that is not
+    known, or reads two ways, goes from decide to check and stands in the title and in the answer letter for letter. Four readings in
+    a row each found one more name that broke it, while every fix had closed only the name just found."""
+    NAMES = names_of_every_kind()
+
+    def plan(self, *names, told=None, what=None, may=("?",), **more):
+        what = what or "get " + ", ".join(names)
+        return decide(["note"], what=what, words=[{"word": n, "may_be": list(may)} for n in names], rest=["get"], numbers=what, told=told, **more)
+
+    def lacks(self, plan, title, tells, **more):
+        out = run("check", **{**dict(plan=plan, record="read back", line="read back", title=title, tells=tells, reading="none", numbers=title), **more})
+        return [m["what"] for m in out["missing"]]
+
+    def test_there_are_enough_names(self):
+        self.assertGreater(len(self.NAMES), 400)
+        self.assertGreater(sum(len(damaged(n)) for n in self.NAMES), 10000)
+
+    def test_the_user_s_own_words_always_pass(self):
+        """No dead end: whatever the name, the user's words as the title and one short phrase on it are a complete answer."""
+        for name in self.NAMES:
+            out = self.plan(name)
+            self.assertEqual(out["status"], "ok", (name, out))
+            self.assertEqual(self.lacks(out["plan"], "get " + name, "\u00ab%s\u00bb \u2014 I don't know it, left as written." % name), [], name)
+            self.assertEqual(self.lacks(out["plan"], "Get (" + name + "), 5 May", name + ": not known, left as written"), [], name)
+
+    def test_nothing_of_a_name_is_lost_or_changed(self):
+        """No loss: whatever is done to the name, the title, the phrase and «told» do not take the one for the other."""
+        for name in self.NAMES:
+            plan = self.plan(name)["plan"]
+            for bad in damaged(name):
+                self.assertEqual(self.lacks(plan, "get " + bad, bad + " is not known, left"), ["title", "tells"], (name, bad))
+
+    def test_told_is_of_that_name_alone(self):
+        for name in self.NAMES:
+            for told, silent in (([name], True), (damaged(name) + [name + " Annex", "Annex " + name], False)):
+                self.assertEqual(not any(w.startswith("tells:") for w in self.plan(name, told=told)["plan"].split()), silent, name)
+
+    def test_the_plan_line_gives_the_names_back(self):
+        dice = random.Random(7)
+        wild = [affair.plain("".join(chr(dice.choice((dice.randint(32, 126), dice.randint(160, 0xd7ff), dice.randint(0x1f300, 0x1faff))))
+                                     for _ in range(dice.randint(1, 12)))) for _ in range(3000)]
+        names = self.NAMES + [w for w in wild if w]
+        for some in [[n] for n in names] + [dice.sample(names, 3) for _ in range(500)]:
+            line = affair.packed(some)
+            self.assertEqual((affair.unpacked(line), line.split()), (some, [line]))
+        for text in names:
+            self.assertEqual(affair.plain(text), text)
+
+    def test_what_the_eye_cannot_see_is_no_change(self):
+        for name, same in (("caf\u00e9", "cafe\u0301"), ("Red Barn", "Red\u00a0 Barn"), ("Red Barn", "\u200fRed Barn\u200e"), ("\u2615", "\u2615\ufe0f")):
+            for one, other in ((name, same), (same, name)):
+                self.assertEqual(self.lacks(self.plan(one)["plan"], "get " + other, other + " is not known"), [], (one, other))
+                self.assertNotIn("tells:", self.plan(one, told=[other])["plan"])
+        self.assertEqual(self.plan("\u200f", what="get it")["ask"], "words")
+        # and what it can see is one, a look-alike too
+        for one, other in (("nova", "Nova"), ("Q\u00b2", "Q2"), ("\uff31", "Q"), ("\u2116 5", "No 5"), ("cafe", "caf\u00e9"), ("\u2026", "...")):
+            for name, bad in ((one, other), (other, one)):
+                self.assertEqual(self.lacks(self.plan(name)["plan"], "get " + bad, bad + " is not known"), ["title", "tells"], (name, bad))
+
+    def test_a_name_ends_where_a_word_ends(self):
+        """In whatever way a language or a hand sets it off: in any quotes, whatever ending is glued to them, before any mark of the sentence."""
+        glued = [a + "%s" + b + tail for a, b in ("\u00ab\u00bb", "\u201c\u201d", "\u201e\u201c", "\u201e\u201d", "\u2018\u2019", "\u2039\u203a", "\u300c\u300d", "()", "[]", "\"\"", "''", "``")
+                 for tail in ("", "a", "-t", "'y\u0131", "\u05d1", "\uac00", "\uff0c\u7167", ".")] + ["**%s**", "**%s**-a"]
+        glued += ["%s" + c for c in (".", ",", "!", "?", ";", ":", "\u2026", "\u2014left", "\u2026left", "!left", ";left", "(left)", "\uff0c\u7167", "\u3002", "\u060c", "\u061f", " \u2013 left")]
+        glued += [c + "%s" for c in ("\u2014", "(", "\u00bf", "\u00ab", "left\u2014", "left (", "\u53bb\u201c", "\u660e\u65e5\u3001")]
+        for name in ("Nova", "Cafe North", "C#", "AC/DC", "Nova-2", "\u0425\u0430\u0448", "\u05e0\u05d5\u05d1\u05d4", "\ub178\ubc14", "\uff2e\uff2f"):
+            plan = self.plan(name)["plan"]
+            for frame in glued:
+                text = "it " + frame % name + " as is"
+                self.assertEqual(self.lacks(plan, text, text), [], (name, frame))
+        for name, text in (("10", "at 10:30"), ("10", "10,5 of it"), ("30", "at 10:30")):
+            self.assertEqual(self.lacks(self.plan(name)["plan"], text, text), ["title", "tells"], text)
+
+    def test_every_sign_there_is(self):
+        """Every sign of punctuation, every symbol of the first plane and one in sixteen past it: between two letters it either ends the word, or makes one of the two: the same for the name and for the count, on both sides, in any
+        width, and one that joins by its very name never ends it."""
+        joins = ("SOLIDUS", "HYPHEN", "MIDDLE DOT", "AMPERSAND", "APOSTROPHE", "NUMBER SIGN", "PERCENT", "COMMERCIAL AT", "ASTERISK", "PLUS SIGN", "MINUS", "LOW LINE", "TILDE", "EN DASH", "DOLLAR", "EQUALS")
+        plan, ended, joined = self.plan("Nova")["plan"], 0, 0
+        for c in (chr(n) for n in itertools.chain(range(0x21, 0xd800), range(0xe000, 0x110000))):
+            if ord(c) > 0xffff and unicodedata.category(c)[0] == "S" and ord(c) % 16 or unicodedata.category(c)[0] not in "PS" or affair.plain(c) != c or not unicodedata.name(c, ""):
+                continue
+            end = affair.ends(c, "w", "a")
+            ended, joined = ended + end, joined + (not end)
+            if any(w in unicodedata.name(c) for w in joins):
+                self.assertFalse(end, (c, unicodedata.name(c)))
+            narrow = unicodedata.normalize("NFKC", c)
+            if len(narrow) == 1:
+                self.assertEqual(affair.ends(narrow, "w", "a"), end, (c, narrow))
+            self.assertEqual(affair.length("a" + c + "b"), 1 + end, c)
+            for text, stands in (("get Nova" + c + "w", end), ("get w" + c + "Nova", affair.ends(c, "w", "N", True))):
+                self.assertEqual(self.lacks(plan, text, text), [] if stands else ["title", "tells"], (c, text))
+                handed = decide(["note"], what=text, words=[{"word": "Nova", "may_be": ["?"]}], rest=["get", "w"])["status"]
+                self.assertEqual(handed, "ok" if stands else "ask", (c, text))
+        self.assertGreater(min(ended, joined), 60)
+
+    def test_the_hour_goes_beside_the_name_never_into_it(self):
+        """From decide to check, on every branch that offers an hour, a record made now or not: the question given back holds the name as the user
+        wrote it and the hour in its places alone; where the two cannot be told apart nothing is given back."""
+        given = refused = 0
+        names = ["{hour}", "{day}", "{hour} {day}", "Cafe {hour}", "{{hour}}", "{{hour}", "{{{day}}}", "{x}", "{", "}", "16:40", "Hush 90", "Nova"]
+        texts = ("Of {n} at {h} on {d} December?", "At {h}, of {n}?", "At {h} on {d} December: {n}?", "Of {n}?", "Of {n} at 18:40?", "Of {n} at {h}, not 18:40?", "At {h}?", "On {d} December at {h}?")
+        for name, asked, may, quotes, text in itertools.product(names, ("not_forget", "reminder"), (["?"], ["a", "b"], ["one"]), ("%s", "\u00ab%s\u00bb"), texts):
+            what = "see " + name
+            out = decide([asked], "visit", what=what, words=[{"word": name, "may_be": may}], rest=["see"], numbers=what, date="2026-12-28", time="15:05",
+                         remind_at="none" if asked == "reminder" else None)
+            offer = next(b for b in branches(out) if b["question"] and "at" in b["question"])
+            hour, day = offer["question"].get("places", ["{hour}", "{day}"])
+            self.assertFalse(hour in what or day in what, (name, hour))
+            said = text.replace("{n}", "\0").replace("{h}", hour).replace("{d}", day)
+            done = dict(record="read back", line="read back", title=what) if "record:" in offer["plan"] else {}
+            got = run("check", plan=offer["plan"], **done, numbers=what, reading="none", tells=name + " is not known", question="reminder", asks=said.replace("\0", quotes % name))
+            right = said.replace(hour, "13:05").replace(day, "28").replace("\0", quotes % name)
+            if got.get("end") is None:
+                refused += 1
+                self.assertFalse("{n}" not in text and "18:40" not in text, (name, text, got))         # one with no name in it always passes
+            else:
+                given += 1
+                self.assertEqual((got["end"], hour in said, "18:40" in text), (right, True, False), (name, text, offer["plan"]))
+        self.assertGreater(min(given, refused), 300)
+
+    def test_an_unconfirmed_reminder_hides_nothing(self):
+        """What the answer is given to hold is never what check would refuse, whatever else is not seen or not done."""
+        for name in ("Nova", "AC|DC", "\u2615"):
+            for plan, seen in (("record:other line title:any reminder:2026-12-28T15:00 tells:%s word:%s", dict(reminder="not read back")),
+                               ("reminder:2026-12-28T15:00 tells:%s word:%s", dict(reminder="not read back", record="none", line="none")),
+                               ("record:other line title:any event:2026-12-28T15:00 question:reminder asks:2026-12-28T13:00 tells:%s word:%s", dict(event="not read back"))):
+                plan = plan % ((affair.packed([name]),) * 2)
+                for said in damaged(name)[:9] + ["", None, name + " and so on" * 9]:
+                    out = run("check", plan=plan, title="get " + name, tells=said, reading="none", **{**dict(record="read back", line="read back"), **seen})
+                    self.assertEqual(([m["what"] for m in out["missing"]], "holds" in out, len(out["unconfirmed"])), (["tells"], False, 1), (plan, said))
+                out = run("check", plan=plan, title="get " + name, tells=name + " I do not know", reading="none", **{**dict(record="read back", line="read back"), **seen})
+                self.assertEqual((out["missing"], out["holds"]), ([], name + " I do not know"), plan)
+
+    def test_every_word_of_the_affair_is_named(self):
+        """A word the AI leaves out is asked about, in any script; one it named is not, however the sentence is written."""
+        sentences = (("\u7ed9\u5c0f\u660e\u8fd8\u4e66", "\u7ed9 \u5c0f\u660e \u8fd8 \u4e66"), ("\u4e70\u7968\u53bb\u5317\u4eac", "\u4e70 \u7968 \u53bb \u5317\u4eac"), ("\u725b\u4e73\u3092\u8cb7\u3046", "\u725b\u4e73 \u8cb7\u3046"),
+                     ("\u5bb6\u8cc3\u3092\u6255\u3046", "\u5bb6\u8cc3 \u6255\u3046"), ("\u0e0b\u0e37\u0e49\u0e2d\u0e19\u0e21", "\u0e0b\u0e37\u0e49\u0e2d \u0e19\u0e21"), ("\u0928\u094b\u0935\u093e \u0916\u0930\u0940\u0926\u094b", "\u0928\u094b\u0935\u093e \u0916\u0930\u0940\u0926\u094b"),
+                     ("get Hub keys", "get Hub keys"), ("\u043a\u0443\u043f\u0438\u0442\u044c \u0425\u0430\u0448", "\u043a\u0443\u043f\u0438\u0442\u044c \u0425\u0430\u0448"), ("\ub178\ubc14\ub97c \uc0ac\ub2e4", "\ub178\ubc14 \uc0ac\ub2e4"))
+        for what, named in sentences:
+            words = [{"word": w, "may_be": ["x"]} for w in named.split()]
+            self.assertEqual(decide(["note"], what=what, words=words)["status"], "ok", what)
+            self.assertEqual(decide(["note"], what=what, words=[])["ask"], "words", what)
+        for what, given, left in (("get Hub keys", ["get", "keys"], ["hub"]), ("\u0928\u094b\u0935\u093e \u0916\u0930\u0940\u0926\u094b", ["\u0916\u0930\u0940\u0926\u094b"], ["\u0928\u094b\u0935\u093e"]),
+                                  ("\u4e70\u8bfa\u74e6\u514b\u660e", ["\u4e70"], ["\u8bfa\u74e6\u514b\u660e"]), ("\u4e70\u8bfa\u74e6\u514b", ["\u4e70"], ["\u8bfa\u74e6\u514b"]),
+                                  ("\u4e70\u8bfa\u4e70\u514b", ["\u4e70"], ["\u8bfa\u4e70\u514b"]),
+                                  ("\u4e70\u732b, \u8bfa\u4e70\u514b", ["\u4e70", "\u732b"], ["\u8bfa\u4e70\u514b"])):
+            self.assertEqual(decide(["note"], what=what, words=[], rest=given)["found"], left, what)
+
+    def test_a_number_in_a_name_is_the_name_s(self):
+        for name in ("Hush 90", "106", "\u0425\u0430\u0431-24", "7Up"):
+            plan = "record:other line title:0,12,15,26,28,2026/12 question:reminder asks:2026-12-28T13:00 tells:%s word:%s" % ((affair.packed([name]),) * 2)
+            done = dict(plan=plan, record="read back", line="read back", title="get " + name, tells=name + " I do not know", reading="none", question="reminder")
+            out = run("check", **done, asks="A reminder of %s on {day} December at {hour}?" % name)
+            self.assertEqual((out["complete"], out.get("end")), (True, "A reminder of %s on 28 December at 13:00?" % name), out)
+            for title, asks, lacks in ((name + " at 18:40", "At {hour}?", "title"), (name, "%s at 18:40, not {hour}?" % name, "asks")):
+                self.assertEqual([m["what"] for m in run("check", **{**done, "title": title}, asks=asks)["missing"]], [lacks], (title, asks))
+
+    def test_told_goes_with_every_new_run(self):
+        """Wherever an answer says «decide again», it says to take «told» along: the user may have heard of the word in it."""
+        seen = 0
+        for asked, kind, home, day, at in itertools.product((["note"], ["reminder"], ["note", "reminder"], ["not_forget"], ["affair"], ["book"], ["calendar"]), affair.KINDS,
+                                                            affair.HOMES, (None, "2027-01-25"), (None, "19:10")):
+            out = decide(asked, kind, home, day, at, what="get Nova", rest=["get"], words=[{"word": "Nova", "may_be": ["?"]}])
+            for text in [t for b in (branches(out) if out["status"] == "ok" else []) for t in b["then"].values() if isinstance(t, str) and "decide again" in t]:
+                self.assertIn("«told»", text)
+                seen += 1
+        self.assertGreater(seen, 100)
+
+    def test_scripts_without_spaces(self):                     # \u5c0f\u660e stands between other letters of its script, and that is how it is written
+        name, what = "\u5c0f\u660e", "\u7ed9\u5c0f\u660e\u6253\u7535\u8bdd"
+        out = decide(["note"], what=what, words=[{"word": name, "may_be": ["?"]}], rest=[what])
+        self.assertEqual(self.lacks(out["plan"], what, name + "\uff1f"), [])
+        self.assertEqual(self.lacks(out["plan"], what.replace(name, name[0]), name[1]), ["title", "tells"])
+        self.assertEqual(self.lacks(out["plan"], what, name + "\u6211" * 24), [])                 # twelve words are about so many letters
+        self.assertEqual(self.lacks(out["plan"], what, name + "\u6211" * 26), ["tells"])
+
+    def test_a_word_stands_in_what_as_it_is_handed(self):
+        """So the check never wants a title the user's own words do not give."""
+        for what, word, whole in (("bring it to Novagate", "Nova", "Novagate"), ("call Nova's owner", "Nova", "Nova's"), ("get C++", "C", "C++"),
+                                  ("\u05e9\u05dc\u05d7 \u05dc\u05de\u05d3\u05e8\u05d9\u05da", "\u05de\u05d3\u05e8\u05d9\u05da", "\u05dc\u05de\u05d3\u05e8\u05d9\u05da")):
+            rest = [w for w in what.split() if w != whole]
+            for may in (["?"], ["a", "b"]):
+                ask = decide(["note"], what=what, words=[{"word": word, "may_be": may}], rest=rest)
+                self.assertEqual((ask["status"], ask["found"]), ("ask", [word]), what)
+                self.assertEqual(decide(["note"], what=what, words=[{"word": whole, "may_be": may}], rest=rest)["status"], "ok", what)
+            self.assertEqual(decide(["note"], what=what, words=[{"word": word, "may_be": ["known"]}], rest=rest)["status"], "ok", what)
+        twice = [{"word": w, "may_be": ["?"]} for w in ("Red Barn", "Barn")]
+        self.assertEqual(decide(["note"], what="get Red Barn", words=twice, rest=["get"])["found"], ["Barn"])
+
+    def test_each_name_has_a_place_of_its_own(self):
+        for some in (["Red Barn", "Barn"], ["Barn", "Red Barn"], ["Hush", "Hush"], ["Hush"] * 10, ["C", "C++"], ["Blue Harbor", "Red Peak", "Red Harbor"], ["a b", "b c", "a"]):
+            plan, all_of_them = self.plan(*some)["plan"], ", ".join(some)
+            self.assertEqual(self.lacks(plan, "get " + all_of_them, all_of_them + ": not known"), [], some)
+            for i in range(len(some)):
+                fewer = ", ".join(some[:i] + some[i + 1:])
+                self.assertEqual(self.lacks(plan, "get " + fewer, fewer + ": not known"), ["title", "tells"], (some, i))
+
+    def test_the_limit_counts_the_explanation_alone(self):
+        dice = random.Random(12)
+        for _ in range(400):                             # twelve words however they are set apart, and a thirteenth
+            words = [dice.choice(("I", "don't", "know", "it", "follow-up", "e-mail", "a/b", "\u043d\u0435", "\u05dc\u05d0")) for _ in range(13)]
+            text = "".join(w + dice.choice((" ", ", ", "; ", ";", ",", "\u2014", " \u2014 ", "\u2026", "!", "? ", " (", ") ", "\u060c")) for w in words[:12])
+            self.assertEqual(affair.length(text), 12, text)
+            self.assertEqual([self.lacks(self.plan("Nova")["plan"], "get Nova", "\u00abNova\u00bb " + x) for x in (text, text + words[12])], [[], ["tells"]], text)
+        words = "I don't know it, I'll leave it as written in your follow-up -- e-mail me".split()          # as a person counts them
+        twelve = [w for w in words if w != "--"][:12]
+        self.assertEqual(len(twelve), 12)
+        for some in [[n] for n in self.NAMES] + [["Red Barn", "Barn"], ["Hush", "Hush"], ["Blue Harbor", "Red Peak", "Red Harbor"]]:
+            plan, title, said = self.plan(*some)["plan"], "get " + ", ".join(some), ", ".join("\u00ab%s\u00bb" % n for n in some)
+            full = " ".join(twelve + ["and"] * 4 * (len(some) - 1))
+            self.assertEqual(self.lacks(plan, title, said + " \u2014 " + full), [], some)
+            self.assertEqual(self.lacks(plan, title, said + " \u2014 " + full + " more"), ["tells"], some)
+
+    def test_told_once_whatever_stands_already(self):
+        """Along every way through an answer the word is told of once, where its record is made or shown; what decides is «told» alone, name by
+        name: a reminder that stands proves nothing."""
+        tells = lambda out: "tells:Nova" in out["plan"].split()  # noqa: E731
+
+        def ways(out):
+            after = [w for b in out["then"].values() if isinstance(b, dict) for w in ways(b)]
+            return [[out] + w for w in after] or [[out]]
+        seen = 0
+        for asked, kind, home, cal, stands, recorded, at in itertools.product(
+                ("note", "affair", "reminder", "not_forget", "calendar", "book"), affair.KINDS, affair.HOMES, ("none", "yes"), ("none", "2027-01-24T10:00"),
+                (None, "yes", "declined"), (None, "19:10")):
+            more = dict(date="2027-01-25", time=at, calendar=cal, standing=stands, recorded=recorded, what="get Nova", rest=["get"],
+                        words=[{"word": "Nova", "may_be": ["?"]}])
+            out = decide([asked], kind, home, **more, told=[])
+            if out["status"] != "ok":
+                continue
+            for way in ways(out):
+                shown = [b for b in way if any(s["do"] in affair.WRITES for s in b["now"]) or (b["question"] or {}).get("show")]
+                self.assertEqual(sum(map(tells, way)), 1 if shown else 0, (asked, more))
+                seen += len(way) > 1
+            again = decide([asked], kind, home, **more, told=["Nova"])
+            self.assertFalse(any(map(tells, branches(again))), more)
+            unasked = decide([asked], kind, home, **more)            # «told» left out: a record had its own answer, of anything else it is asked, not guessed
+            if recorded == "yes":
+                self.assertFalse(any(map(tells, branches(unasked))), more)
+            self.assertEqual(unasked.get("ask"), "told" if (stands != "none" or recorded == "declined") and recorded != "yes" else None, (asked, more))
+        self.assertGreater(seen, 100)
 
 
 class TheRuleAndTheScript(unittest.TestCase):
     """The rule is the same choice for an AI that runs no script (ChatGPT, Grok): the two must not part."""
     NOTION = " ".join((SCRIPT.parents[1] / "rules" / "notion.md").read_text(encoding="utf-8").split())
     PASSAGES = NOTION[NOTION.index("- Write. The user asks"):NOTION.index("- One line at a time: add, replace")]
-    READ_TOGETHER = "990876c9b877afe4"
+    READ_TOGETHER = "b94372d9b92ae272"
 
     def test_what_the_script_does_stands_in_the_rule(self):
         for said, done in {
@@ -808,6 +1213,12 @@ class TheRuleAndTheScript(unittest.TestCase):
                     "change_record", "read_back", "move_reminder"],
             "with «remind me» beside it too": bare(decide(["reminder", "not_forget"], date="2027-01-12", time="10:00")) ==
                 "record:other line reminder:2027-01-12T10:00",
+            "no reading of yours is written anywhere, the keywords included": "keywords" in decide(
+                ["affair"], what="wipe it", words=[{"word": "wipe", "may_be": ["clean", "steal"]}])["never"][0],
+            "That you do not know it is said once, in a few words of the answer that first writes it": "only once" in decide(
+                ["affair"], what="wipe it", words=[{"word": "wipe", "may_be": ["?"]}])["say"][0],
+            "of one that reads two ways nothing is said": "wipe" not in " ".join(decide(
+                ["affair"], what="wipe it", words=[{"word": "wipe", "may_be": ["clean", "steal"]}])["say"]),
             "the record first, then one question which affair is over":
                 bare(decide(["note"], line="full")) == "record:other question:full",
         }.items():
@@ -822,11 +1233,12 @@ class TheRuleAndTheScript(unittest.TestCase):
 
 class CommandLine(unittest.TestCase):
     def test_the_first_lines_hold_every_field(self):
-        head = "\n".join(SCRIPT.read_text(encoding="utf-8").split("\n")[:88])
+        head = "\n".join(SCRIPT.read_text(encoding="utf-8").split("\n")[:104])
         self.assertIn('from __future__', head)   # SKILL.md sends the AI to these lines alone
 
     def test_a_heredoc(self):
-        data = {"what": "pick up the cake", "asked": ["not_forget"], "kind": "there", "home": "other",
+        data = {"what": "pick up the cake", "words": [{"word": "pick up", "may_be": ["x"]}, {"word": "cake", "may_be": ["x"]}], "rest": ["the"],
+                "asked": ["not_forget"], "kind": "there", "home": "other",
                 "date": "2099-01-12", "time": "18:25", "days": [{"words": "12 January 2099 at 18:25", "whose": "affair"}],
                 "calendar": "none", "reminders": "yes", "tz": "Asia/Jerusalem"}
         out = subprocess.run([sys.executable, str(SCRIPT), "decide", "-"], input=json.dumps(data),
