@@ -17,6 +17,14 @@ called off, or put off with no new day (NOTION-14 «An affair that moved»).
 decide — the fields, each from the user's message and your tools, never a guess; not known → null, and it says
 where it cannot go on without one:
   what       the affair in a few of the user's words; one you are not sure of stays as the user wrote it, no guess at it
+  words      a list: every thing, place and name in «what», each as {"word": letter for letter as it stands there, with what is written together with it, "may_be": a list}. Fill the
+             list before you settle on a reading: every different thing the word names in its language of which this same
+             message would hold, in two or three words each («wipe the mouse» → a computer's, an animal), the less usual
+             one too; only one → that one, never an empty list. Kinds, parts, uses or places of one thing are one («a class», «a
+             practice hour»), and so are two names of it; a sense that does not fit the message is none. ["?"] — you do not know the word, or what a name is the name of; a
+             person's name is known as one, a typo as the word it stands for; what the user or the user's records say of it counts
+  rest       a list: every other word of «what» — deeds, how, the small joining ones too
+  told       a list: the words of «words», as they stand in it, that your answers in this chat, or an earlier run for this one, already say you do not know; else null
   asked      a list: everything the message holds, in any language —
                book        a place or an hour to be got from somebody else («book a table», «sign me up with the
                            tailor», «arrange it with the neighbour»)
@@ -69,8 +77,8 @@ where it cannot go on without one:
              second of two asked for in one message: its run comes when the first is set, never together; else null
 
 The answer of decide: «now» — the steps, in their order; «question» — the one question that ends the answer,
-or null; «then» — what follows each answer to it, in the same form or in words; «say» — what the user is told;
-«never» — what this answer must not hold; «plan» — a line to hand to check.
+or null, a reminder's with the hour to offer in «at», and in «places» other marks for it than {hour}, {day}; «then» — what follows each answer to it, in the same form or in words;
+«say» — what the user is told; «never» — what this answer must not hold; «plan» — a line to hand to check.
 
 check — «plan» as decide gave it, and what your tools showed, not what you meant to do:
   record, line      «read back», «not read back», «stood before» — before this answer — or none; line: «asked for» — by the user, beyond the plan, the page within its 20 lines
@@ -81,8 +89,16 @@ check — «plan» as decide gave it, and what your tools showed, not what you m
                     «reminder» too; «not read back» — you tried, and could not see whether it is there
   question          what your answer will end with, in the plan's word, or none; it waits for another affair's
                     question → the plan's word all the same
-Its answer: «complete»; «missing» — do it now and run check again; only what your tool refused to do is told to
-the user as not done; «unconfirmed» — you tried and cannot see it: do as it says and stop there, no second try and no
+  asks              where the plan names an hour to ask of: the question as the user will read it, with {hour} and {day} where that hour and
+                    the number of its day stand («A reminder on {day} March at {hour}?») no digit of your own, and no
+                    other hour in words («at noon», «in the evening»): check writes them in; it waits for another affair's question → «waits»
+  tells             where the plan names a word you do not know: what your answer says of it, word for word as the user will read
+                    it, the word letter for letter — one short phrase, twelve words at most beside it: not known, left as written; a reminder not seen → it too
+  reading           where the plan names a word: where your reading of it, or its translation, stands in the title, the note, the
+                    keywords, the line, a reminder or an event, as you read them back, or none
+Its answer: «complete», with «holds» — the phrase your answer holds — and «end» — the question that ends it, both copied as they
+stand; «missing» — do it now and run check again; only what your tool refused to do is told to the user as not done;
+«unconfirmed» — you tried and cannot see it: do as it says and stop there, no second try and no
 further check; «too_much» — what was not asked.
 """
 from __future__ import annotations
@@ -90,6 +106,8 @@ from __future__ import annotations
 import datetime as dt
 import re
 import sys
+import unicodedata
+from os.path import commonprefix
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
@@ -103,9 +121,11 @@ HOMES = ("health", "money", "documents", "other")
 BEFORE = "stood before"
 ASKED = "asked for"
 WHOSE = ("affair", "reminder", "other", "unclear")
-AT_HOUR = ("decide again: «asked» — reminder, that day and hour in «remind_at», «recorded» and «standing» as they are now")
-EVENT_AGAIN = ("decide again: «asked» — calendar, and reminder where «remind_at» is there; the day and hour, «recorded» and "
-               "«standing» as they are now")
+SHORT = 12                      # words of the answer on a word of the user's that is not known
+WRITES = ("record", "change_record", "event", "reminder", "move_reminder")
+AT_HOUR = ("decide again: «asked» — reminder, that day and hour in «remind_at», «recorded», «standing» and «told» as they are now")
+EVENT_AGAIN = ("decide again: «asked» — calendar, and reminder where «remind_at» is there; the day and hour, «recorded», "
+               "«standing» and «told» as they are now")
 LOOK = ("read the calendar with your tool twice: that day → «that_day», and from today on by the affair's words → «by_words»: an "
         "event of this affair may stand there on another day, made in another chat too. It does → its start in «standing»; you "
         "could not read it → «standing»: unknown. An overlap is named (CAL-3)")
@@ -115,7 +135,7 @@ BY_RULE = {"status": "rule", "by": "NOTION-14 from «Write» to «Not to forget�
            "invitation, an hour already past said and asked for again. Not seen → say so and make "
            "nothing before the user has said whether there is one. The record goes by its home's rule. No check after it"}
 AGAIN = ("decide again: the same «asked», «days» as the user now says, the affair's own day and hour in «date» and "
-         "«time», «recorded» yes if its record is made")
+         "«time», «recorded» yes if its record is made, «told» as it is now")
 ANY = "any"
 CANNOT = "say which old one still stands, its day and hour"
 OWN_REMINDER = ("health", "money", "documents")  # homes whose own rule offers one for the date it writes
@@ -175,6 +195,181 @@ def whose_days(d: dict) -> list[dict]:
     return got
 
 
+UNSEEN = re.compile("[\x00\u00ad\u061c\u200b\u200e\u200f\u202a-\u202e\u2060\u2066-\u2069\ufe0e\ufe0f\ufeff]")      # characters that show nothing
+NO_SPACES = re.compile("[\u0e00-\u0eff\u1000-\u109f\u1780-\u17ff\u3005-\u3007\u3021-\u3029\u3040-\u30ff\u3400-\u9fff\uf900-\ufaff\uff66-\uff9f"
+                       "\U00020000-\U0003ffff]")                                                      # scripts written without spaces
+PAIRS = set(("\u00ab\u00bb \u00bb\u00ab \u201c\u201d \u201e\u201c \u201e\u201d \u201d\u201d \u2018\u2019 \u201a\u2018 \u201a\u2019 \u2039\u203a "
+             "\u300c\u300d \u300e\u300f \u300a\u300b \u3008\u3009 \u3010\u3011 () [] \"\" '' `` ** \u05f4\u05f4 \u05f3\u05f3").split())      # quotes, brackets, bold
+STOPS = re.compile("COMMA|FULL STOP|SEMICOLON|COLON|QUESTION|EXCLAMATION|INTERROBANG|ELLIPSIS|DANDA|EM DASH|HORIZONTAL BAR")     # in a sign's
+JOINS = ".'\"\u2019\u05f3\u05f4\u2013"         # its Unicode name; these end a word only where no letter follows: «Nova.com», «Nova's», «A\u2013B»
+
+
+def plain(text) -> str:
+    """A text as it is compared, everywhere: letter for letter and sign for sign. Only what the eye cannot see is let go — how much
+    space stands between two words, an unseen character, the two ways a computer may keep one letter with an accent."""
+    return " ".join(unicodedata.normalize("NFC", UNSEEN.sub("", str(text))).split())
+
+
+def ends(sign: str, beyond: str, edge: str, before: bool = False) -> bool:
+    """Whether a word ends at the sign written next to it: at a space, a bracket, a stop of the sentence. The one place that says so, for a name
+    and for the count of words. Any other sign joins what stands on its two sides («C#», «AC/DC», «Nova-2»), one nobody thought of too, in any
+    width. «beyond» is what stands past that sign, «edge» — the word's own last letter on that side."""
+    sign, beyond, edge = (x if len(unicodedata.normalize("NFKC", x)) != 1 else unicodedata.normalize("NFKC", x) for x in (sign, beyond, edge))
+    kind, past = unicodedata.category(sign), unicodedata.category(beyond)[0] in "LNMS"
+    if not sign.strip():
+        return True
+    if kind[0] in "LN":
+        return bool(NO_SPACES.search(sign + edge))                    # in a script without spaces the next letter begins the next word
+    if sign in JOINS:
+        return not past and not (before and sign == ".")               # «.NET» is no «NET»
+    if sign in ",:" and beyond.isdigit() and edge.isdigit():
+        return False                                                   # «10:30» is one, «Nova, Hush» two
+    return kind in ("Ps", "Pe", "Pi", "Pf") or kind[0] == "P" and bool(STOPS.search(unicodedata.name(sign, "")))
+
+
+def stands_at(name: str, text: str) -> list[tuple[int, int]]:
+    """Every place where a name stands in a text as it is written and whole: between the two marks of a pair, or ended on both sides."""
+    out, at, wide = [], text.find(name) if name else -1, "  " + text + "  "
+    while at >= 0:
+        end = at + len(name)
+        two, left, right, after = wide[at], wide[at + 1], wide[end + 2], wide[end + 3]
+        if left + right in PAIRS or ends(left, two, name[0], True) and ends(right, after, name[-1]):
+            out.append((at, end))
+        at = text.find(name, at + 1)
+    return out
+
+
+def places(names: list[str], text: str) -> list | None:
+    """A place for each name, none over another: «Red Barn» is no place of «Barn». None: they do not all stand there."""
+    names = sorted(names, key=lambda n: (-len(n), n))
+
+    def rest(i, taken):
+        if i == len(names):
+            return taken
+        after = taken[-1][0] if i and names[i] == names[i - 1] else -1           # the same name twice: one after the other
+        tries = (rest(i + 1, taken + [(at, end)]) for at, end in stands_at(names[i], text)
+                 if at > after and all(end <= a or b <= at for a, b in taken))
+        return next((t for t in tries if t is not None), None)
+    return rest(0, [])
+
+
+def absent(names: list[str], text: str) -> list[str]:
+    """The names with no place of their own in a text."""
+    there, out = [], []
+    for n in sorted(names, key=len, reverse=True):
+        (out if places(there + [n], text) is None else there).append(n)
+    return out
+
+
+def without(names: list[str], text: str) -> str:
+    """A text with each name that stands in it taken out once."""
+    there = [n for n in names if stands_at(n, text)]
+    while places(there, text) is None:
+        there.remove(absent(there, text)[0])
+    for at, end in sorted(places(there, text), reverse=True):
+        text = text[:at] + " " + text[end:]
+    return text
+
+
+def length(text: str) -> int:
+    """How many words a person reads, each ended as `ends` says; in a script without spaces, about one for two letters: no exact count."""
+    wide, apart = " " + text + " ", ""
+    for i, c in enumerate(text, 1):
+        apart += " " if not c.isalnum() and ends(c, wide[i + 1], wide[i - 1]) else c
+    return sum(any(c.isalnum() for c in NO_SPACES.sub("", w)) for w in apart.split()) + sum(c.isalpha() for c in NO_SPACES.findall(text)) // 2
+
+
+def packed(names: list[str]) -> str:
+    """Names as one word of the plan line, nothing of them lost: unpacked gives back the same."""
+    return "|".join(n.replace("%", "%25").replace("_", "%5F").replace("|", "%7C").replace(" ", "_") for n in names)
+
+
+def unpacked(word: str) -> list[str]:
+    return [n.replace("_", " ").replace("%7C", "|").replace("%5F", "_").replace("%25", "%") for n in word.split("|")]
+
+
+def runs(text: str) -> list[str]:
+    """The words of a text: letters and digits one after another, with the vowels some scripts write as marks, a Korean syllable in its letters."""
+    text = "".join(unicodedata.normalize("NFD", c) if "\uac00" <= c <= "\ud7a3" else c for c in unicodedata.normalize("NFC", text.casefold()))
+    return "".join(c if c.isalnum() or unicodedata.category(c)[0] == "M" else " " for c in text).split()
+
+
+def alike(word: str, text: str) -> bool:
+    """Whether a word is named in a text, in another form too: a case, a plural, a letter put before it. Only for the question
+    whether the AI left a word of «what» out; what the user wrote is never compared by it."""
+    for t in runs(text):
+        for w in runs(word):
+            least = min(len(w), len(t))
+            if w == t or (least >= 3 and (w in t or t in w or len(commonprefix([w, t])) >= max(3, least - 2))):
+                return True
+    return False
+
+
+def left_out(what: str, given: list[str], when: str) -> list[str]:
+    """The words of «what», of three letters or more, that the AI named neither as a thing nor among the rest. In a script without
+    spaces a whole sentence is one run: each word named takes its own place out of it, and three letters that stay together are a word."""
+    out, named = [], sorted([w for g in given for w in runs(g)], key=len, reverse=True)
+    stock = named + runs(when)                   # each is used up where it stands once
+    for t in runs(what):
+        if NO_SPACES.search(t):
+            for w in stock[:]:
+                if w in t:
+                    t = t.replace(w, " ", 1)
+                    stock.remove(w)
+            out += [x for x in t.split() if sum(c.isalpha() for c in x) >= 3]
+        elif len(re.sub(r"\d", "", t)) >= 3 and not any(t in w for w in runs(when)) and not any(alike(w, t) for w in named):
+            out.append(t)
+    return [unicodedata.normalize("NFC", x) for x in out]
+
+
+def words_of(d: dict) -> list[dict]:
+    """The words the AI does not know («?») or that read two ways in this very message: they stand in the record as the user wrote
+    them. The AI lists what each word may be; which of them these are is worked out from that, since an AI sure of the wrong
+    reading would name no doubt (memory-files #2571). Only of a word not known is the user told."""
+    got = d.get("words")
+    if got is None:
+        ask("words", do="every thing, place and name in «what», with what it may be here, as the first lines say; the other words → «rest»")
+    if not isinstance(got, list) or not all(isinstance(x, dict) for x in got):
+        refuse("unknown_value", field="words", value=got, allowed=["a list of {word, may_be}"])
+    for x in got:
+        need(x, "word")
+        if not isinstance(x.get("may_be"), list) or not x["may_be"]:
+            ask("words", found=[x["word"]], do="«may_be» is a list: every thing it may be in this message; not known → [\"?\"]")
+    when = " ".join(str(x.get("words")) for x in d.get("days") or [] if isinstance(x, dict))        # a month's name is no thing
+    left = left_out(plain(d["what"]), [str(x["word"]) for x in got] + [str(d.get("rest") or "")], when)
+    if left:
+        ask("words", found=left, do="these stand in «what», not in «words» or «rest»: a thing, a place or a name → «words», with "
+                                    "what it may be here; a deed, a time or a joining word → «rest»")
+    odd = [{"word": plain(x["word"]), "known": str(x["may_be"][0]).strip() not in ("?", "")} for x in got
+           if len(x["may_be"]) > 1 or str(x["may_be"][0]).strip() in ("?", "")]
+    lost = [x["word"] for x in odd if not x["word"]] or absent([x["word"] for x in odd], plain(d["what"]))
+    if lost:                            # so the user's own words are always a title that passes
+        ask("words", found=lost, do="each stands in «words» as it stands in «what», letter for letter, with all that is written together "
+                                    "with it (a letter before it, «'s», «-2»), quotes aside, and each has a place of its own there: «what» in the user's own words")
+    return odd
+
+
+def places_for(what: str) -> int:
+    """How many braces mark the places of the day and the hour in a question: one more than the affair's own words have around such a word, so
+    that a place is never taken for a name, nor a name for a place."""
+    n = 1
+    while "{" * n + "hour" + "}" * n in what or "{" * n + "day" + "}" * n in what:
+        n += 1
+    return n
+
+
+def filled(asks: str, plan: str, names: list[str]) -> str | None:
+    """The question with the plan's day and hour written in. The AI leaves the places for them and writes no digit of its own, so no
+    other hour can be offered; to read one out of a sentence in any language failed twice (memory-engine #136). A number or a brace in a
+    name kept as written is the name's."""
+    at, n = plan.rstrip("{"), 1 + plan.count("{")
+    hour, day = ("{" * n + x + "}" * n for x in ("hour", "day"))
+    asks = plain(asks)
+    end = asks.replace(hour, at[11:16]).replace(day, str(int(at[8:10])))
+    rest = without(names, asks.replace(hour, " ").replace(day, " "))
+    return None if hour not in asks or re.search(r"[\d{}]", rest) else end
+
+
 ABROAD = re.compile(r"T\d\d:\d\d\S*?(Z|[+-]\d\d:?\d\d)$")          # an hour with its offset from UTC
 
 
@@ -201,6 +396,7 @@ def moment(day: dt.date, at: dt.time | None) -> str:
 class Affair:
     def __init__(self, d: dict):
         need(d, "what")
+        self.words = words_of(d)
         asked = need(d, "asked")
         asked = [asked] if isinstance(asked, str) else asked
         if not isinstance(asked, list) or not asked:
@@ -721,14 +917,31 @@ def plan(p: dict) -> str:
     return " ".join(out) or "nothing"
 
 
-def with_plans(p):
+def with_plans(p, words=(), tell=True, braces=1):
+    """The plan line of an answer and of each that follows it: what check asks to see beside the steps — the words the answer tells
+    of, those a write keeps as written, the hour to ask of. tell: the user has not been told of a strange word yet; the first
+    answer that writes it, or shows it for a yes, tells, and what follows that answer does not."""
     if not isinstance(p, dict) or "now" not in p:
         return p
-    p["plan"] = plan(p)
+    names = lambda ws: packed([w["word"] for w in ws])  # noqa: E731
+    strange, writes = [w for w in words if not (w["known"] or w["told"])], any(s["do"] in WRITES for s in p["now"])
+    now = bool(strange and tell and (writes or p["question"] and p["question"].get("show")))
+    marks = (["tells:" + names(strange)] if now else []) + (["word:" + names(words)] if words and writes else [])
+    if p["question"] and "at" in p["question"]:
+        marks.append("asks:" + p["question"]["at"] + "{" * (braces - 1))
+        if braces > 1:                                             # the affair's words hold such a mark themselves
+            p["question"]["places"] = ["{" * braces + x + "}" * braces for x in ("hour", "day")]
+    p["plan"] = " ".join([x for x in [plan(p)] if x != "nothing"] + marks) or "nothing"
+    if words:
+        p["never"].append("your reading of %s, or a translation of it, in the title, the note, the keywords, the line, a reminder, an event or "
+                          "the answer: it stands there as the user wrote it, alone" % ", ".join("«%s»" % w["word"] for w in words))
+    if now:
+        p["say"].insert(0, "you do not know %s, left as written: one short phrase, only once" % ", ".join("«%s»" % w["word"] for w in strange))
     p["now"] = [{k: v for k, v in s.items() if k != "title"} for s in p["now"]]
     p["say"] = [SAY.get(s, s) for s in dict.fromkeys(p["say"])]
     p["never"] = list(dict.fromkeys(p["never"]))
-    p["then"] = {k: with_plans(v) for k, v in p["then"].items()}
+    p["then"] = {k: v + ", «told» as it is now" if strange and "decide again" in str(v) and "«told»" not in str(v) and isinstance(v, str) else
+                 with_plans(v, words, tell and not now, braces) for k, v in p["then"].items()}
     return p
 
 
@@ -747,10 +960,18 @@ def c_decide(d):
     a = Affair(d)
     if a.calendar == "unknown" and (a.day or a.at or a.asked in ("calendar", "reminder", "not_forget")):
         ask("calendar", do="list the user's calendars with your tool, then decide again with «yes» or «none»")
-    out = with_plans(choose(a))
+    told = d.get("told")
+    if told is None and not a.recorded and (a.stood or d.get("recorded") == "declined") and not all(w["known"] for w in a.words):
+        ask("told", do="an answer about this affair has gone before: of which words do your answers in this chat, or an earlier run for this "
+                       "one, already say that you do not know them? Each as it stands in «words», or []")
+    # what the AI says of «told» decides; with nothing said, a record that is there had its answer, which told of them
+    silent = a.recorded and told is None
+    told = [plain(t) for t in (told if isinstance(told, list) else [told or ""])]
+    out = with_plans(choose(a), [{**w, "told": w["word"] in told} for w in a.words], tell=not silent, braces=places_for(plain(d["what"])))
     if a.calendar == "none":
         out["never"].append("an event, made or offered")
-    out["next"] = "do «now» in order, run check, then answer: what was done, «say», the question last"
+    out["next"] = ("do «now» in order, run check, then answer in two or three short lines: what was done and where it is, all of «say» in "
+                   "one sentence, the question last; a row shown before its yes stands whole; nothing of how you did it")
     return out
 
 
@@ -775,6 +996,8 @@ def c_check(d):
         refuse("unknown_value", field="plan", value=d["plan"], allowed=["the line «plan» as decide gave it"])
     wanted = dict((w.split(":", 1) + [""])[:2] for w in d["plan"].split() if w != "nothing")
     lacks, extra, lost = [], [], []
+    names = lambda key: unpacked(wanted[key]) if key in wanted else []  # noqa: E731
+    kept = names("word")
 
     def seen(key):
         v = d.get(key)
@@ -797,7 +1020,11 @@ def c_check(d):
         elif not d.get("title"):
             lacks.append({"what": "title", "do": "hand the record's title as it reads in Notion, and run check again"})
         else:
-            strange = set() if wanted.get("title") == ANY else strangers(str(d["title"]), wanted.get("title", "")) - numbers(d.get("numbers"))
+            lost_words = absent(kept, plain(d["title"])) if "record" in wanted else []
+            if lost_words:
+                lacks.append({"what": "title", "found": lost_words, "do": "the word stands in the title as the user wrote it, letter for "
+                              "letter, each in a place of its own: put it back, read it back"})
+            strange = set() if wanted.get("title") == ANY else strangers(without(kept, plain(d["title"])), wanted.get("title", "")) - numbers(d.get("numbers"))
             if strange:
                 lacks.append({"what": "title", "found": sorted(strange), "do": "a day or an hour there that is not "
                               "the affair's own — an old one, or one the user never said is something else's — comes "
@@ -836,14 +1063,39 @@ def c_check(d):
         elif got and key not in wanted and not (key == "reminder" and "event" in wanted):   # the event's own, not one more
             extra.append({"what": key, "found": got, "do": "made in this answer: the user did not ask for it, say so, offer "
                                                            "to remove it; there before → «stood before»"})
+    tells = str(d.get("tells") or "")
+    unknown = names("tells")
+    unsaid = absent(unknown, plain(tells))
+    if unsaid:
+        lacks.append({"what": "tells", "words": unsaid, "do": "hand the phrase of your answer on this word, word for word: you do not know it, "
+                      "left as written. The word stands in it letter for letter, in quotes where an ending or a dash follows it"})
+    elif unknown and length(without(unknown, plain(tells))) > SHORT + 4 * (len(unknown) - 1):
+        lacks.append({"what": "tells", "found": tells, "do": "too long for the user: %d words at most beside the name, four "
+                      "more for each further name" % SHORT})
+    if kept and d.get("reading") is None:
+        lacks.append({"what": "reading", "words": kept, "do": "read back the title, the note, the keywords, the line and the "
+                      "reminder's text: where does your reading of the word stand, or its translation? → «reading», or none"})
+    elif kept and re.search(r"\w", re.sub(r"\b(none|no|nowhere|null|false)\b", "", str(
+            list(d["reading"].values()) if isinstance(d["reading"], dict) else d["reading"]), flags=re.I)):
+        lacks.append({"what": "reading", "words": kept, "found": d["reading"], "do": "take it out there now, the word alone stays, "
+                      "as the user wrote it, and read it back; nothing of it is said to the user"})
+    asks = str(d.get("asks") or "")
+    waits = asks.strip().lower() == "waits"
+    end = filled(asks, wanted["asks"], list(dict.fromkeys(kept + unknown))) if "asks" in wanted and not waits else None
+    if "asks" in wanted and not waits and not end and seen("question") == wanted.get("question"):
+        lacks.append({"what": "asks", "at": wanted["asks"].rstrip("{"), "found": d.get("asks"), "do": "hand the question as the user will read it, with "
+                      "{hour} where this hour stands, {day} for the number of this day — or the marks decide gave in «places» —, no digit of your own "
+                      "and no other hour in words"})
     if "question" in wanted and seen("question") != wanted["question"]:
         lacks.append({"what": "question", "about": wanted["question"], "do": "end the answer with this one question"})
     if "question" not in wanted and seen("question"):
         extra.append({"what": "question", "do": "leave it out"})
     if lost:                              # that question is the answer's one, and what is not known to be there waits for it
-        lacks = [x for x in lacks if x["what"] != "question"]
-    return {"complete": not lacks and not extra and not lost, "missing": lacks, "too_much": extra,
-            **({"unconfirmed": lost} if lost else {})}
+        lacks = [x for x in lacks if x["what"] not in ("question", "asks")]
+    complete = not lacks and not extra and not lost
+    return {"complete": complete, "missing": lacks, "too_much": extra, **({"unconfirmed": lost} if lost else {}),
+            **({"holds": tells} if (complete or lost) and unknown and not any(x["what"] == "tells" for x in lacks) else {}),
+            **({"end": end} if complete and end else {})}
 
 
 COMMANDS = {"decide": c_decide, "check": c_check}
